@@ -312,6 +312,80 @@ function markCurrentFlashcard(isKnown) {
   if (typeof saveProgress === 'function') saveProgress();
 }
 
+/**
+ * Render the 3-line example box (Hanzi, Pinyin, Meaning) and variant/audio controls.
+ */
+function renderFlashExample(w) {
+  const fcEx = document.getElementById('fcEx');
+  const fcExTop = document.getElementById('fcExTop');
+  const fcExVariantBtn = document.getElementById('fcExVariantBtn');
+  const fcExHanzi = document.getElementById('fcExHanzi');
+  const fcExSpeakBtn = document.getElementById('fcExSpeakBtn');
+  const fcExPinyin = document.getElementById('fcExPinyin');
+  const fcExMeaning = document.getElementById('fcExMeaning');
+
+  if (!fcEx || !fcExHanzi) return;
+
+  const exStr = w ? String(w.ex || w.e || '').trim() : '';
+  if (!exStr) {
+    fcEx.style.display = 'none';
+    fcExHanzi.textContent = '';
+    if (fcExPinyin) fcExPinyin.textContent = '';
+    if (fcExMeaning) fcExMeaning.textContent = '';
+    if (fcExTop) fcExTop.style.display = 'none';
+    if (fcExSpeakBtn) fcExSpeakBtn.dataset.text = '';
+    return;
+  }
+
+  fcEx.style.display = '';
+
+  // Line 1: Hanzi with target word highlighted safely
+  fcExHanzi.textContent = '';
+  const targetWord = w.h ? String(w.h).trim() : '';
+  if (targetWord && exStr.indexOf(targetWord) !== -1) {
+    const parts = exStr.split(targetWord);
+    parts.forEach((part, idx) => {
+      if (part) fcExHanzi.appendChild(document.createTextNode(part));
+      if (idx < parts.length - 1) {
+        const hl = document.createElement('span');
+        hl.className = 'fc-ex-highlight';
+        hl.textContent = targetWord;
+        fcExHanzi.appendChild(hl);
+      }
+    });
+  } else {
+    fcExHanzi.textContent = exStr;
+  }
+
+  if (fcExSpeakBtn) {
+    fcExSpeakBtn.dataset.text = exStr;
+  }
+
+  // Line 2: Pinyin
+  const expStr = String(w.exp || w.example_pinyin || '').replace(/\//g, '').trim();
+  if (fcExPinyin) {
+    fcExPinyin.textContent = expStr;
+    fcExPinyin.style.display = expStr ? '' : 'none';
+  }
+
+  // Line 3: Vietnamese meaning
+  const exmStr = String(w.exm || w.example_meaning || '').trim();
+  if (fcExMeaning) {
+    fcExMeaning.textContent = exmStr;
+    fcExMeaning.style.display = exmStr ? '' : 'none';
+  }
+
+  // Variant badge (🎲 x/y)
+  if (fcExTop && fcExVariantBtn) {
+    if (Array.isArray(w.examples) && w.examples.length > 1) {
+      fcExVariantBtn.textContent = '🎲 ' + ((w._variantIndex || 0) + 1) + '/' + w.examples.length;
+      fcExTop.style.display = '';
+    } else {
+      fcExTop.style.display = 'none';
+    }
+  }
+}
+
 // ---------- renderFlash ----------
 function renderFlash() {
   syncFlashSessionDeck();
@@ -322,7 +396,6 @@ function renderFlash() {
   const fcPinyin = document.getElementById('fcPinyin');
   const fcBackPinyin = document.getElementById('fcBackPinyin');
   const fcMean = document.getElementById('fcMean');
-  const fcEx = document.getElementById('fcEx');
   const fcCount = document.getElementById('fcCount');
   const fcLevel = document.getElementById('fcLevel');
   if (!fcHanzi) return;
@@ -336,7 +409,7 @@ function renderFlash() {
     fcPinyin.textContent = '';
     if (fcBackPinyin) fcBackPinyin.textContent = '';
     fcMean.textContent = 'Chưa có từ nào trong danh sách';
-    fcEx.textContent = '';
+    renderFlashExample(null);
     if (fcCount) fcCount.textContent = '0 / 0';
     if (fcLevel) fcLevel.textContent = level === 'favorites' ? 'Yêu thích' : '';
     renderFavIcon();
@@ -360,11 +433,7 @@ function renderFlash() {
   fcPinyin.textContent = w.p || '';
   if (fcBackPinyin) fcBackPinyin.textContent = w.p || '';
   fcMean.textContent = w.m;
-  const exStr = w.ex || w.e || '';
-  const multiBadge = (Array.isArray(w.examples) && w.examples.length > 1)
-    ? ' (🎲 ' + ((w._variantIndex || 0) + 1) + '/' + w.examples.length + ')'
-    : '';
-  fcEx.textContent = exStr ? ((w.exm ? exStr + ' — ' + w.exm : exStr) + multiBadge) : '';
+  renderFlashExample(w);
   if (fcCount) fcCount.textContent = (fcIdx + 1) + ' / ' + deck.length;
   if (fcLevel) fcLevel.textContent = level === 'favorites' ? 'Yêu thích' : level;
   renderFavIcon();
@@ -503,21 +572,21 @@ function runAutoplayCycle() {
       var isAtLastCard = deck && window.AppState.fcIdx === deck.length - 1;
       var pendingMode = localStorage.getItem('wq_pending_mode');
 
-        // Nếu đang phát tự động đến từ cuối cùng:
-        // Mở modal tổng kết nếu đang ở chế độ 'both', đang ôn chưa thuộc, hoặc có từ chưa thuộc
-        if (isAtLastCard && (pendingMode === 'both' || _fcReviewingUnknownOnly || _fcUnknownSet.size > 0)) {
-          stopAutoplay();
-          openFlashCompleteModal();
-          return;
-        }
-
-        window.AppState.fcIdx = (window.AppState.fcIdx + 1) % deck.length;
-        if (typeof fcIdx !== 'undefined') fcIdx = window.AppState.fcIdx;
-        renderFlash();
-        if (typeof saveProgress === 'function') saveProgress();
-        _apTimer = setTimeout(runAutoplayCycle, 300);
+      // Nếu đang phát tự động đến từ cuối cùng:
+      // Mở modal tổng kết nếu đang ở chế độ 'both', đang ôn chưa thuộc, hoặc có từ chưa thuộc
+      if (isAtLastCard && (pendingMode === 'both' || _fcReviewingUnknownOnly || _fcUnknownSet.size > 0)) {
+        stopAutoplay();
+        openFlashCompleteModal();
+        return;
       }
-    }, updateInterval);
+
+      window.AppState.fcIdx = (window.AppState.fcIdx + 1) % deck.length;
+      if (typeof fcIdx !== 'undefined') fcIdx = window.AppState.fcIdx;
+      renderFlash();
+      if (typeof saveProgress === 'function') saveProgress();
+      _apTimer = setTimeout(runAutoplayCycle, 300);
+    }
+  }, updateInterval);
 }
 
 // ---------- promptFlashcardComplete ----------
@@ -673,11 +742,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Click to flip
     fcCard.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.icon-btn')) return;
+      if (e.target.closest && e.target.closest('.icon-btn, .fc-ex-badge, .fc-ex-speak')) return;
       stopAutoplay();
       fcCard.classList.toggle('flip');
       fcCard.style.transform = fcCard.classList.contains('flip') ? 'rotateY(180deg)' : 'rotateY(0deg)';
     });
+
+    // Speak example sentence
+    var fcExSpeakBtn = document.getElementById('fcExSpeakBtn');
+    if (fcExSpeakBtn) {
+      fcExSpeakBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var text = fcExSpeakBtn.dataset.text || '';
+        if (text && typeof speak === 'function') speak(text);
+      });
+    }
+
+    // Cycle example variant without flipping
+    var fcExVariantBtn = document.getElementById('fcExVariantBtn');
+    if (fcExVariantBtn) {
+      fcExVariantBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var deck = window.AppState && window.AppState.deck;
+        var fcIdx = window.AppState ? window.AppState.fcIdx : 0;
+        if (!deck || !deck.length) return;
+        var baseW = typeof window.enrichWordWithSentence === 'function'
+          ? window.enrichWordWithSentence(deck[fcIdx])
+          : deck[fcIdx];
+        if (typeof window.pickRandomSentenceVariant === 'function') {
+          var nextW = window.pickRandomSentenceVariant(baseW, _fcLastSentenceByWord[baseW.h], true);
+          _fcLastSentenceByWord[baseW.h] = nextW.ex;
+          renderFlashExample(nextW);
+        }
+      });
+    }
 
     // Swipe gesture
     var touchStartX = 0;
@@ -717,17 +815,17 @@ document.addEventListener('DOMContentLoaded', function () {
       var pendingMode = localStorage.getItem('wq_pending_mode');
 
       // Nếu đang ở thẻ cuối cùng và bấm Next:
-        // Luôn mở hộp thoại tổng kết để chọn Học lại từ chưa thuộc / Học lại toàn bộ (Full) / Trắc nghiệm
-        if (isAtLastCard) {
-          openFlashCompleteModal();
-          return;
-        }
+      // Luôn mở hộp thoại tổng kết để chọn Học lại từ chưa thuộc / Học lại toàn bộ (Full) / Trắc nghiệm
+      if (isAtLastCard) {
+        openFlashCompleteModal();
+        return;
+      }
 
-        window.AppState.fcIdx = (window.AppState.fcIdx + 1) % deck.length;
-        if (typeof fcIdx !== 'undefined') fcIdx = window.AppState.fcIdx;
-        renderFlash();
-        if (typeof saveProgress === 'function') saveProgress();
-      });
+      window.AppState.fcIdx = (window.AppState.fcIdx + 1) % deck.length;
+      if (typeof fcIdx !== 'undefined') fcIdx = window.AppState.fcIdx;
+      renderFlash();
+      if (typeof saveProgress === 'function') saveProgress();
+    });
   }
 
   // ---------- Known / Unknown review buttons ----------

@@ -58,7 +58,19 @@
           <div class="fc-face fc-back">
             <div class="fc-back-pinyin" id="fcBackPinyin"></div>
             <div class="fc-mean" id="fcMean"></div>
-            <div class="fc-ex" id="fcEx"></div>
+            <div class="fc-ex" id="fcEx">
+              <div class="fc-ex-top" id="fcExTop" style="display: none;">
+                <button type="button" class="fc-ex-badge" id="fcExVariantBtn"
+                  title="Bấm để đổi câu ví dụ khác"></button>
+              </div>
+              <div class="fc-ex-hanzi-row">
+                <span class="fc-ex-hanzi" id="fcExHanzi"></span>
+                <button type="button" class="fc-ex-speak" id="fcExSpeakBtn" title="Nghe câu ví dụ"
+                  aria-label="Nghe câu ví dụ">🔊</button>
+              </div>
+              <div class="fc-ex-pinyin" id="fcExPinyin"></div>
+              <div class="fc-ex-meaning" id="fcExMeaning"></div>
+            </div>
             <div class="fc-hint">Bấm để lật lại</div>
           </div>
         </div>
