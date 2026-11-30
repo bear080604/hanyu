@@ -134,10 +134,11 @@ async function ensureCustomDeckWordsSchema(db) {
   }
 }
 
-async function insertDeckWords(db, deckId, words) {
+async function insertDeckWords(db, deckId, words, startOrder = 0) {
   if (!Array.isArray(words) || words.length === 0) return 0;
   await ensureCustomDeckWordsSchema(db);
 
+  const baseOrder = Math.max(0, Number(startOrder) || 0);
   const cleanRows = [];
   for (let i = 0; i < words.length; i++) {
     const word = words[i];
@@ -164,38 +165,48 @@ async function insertDeckWords(db, deckId, words) {
       examplePinyin: rawExp !== '' && rawExp != null ? String(rawExp) : null,
       exampleMeaning: rawExm !== '' && rawExm != null ? String(rawExm) : null,
       metaJson,
-      sortOrder: cleanRows.length,
+      sortOrder: baseOrder + cleanRows.length,
     });
   }
 
   if (cleanRows.length === 0) return 0;
 
-  const CHUNK_SIZE = 50;
-  try {
-    const stmt = db.prepare(
-      'INSERT INTO custom_deck_words (deck_id, hanzi, pinyin, meaning, example, example_pinyin, example_meaning, meta_json, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    );
-    for (let start = 0; start < cleanRows.length; start += CHUNK_SIZE) {
-      const chunk = cleanRows.slice(start, start + CHUNK_SIZE);
-      await db.batch(
-        chunk.map(r =>
-          stmt.bind(deckId, r.hanzi, r.pinyin, r.meaning, r.example, r.examplePinyin, r.exampleMeaning, r.metaJson, r.sortOrder)
-        )
-      );
+  // D1 supports up to 100 bound params per SQL statement:
+  // Full row has 9 cols -> 10 rows/statement (90 params); 20 statements/batch = 200 rows per D1 call.
+  const runMultiRowBatches = async (colsSql, rowsPerStmt, mapRowParams) => {
+    const stmts = [];
+    for (let i = 0; i < cleanRows.length; i += rowsPerStmt) {
+      const slice = cleanRows.slice(i, i + rowsPerStmt);
+      const colCount = mapRowParams(slice[0]).length;
+      const singleTuple = '(' + Array(colCount).fill('?').join(',') + ')';
+      const placeholders = Array(slice.length).fill(singleTuple).join(',');
+      const flatParams = [];
+      for (let j = 0; j < slice.length; j++) {
+        flatParams.push(...mapRowParams(slice[j]));
+      }
+      stmts.push(db.prepare(`INSERT INTO custom_deck_words (${colsSql}) VALUES ${placeholders}`).bind(...flatParams));
     }
+    const STMTS_PER_BATCH = 20;
+    for (let s = 0; s < stmts.length; s += STMTS_PER_BATCH) {
+      await db.batch(stmts.slice(s, s + STMTS_PER_BATCH));
+    }
+  };
+
+  try {
+    await runMultiRowBatches(
+      'deck_id, hanzi, pinyin, meaning, example, example_pinyin, example_meaning, meta_json, sort_order',
+      10,
+      r => [deckId, r.hanzi, r.pinyin, r.meaning, r.example, r.examplePinyin, r.exampleMeaning, r.metaJson, r.sortOrder]
+    );
   } catch (fullInsertErr) {
     const msg = String(fullInsertErr && fullInsertErr.message || '').toLowerCase();
     if (msg.includes('no such column') || msg.includes('has no column')) {
       _customDeckWordsSchemaReady = false;
-      const fallbackStmt = db.prepare(
-        'INSERT INTO custom_deck_words (deck_id, hanzi, pinyin, meaning, sort_order) VALUES (?, ?, ?, ?, ?)'
+      await runMultiRowBatches(
+        'deck_id, hanzi, pinyin, meaning, sort_order',
+        18,
+        r => [deckId, r.hanzi, r.pinyin, r.meaning, r.sortOrder]
       );
-      for (let start = 0; start < cleanRows.length; start += CHUNK_SIZE) {
-        const chunk = cleanRows.slice(start, start + CHUNK_SIZE);
-        await db.batch(
-          chunk.map(r => fallbackStmt.bind(deckId, r.hanzi, r.pinyin, r.meaning, r.sortOrder))
-        );
-      }
     } else {
       throw fullInsertErr;
     }
@@ -855,6 +866,47 @@ export default {
           success: true,
           message: 'Deck created',
           deck_id: deckId,
+        }, 201);
+      }
+
+      // POST /api/decks/:id/words - Nối thêm lô từ vựng cho bộ từ lớn (chunked upload)
+      if (path.match(/^\/api\/decks\/\d+\/words$/) && method === 'POST') {
+        if (!env || !env.DB) {
+          return errorResponse('D1 Database not configured for deck word updates', 503);
+        }
+        const deckId = Number(path.split('/')[3]);
+        const body = await request.json();
+        const { words, offset } = body || {};
+
+        if (!Array.isArray(words) || words.length === 0) {
+          return errorResponse('Missing words array', 400);
+        }
+
+        const { results: deck } = await env.DB.prepare(
+          'SELECT id FROM custom_decks WHERE id = ?'
+        ).bind(deckId).all();
+
+        if (deck.length === 0) {
+          return errorResponse('Deck not found', 404);
+        }
+
+        let startOrder = Number.isFinite(Number(offset)) ? Math.max(0, Number(offset)) : null;
+        if (startOrder === null) {
+          const { results: maxRes } = await env.DB.prepare(
+            'SELECT COALESCE(MAX(sort_order), -1) + 1 AS next_order FROM custom_deck_words WHERE deck_id = ?'
+          ).bind(deckId).all();
+          startOrder = Number(maxRes && maxRes[0] && maxRes[0].next_order) || 0;
+        }
+
+        const inserted = await insertDeckWords(env.DB, deckId, words, startOrder);
+        await env.DB.prepare(
+          'UPDATE custom_decks SET updated_at = CURRENT_TIMESTAMP WHERE id = ?'
+        ).bind(deckId).run();
+
+        return jsonResponse({
+          success: true,
+          deck_id: deckId,
+          inserted,
         }, 201);
       }
 

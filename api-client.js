@@ -106,17 +106,98 @@ class WeiQuanAPI {
           savedSentences[w.h.trim()] = entry;
         }
       });
-      localStorage.setItem('wq_custom_sentences', JSON.stringify(savedSentences));
+      const jsonStr = JSON.stringify(savedSentences);
+      // Avoid blowing up localStorage 5MB quota when importing thousands of words
+      if (jsonStr.length <= 1800000) {
+        localStorage.setItem('wq_custom_sentences', jsonStr);
+      }
     } catch (e) { }
   }
 
-  async createDeck(userId, name, words) {
+  _splitWordsIntoUploadChunks(cloudWords, maxCount = 120, maxBytes = 180000) {
+    if (!Array.isArray(cloudWords) || cloudWords.length === 0) return [];
+    const chunks = [];
+    let current = [];
+    let currentBytes = 2;
+
+    for (let i = 0; i < cloudWords.length; i++) {
+      const item = cloudWords[i];
+      const itemBytes = JSON.stringify(item).length + 1;
+      if (current.length > 0 && (current.length >= maxCount || currentBytes + itemBytes > maxBytes)) {
+        chunks.push(current);
+        current = [];
+        currentBytes = 2;
+      }
+      current.push(item);
+      currentBytes += itemBytes;
+    }
+    if (current.length > 0) chunks.push(current);
+    return chunks;
+  }
+
+  async _appendDeckWordsWithRetry(deckId, wordsChunk, offset, retries = 2) {
+    let lastErr = null;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        return await this.request(`/api/decks/${deckId}/words`, {
+          method: 'POST',
+          body: JSON.stringify({ words: wordsChunk, offset }),
+        });
+      } catch (err) {
+        lastErr = err;
+        if (attempt < retries) {
+          await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+        }
+      }
+    }
+    throw lastErr;
+  }
+
+  async createDeck(userId, name, words, options = {}) {
     this._persistCustomSentencesLocal(words);
     const cloudWords = (words || []).map(w => this._serializeWordForCloud(w));
-    return this.request('/api/decks', {
+    const onProgress = typeof options.onProgress === 'function' ? options.onProgress : null;
+    const chunks = this._splitWordsIntoUploadChunks(cloudWords);
+
+    if (chunks.length <= 1) {
+      const res = await this.request('/api/decks', {
+        method: 'POST',
+        body: JSON.stringify({ user_id: userId, name, words: cloudWords }),
+      });
+      if (onProgress) onProgress(cloudWords.length, cloudWords.length);
+      return res;
+    }
+
+    // Large deck: create with first chunk, then append remaining chunks safely
+    const firstChunk = chunks[0];
+    const createRes = await this.request('/api/decks', {
       method: 'POST',
-      body: JSON.stringify({ user_id: userId, name, words: cloudWords }),
+      body: JSON.stringify({ user_id: userId, name, words: firstChunk }),
     });
+    if (!createRes || !createRes.success || !createRes.deck_id) {
+      return createRes;
+    }
+
+    let uploaded = firstChunk.length;
+    if (onProgress) onProgress(uploaded, cloudWords.length);
+
+    const deckId = createRes.deck_id;
+    try {
+      for (let i = 1; i < chunks.length; i++) {
+        await this._appendDeckWordsWithRetry(deckId, chunks[i], uploaded);
+        uploaded += chunks[i].length;
+        if (onProgress) onProgress(uploaded, cloudWords.length);
+      }
+    } catch (chunkErr) {
+      // Clean up partial deck on failure so no broken half-uploaded deck stays on Cloud
+      try { await this.deleteDeck(deckId); } catch (e) { }
+      throw chunkErr;
+    }
+
+    return {
+      ...createRes,
+      uploaded_words: uploaded,
+    };
   }
 
   async getDeck(deckId) {
@@ -137,16 +218,48 @@ class WeiQuanAPI {
     return enriched;
   }
 
-  async updateDeck(deckId, data) {
+  async updateDeck(deckId, data, options = {}) {
     const payload = { ...data };
-    if (Array.isArray(payload.words)) {
-      this._persistCustomSentencesLocal(payload.words);
-      payload.words = payload.words.map(w => this._serializeWordForCloud(w));
+    const onProgress = typeof options.onProgress === 'function' ? options.onProgress : null;
+    if (!Array.isArray(payload.words)) {
+      return this.request(`/api/decks/${deckId}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      });
     }
-    return this.request(`/api/decks/${deckId}`, {
+
+    this._persistCustomSentencesLocal(payload.words);
+    const cloudWords = payload.words.map(w => this._serializeWordForCloud(w));
+    const chunks = this._splitWordsIntoUploadChunks(cloudWords);
+
+    if (chunks.length <= 1) {
+      payload.words = cloudWords;
+      const res = await this.request(`/api/decks/${deckId}`, {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      });
+      if (onProgress) onProgress(cloudWords.length, cloudWords.length);
+      return res;
+    }
+
+    payload.words = chunks[0];
+    const updateRes = await this.request(`/api/decks/${deckId}`, {
       method: 'PUT',
       body: JSON.stringify(payload),
     });
+    let uploaded = chunks[0].length;
+    if (onProgress) onProgress(uploaded, cloudWords.length);
+
+    for (let i = 1; i < chunks.length; i++) {
+      await this._appendDeckWordsWithRetry(deckId, chunks[i], uploaded);
+      uploaded += chunks[i].length;
+      if (onProgress) onProgress(uploaded, cloudWords.length);
+    }
+
+    return {
+      ...updateRes,
+      uploaded_words: uploaded,
+    };
   }
 
   async adminLogin(username, password) {

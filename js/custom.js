@@ -12,12 +12,15 @@
   // ==================== STORAGE ====================
 
   var USER_ID = 'default_user'; // fallback user id
+  var WORDS_PAGE_SIZE = 60;
+  var _renderedWordsLimit = WORDS_PAGE_SIZE;
 
   function persistWordsSentences(words) {
     if (!Array.isArray(words) || words.length === 0) return;
     try {
       var savedSentences = JSON.parse(localStorage.getItem('wq_custom_sentences') || '{}');
       var changed = false;
+      var skipTokensToSaveSpace = words.length > 250;
       words.forEach(function (rawW) {
         var w = typeof window.enrichWordWithSentence === 'function' ? window.enrichWordWithSentence(rawW) : rawW;
         if (w && w.h && (w.ex || w.e || w.exm || w.exp || w.tokens || (Array.isArray(w.examples) && w.examples.length))) {
@@ -39,14 +42,14 @@
             window.WQ_SENTENCE_BANK[key] = Object.assign({}, window.WQ_SENTENCE_BANK[key] || {}, entry);
           }
 
-          // Lưu luôn từng mảnh từ trong tokens (của câu chính và của mọi câu trong examples) vào từ điển tra nhanh
+          // Lưu từng mảnh từ trong tokens vào từ điển tra nhanh (giới hạn cho bộ nhỏ để tránh phình localStorage)
           var registerTokenList = function (tkList) {
             if (!Array.isArray(tkList)) return;
             tkList.forEach(function (tk) {
               if (tk && typeof tk === 'object') {
                 var th = String(tk.h || tk.t || tk.w || '').trim();
                 if (th && (tk.p || tk.m)) {
-                  if (!savedSentences[th]) {
+                  if (!skipTokensToSaveSpace && !savedSentences[th]) {
                     savedSentences[th] = { p: tk.p || '', m: tk.m || '' };
                   }
                   if (window.WQ_SENTENCE_BANK && !window.WQ_SENTENCE_BANK[th]) {
@@ -66,7 +69,20 @@
         }
       });
       if (changed) {
-        localStorage.setItem('wq_custom_sentences', JSON.stringify(savedSentences));
+        var serialized = JSON.stringify(savedSentences);
+        if (serialized.length > 1800000) {
+          // Giữ lại tối đa 800 mục gần nhất nếu quá nặng
+          var keys = Object.keys(savedSentences);
+          var trimmed = {};
+          keys.slice(-800).forEach(function (k) { trimmed[k] = savedSentences[k]; });
+          serialized = JSON.stringify(trimmed);
+        }
+        try {
+          localStorage.setItem('wq_custom_sentences', serialized);
+        } catch (quotaErr) {
+          // Nếu vẫn tràn quota, bỏ qua cache câu phụ để không làm hỏng bước lưu bộ từ chính
+          console.warn('⚠️ wq_custom_sentences vượt dung lượng localStorage, đã bỏ qua cache phụ.');
+        }
       }
     } catch (e) { }
   }
@@ -115,7 +131,7 @@
           });
 
           customHistory = unsyncedLocal.concat(cloudDecks);
-          localStorage.setItem('wq_custom_decks', JSON.stringify(customHistory));
+          saveCustomHistory();
           renderCustomHistory();
 
           // Tự động đẩy bù các bộ từ mà Cloud đang bị rỗng 0 từ nhưng local có dữ liệu
@@ -157,10 +173,12 @@
             }
           });
 
-          // Tự động tải ngầm từ vựng chi tiết cho các bộ từ trên Cloud chưa có words trong localStorage
+          // Chỉ tải ngầm tối đa 3 bộ từ nhỏ (<= 150 từ) để tránh làm đầy localStorage; bộ lớn tải khi bấm Học / Tải lại
+          var prefetchedCount = 0;
           customHistory.forEach(function (deckItem) {
             var targetId = deckItem.cloudId || deckItem.id;
-            if (targetId && (!Array.isArray(deckItem.words) || deckItem.words.length === 0) && (deckItem.wordCount > 0)) {
+            if (prefetchedCount < 3 && targetId && (!Array.isArray(deckItem.words) || deckItem.words.length === 0) && deckItem.wordCount > 0 && deckItem.wordCount <= 150) {
+              prefetchedCount++;
               window.WeiQuanAPI.getDeckById(targetId).then(function (detailRes) {
                 if (detailRes && detailRes.success && detailRes.data && Array.isArray(detailRes.data.words) && detailRes.data.words.length > 0) {
                   deckItem.words = detailRes.data.words;
@@ -179,7 +197,52 @@
   }
 
   function saveCustomHistory() {
-    localStorage.setItem('wq_custom_decks', JSON.stringify(customHistory));
+    try {
+      localStorage.setItem('wq_custom_decks', JSON.stringify(customHistory));
+      return true;
+    } catch (e) {
+      // Nếu vượt giới hạn ~5MB của localStorage: nén các bộ đã đồng bộ Cloud (xóa words cache, giữ nguyên metadata & cloudId)
+      console.warn('⚠️ localStorage đầy, tự động tối ưu bộ nhớ cho các bộ từ đã lưu Cloud...');
+      try {
+        var compact = customHistory.map(function (d, idx) {
+          if (d && d.cloudId && idx > 0) {
+            return {
+              id: d.id,
+              cloudId: d.cloudId,
+              name: d.name,
+              words: [],
+              wordCount: d.wordCount || (Array.isArray(d.words) ? d.words.length : 0),
+              createdAt: d.createdAt
+            };
+          }
+          return d;
+        });
+        localStorage.setItem('wq_custom_decks', JSON.stringify(compact));
+        return true;
+      } catch (e2) {
+        try {
+          // Mức dự phòng 2: giữ metadata cho tất cả bộ đã có cloudId, chỉ giữ words cho bộ chưa lên Cloud
+          var ultraCompact = customHistory.map(function (d) {
+            if (d && d.cloudId) {
+              return {
+                id: d.id,
+                cloudId: d.cloudId,
+                name: d.name,
+                words: [],
+                wordCount: d.wordCount || (Array.isArray(d.words) ? d.words.length : 0),
+                createdAt: d.createdAt
+              };
+            }
+            return d;
+          });
+          localStorage.setItem('wq_custom_decks', JSON.stringify(ultraCompact));
+          return true;
+        } catch (e3) {
+          console.warn('⚠️ Không thể lưu wq_custom_decks vào localStorage (quá lớn), dữ liệu vẫn đang được đẩy lên Cloud.');
+          return false;
+        }
+      }
+    }
   }
 
   // ==================== RENDER ====================
@@ -312,13 +375,17 @@
     });
   }
 
-  function renderCustomWordsList() {
+  function renderCustomWordsList(keepLimit) {
     var list = document.getElementById('customWordsList');
     var count = document.getElementById('customWordCount');
 
     if (count) count.textContent = currentCustomWords.length;
 
     if (!list) return;
+
+    if (!keepLimit) {
+      _renderedWordsLimit = WORDS_PAGE_SIZE;
+    }
 
     if (currentCustomWords.length === 0) {
       list.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-muted);">Chưa có từ nào. Hãy tìm và thêm từ ở trên! 👆</div>';
@@ -329,116 +396,140 @@
     var esc = window.escapeHtml || function (s) {
       return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     };
-    currentCustomWords.forEach(function (word, index) {
-      var ew = typeof window.enrichWordWithSentence === 'function' ? window.enrichWordWithSentence(word) : word;
-      currentCustomWords[index] = ew;
-      var exHtml = '';
-      var exList = Array.isArray(ew.examples) && ew.examples.length > 0 ? ew.examples : (ew.ex ? [{ ex: ew.ex, exm: ew.exm }] : []);
-      if (exList.length > 1) {
-        exHtml = '<div style="margin-top: 6px; display: flex; flex-direction: column; gap: 3px;">' +
-          '<div style="font-size: 0.74rem; font-weight: 700; color: var(--accent-purple);">🎲 ' + exList.length + ' câu ví dụ (sẽ random câu khi học):</div>' +
-          exList.map(function (exObj, idxEx) {
-            return '<div style="font-size: 0.79rem; color: var(--text-muted); font-style: italic; padding-left: 6px; border-left: 2px solid rgba(139,92,246,0.3);">' +
-              (idxEx + 1) + '. ' + esc(exObj.ex) + (exObj.exm ? ' — <span style="color: var(--text-secondary);">' + esc(exObj.exm) + '</span>' : '') +
-              '</div>';
-          }).join('') +
-          '</div>';
-      } else if (exList.length === 1) {
-        exHtml = '<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; font-style: italic;">' +
-          '💬 ' + esc(exList[0].ex) + (exList[0].exm ? ' — <span style="color: var(--text-secondary);">' + esc(exList[0].exm) + '</span>' : '') +
-          '</div>';
-      } else {
-        exHtml = '<div style="font-size: 0.78rem; color: #f59e0b; margin-top: 4px;">⚠️ Chưa có câu ví dụ (bấm ✏️ để thêm)</div>';
-      }
-
-      var item = document.createElement('div');
-      item.className = 'custom-word-item';
-      item.innerHTML =
-        '<div class="custom-word-info">' +
-        '<div class="custom-word-main">' +
-        '<span class="custom-word-hanzi">' + esc(ew.h) + '</span>' +
-        '<span class="custom-word-pinyin">' + esc(ew.p) + '</span>' +
-        '</div>' +
-        '<span class="custom-word-meaning">' + esc(ew.m) + '</span>' +
-        exHtml +
-        '</div>' +
-        '<div class="custom-word-actions">' +
-        '<button class="custom-word-btn edit-ex" title="Thêm / Sửa câu ví dụ (hỗ trợ nhiều câu ngăn cách bởi ||)" aria-label="Sửa câu ví dụ" data-index="' + index + '">' +
-        '✏️' +
-        '</button>' +
-        '<button class="custom-word-btn speak" aria-label="Speak" data-index="' + index + '">' +
-        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>' +
-        '</button>' +
-        '<button class="custom-word-btn delete" aria-label="Delete" data-index="' + index + '">' +
-        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>' +
-        '</button>' +
-        '</div>';
-
-      item.querySelector('.edit-ex').onclick = async function (e) {
-        e.stopPropagation();
-        var defaultEx = (Array.isArray(ew.examples) && ew.examples.length > 1)
-          ? ew.examples.map(function (x) { return x.ex; }).join(' || ')
-          : (ew.ex || '');
-        var defaultExm = (Array.isArray(ew.examples) && ew.examples.length > 1)
-          ? ew.examples.map(function (x) { return x.exm || ''; }).join(' || ')
-          : (ew.exm || '');
-        var newEx = defaultEx;
-        var newExm = defaultExm;
-        if (window.wqPopup) {
-          var resEx = await window.wqPopup.prompt('Nhập câu ví dụ tiếng Trung cho từ "' + ew.h + '" (ngăn cách nhiều câu bằng dấu || để random khi học):', {
-            title: 'Câu ví dụ tiếng Trung (Hỗ trợ nhiều câu)',
-            icon: '💬',
-            placeholder: 'Ví dụ: 我喜欢' + ew.h + '。 || 他也喜欢' + ew.h + '。',
-            defaultValue: newEx
-          });
-          if (resEx === null) return;
-          newEx = resEx.trim();
-          var resExm = await window.wqPopup.prompt('Nhập nghĩa tiếng Việt tương ứng (ngăn cách bằng dấu || nếu có nhiều câu):', {
-            title: 'Nghĩa câu ví dụ',
-            icon: '🇻🇳',
-            placeholder: 'Ví dụ: Tôi thích... || Anh ấy cũng thích...',
-            defaultValue: newExm
-          });
-          if (resExm !== null) newExm = resExm.trim();
+    var frag = document.createDocumentFragment();
+    var limit = Math.min(currentCustomWords.length, _renderedWordsLimit);
+    for (var index = 0; index < limit; index++) {
+      (function (index) {
+        var word = currentCustomWords[index];
+        var ew = typeof window.enrichWordWithSentence === 'function' ? window.enrichWordWithSentence(word) : word;
+        currentCustomWords[index] = ew;
+        var exHtml = '';
+        var exList = Array.isArray(ew.examples) && ew.examples.length > 0 ? ew.examples : (ew.ex ? [{ ex: ew.ex, exm: ew.exm }] : []);
+        if (exList.length > 1) {
+          exHtml = '<div style="margin-top: 6px; display: flex; flex-direction: column; gap: 3px;">' +
+            '<div style="font-size: 0.74rem; font-weight: 700; color: var(--accent-purple);">🎲 ' + exList.length + ' câu ví dụ (sẽ random câu khi học):</div>' +
+            exList.map(function (exObj, idxEx) {
+              return '<div style="font-size: 0.79rem; color: var(--text-muted); font-style: italic; padding-left: 6px; border-left: 2px solid rgba(139,92,246,0.3);">' +
+                (idxEx + 1) + '. ' + esc(exObj.ex) + (exObj.exm ? ' — <span style="color: var(--text-secondary);">' + esc(exObj.exm) + '</span>' : '') +
+                '</div>';
+            }).join('') +
+            '</div>';
+        } else if (exList.length === 1) {
+          exHtml = '<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; font-style: italic;">' +
+            '💬 ' + esc(exList[0].ex) + (exList[0].exm ? ' — <span style="color: var(--text-secondary);">' + esc(exList[0].exm) + '</span>' : '') +
+            '</div>';
         } else {
-          var p1 = prompt('Câu ví dụ tiếng Trung (ngăn cách nhiều câu bằng ||):', newEx);
-          if (p1 === null) return;
-          newEx = p1.trim();
-          var p2 = prompt('Nghĩa tiếng Việt tương ứng (ngăn cách bằng ||):', newExm);
-          if (p2 !== null) newExm = p2.trim();
+          exHtml = '<div style="font-size: 0.78rem; color: #f59e0b; margin-top: 4px;">⚠️ Chưa có câu ví dụ (bấm ✏️ để thêm)</div>';
         }
-        var updatedWord = {
-          h: ew.h,
-          p: ew.p,
-          m: ew.m,
-          ex: newEx,
-          exp: ew.exp || '',
-          exm: newExm
+
+        var item = document.createElement('div');
+        item.className = 'custom-word-item';
+        item.innerHTML =
+          '<div class="custom-word-info">' +
+          '<div class="custom-word-main">' +
+          '<span class="custom-word-hanzi">' + esc(ew.h) + '</span>' +
+          '<span class="custom-word-pinyin">' + esc(ew.p) + '</span>' +
+          '</div>' +
+          '<span class="custom-word-meaning">' + esc(ew.m) + '</span>' +
+          exHtml +
+          '</div>' +
+          '<div class="custom-word-actions">' +
+          '<button class="custom-word-btn edit-ex" title="Thêm / Sửa câu ví dụ (hỗ trợ nhiều câu ngăn cách bởi ||)" aria-label="Sửa câu ví dụ" data-index="' + index + '">' +
+          '✏️' +
+          '</button>' +
+          '<button class="custom-word-btn speak" aria-label="Speak" data-index="' + index + '">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>' +
+          '</button>' +
+          '<button class="custom-word-btn delete" aria-label="Delete" data-index="' + index + '">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>' +
+          '</button>' +
+          '</div>';
+
+        item.querySelector('.edit-ex').onclick = async function (e) {
+          e.stopPropagation();
+          var defaultEx = (Array.isArray(ew.examples) && ew.examples.length > 1)
+            ? ew.examples.map(function (x) { return x.ex; }).join(' || ')
+            : (ew.ex || '');
+          var defaultExm = (Array.isArray(ew.examples) && ew.examples.length > 1)
+            ? ew.examples.map(function (x) { return x.exm || ''; }).join(' || ')
+            : (ew.exm || '');
+          var newEx = defaultEx;
+          var newExm = defaultExm;
+          if (window.wqPopup) {
+            var resEx = await window.wqPopup.prompt('Nhập câu ví dụ tiếng Trung cho từ "' + ew.h + '" (ngăn cách nhiều câu bằng dấu || để random khi học):', {
+              title: 'Câu ví dụ tiếng Trung (Hỗ trợ nhiều câu)',
+              icon: '💬',
+              placeholder: 'Ví dụ: 我喜欢' + ew.h + '。 || 他也喜欢' + ew.h + '。',
+              defaultValue: newEx
+            });
+            if (resEx === null) return;
+            newEx = resEx.trim();
+            var resExm = await window.wqPopup.prompt('Nhập nghĩa tiếng Việt tương ứng (ngăn cách bằng dấu || nếu có nhiều câu):', {
+              title: 'Nghĩa câu ví dụ',
+              icon: '🇻🇳',
+              placeholder: 'Ví dụ: Tôi thích... || Anh ấy cũng thích...',
+              defaultValue: newExm
+            });
+            if (resExm !== null) newExm = resExm.trim();
+          } else {
+            var p1 = prompt('Câu ví dụ tiếng Trung (ngăn cách nhiều câu bằng ||):', newEx);
+            if (p1 === null) return;
+            newEx = p1.trim();
+            var p2 = prompt('Nghĩa tiếng Việt tương ứng (ngăn cách bằng ||):', newExm);
+            if (p2 !== null) newExm = p2.trim();
+          }
+          var updatedWord = {
+            h: ew.h,
+            p: ew.p,
+            m: ew.m,
+            ex: newEx,
+            exp: ew.exp || '',
+            exm: newExm
+          };
+          currentCustomWords[index] = typeof window.enrichWordWithSentence === 'function'
+            ? window.enrichWordWithSentence(updatedWord)
+            : updatedWord;
+          persistWordsSentences([currentCustomWords[index]]);
+          renderCustomWordsList(true);
+          if (window.showToast) window.showToast('✅ Đã cập nhật câu ví dụ cho "' + ew.h + '"', 'success');
         };
-        currentCustomWords[index] = typeof window.enrichWordWithSentence === 'function'
-          ? window.enrichWordWithSentence(updatedWord)
-          : updatedWord;
-        persistWordsSentences([currentCustomWords[index]]);
-        renderCustomWordsList();
-        if (window.showToast) window.showToast('✅ Đã cập nhật câu ví dụ cho "' + ew.h + '"', 'success');
-      };
 
-      item.querySelector('.speak').onclick = function (e) {
-        e.stopPropagation();
-        if (typeof speak === 'function') speak(ew.h);
-      };
+        item.querySelector('.speak').onclick = function (e) {
+          e.stopPropagation();
+          if (typeof speak === 'function') speak(ew.h);
+        };
 
-      item.querySelector('.delete').onclick = function (e) {
-        e.stopPropagation();
-        currentCustomWords.splice(index, 1);
-        renderCustomWordsList();
-        if (window.showToast) {
-          window.showToast('Đã xóa từ "' + word.h + '"', 'info');
-        }
-      };
+        item.querySelector('.delete').onclick = function (e) {
+          e.stopPropagation();
+          currentCustomWords.splice(index, 1);
+          renderCustomWordsList(true);
+          if (window.showToast) {
+            window.showToast('Đã xóa từ "' + word.h + '"', 'info');
+          }
+        };
 
-      list.appendChild(item);
-    });
+        frag.appendChild(item);
+      })(index);
+    }
+
+    if (currentCustomWords.length > limit) {
+      var remaining = currentCustomWords.length - limit;
+      var moreWrap = document.createElement('div');
+      moreWrap.style.cssText = 'display: flex; gap: 8px; justify-content: center; padding: 12px 4px;';
+      var loadMoreBtn = document.createElement('button');
+      loadMoreBtn.type = 'button';
+      loadMoreBtn.className = 'btn';
+      loadMoreBtn.style.cssText = 'padding: 8px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;';
+      loadMoreBtn.textContent = '📄 Xem thêm +' + Math.min(WORDS_PAGE_SIZE, remaining) + ' từ (còn ' + remaining + ' từ)';
+      loadMoreBtn.onclick = function () {
+        _renderedWordsLimit += WORDS_PAGE_SIZE;
+        renderCustomWordsList(true);
+      };
+      moreWrap.appendChild(loadMoreBtn);
+      frag.appendChild(moreWrap);
+    }
+
+    list.appendChild(frag);
   }
 
   // ==================== SEARCH ====================
@@ -671,20 +762,32 @@
     saveCustomHistory();
     renderCustomHistory();
 
-    // Sync lên Cloudflare
+    // Sync lên Cloudflare (hỗ trợ chia lô tự động cho bộ từ lớn)
     if (window.WeiQuanAPI) {
-      window.WeiQuanAPI.createDeck(USER_ID, deckName, currentCustomWords.slice()).then(function (res) {
+      var wordsSnapshot = currentCustomWords.slice();
+      var isLarge = wordsSnapshot.length > 120;
+      if (isLarge && window.showToast) {
+        window.showToast('☁️ Đang đẩy "' + deckName + '" (' + wordsSnapshot.length + ' từ) lên Cloud theo từng lô...', 'info');
+      }
+      window.WeiQuanAPI.createDeck(USER_ID, deckName, wordsSnapshot, {
+        onProgress: function (uploaded, total) {
+          if (isLarge && uploaded < total && uploaded % 240 === 0 && window.showToast) {
+            window.showToast('☁️ Đang đồng bộ "' + deckName + '": ' + uploaded + '/' + total + ' từ...', 'info');
+          }
+        }
+      }).then(function (res) {
         if (res && res.success && res.deck_id) {
           newDeck.cloudId = res.deck_id;
+          newDeck.id = res.deck_id;
           saveCustomHistory();
           if (window.showToast) {
-            window.showToast('☁️ Đã lưu "' + deckName + '" lên cloud!', 'success');
+            window.showToast('☁️ Đã lưu "' + deckName + '" (' + newDeck.wordCount + ' từ) lên Cloud!', 'success');
           }
         }
       }).catch(function (err) {
         console.warn('⚠️ Lưu cloud thất bại, đã lưu local:', err);
         if (window.showToast) {
-          window.showToast('💾 Đã lưu local (cloud lỗi)', 'info');
+          window.showToast('💾 Đã lưu local (cloud lỗi: ' + (err && err.message ? err.message : 'mạng') + ')', 'warning');
         }
       });
     }
@@ -759,7 +862,21 @@
     shuffle(words);
 
     var pendingDeck = JSON.stringify({ id: deckObj.id || null, name: name, words: words });
-    localStorage.setItem('wq_pending_deck', pendingDeck);
+    try {
+      localStorage.setItem('wq_pending_deck', pendingDeck);
+    } catch (quotaErr) {
+      // Nếu bộ từ rất lớn chạm trần localStorage: dọn cache words của bộ đã có trên Cloud trước, rồi thử lại
+      saveCustomHistory();
+      try {
+        localStorage.setItem('wq_pending_deck', pendingDeck);
+      } catch (quotaErr2) {
+        // Fallback nén gọn (giữ nguyên h, p, m, ex, exp, exm, examples, bỏ tokens phụ nếu quá nặng)
+        var slimWords = words.map(function (w) {
+          return { h: w.h, p: w.p || '', m: w.m || '', ex: w.ex || '', exp: w.exp || '', exm: w.exm || '' };
+        });
+        localStorage.setItem('wq_pending_deck', JSON.stringify({ id: deckObj.id || null, name: name, words: slimWords }));
+      }
+    }
     localStorage.setItem('wq_pending_mode', mode);
 
     if (mode === 'flashcard' || mode === 'both') {
@@ -838,7 +955,95 @@
     return s.trim();
   }
 
-  // Tra cứu từ trong kho DATA và WQ_SENTENCE_BANK để tự điền Pinyin / Nghĩa / Câu ví dụ nếu thiếu
+  // Tách nhiều khối JSON nối tiếp nhau (vd: AI trả về 2-3 khối ```json [...] ``` hoặc [...] [...])
+  function extractJsonBlocks(raw) {
+    if (!raw || typeof raw !== 'string') return [];
+    var s = raw.replace(/^\uFEFF/, '');
+    var blocks = [];
+
+    // Ưu tiên tách các code fence ```json ... ``` nếu có từ 2 fence trở lên
+    var fenceMatches = [];
+    var fenceRe = /```(?:json|js|javascript)?\s*([\s\S]*?)```/gi;
+    var fm;
+    while ((fm = fenceRe.exec(s)) !== null) {
+      if (fm[1] && fm[1].trim()) fenceMatches.push(fm[1].trim());
+    }
+    if (fenceMatches.length >= 2) {
+      fenceMatches.forEach(function (chunk) {
+        try {
+          blocks.push(JSON.parse(chunk.replace(/,\s*([\]}])/g, '$1')));
+        } catch (e) { }
+      });
+      if (blocks.length > 0) return blocks;
+    }
+
+    // Quét theo độ sâu ngoặc [] / {} (bỏ qua ký tự trong chuỗi "..." )
+    var inStr = false;
+    var escape = false;
+    var depth = 0;
+    var start = -1;
+    var openChar = '';
+    var closeChar = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (inStr) {
+        if (escape) { escape = false; }
+        else if (ch === '\\') { escape = true; }
+        else if (ch === '"') { inStr = false; }
+        continue;
+      }
+      if (ch === '"') { inStr = true; continue; }
+      if (depth === 0) {
+        if (ch === '[' || ch === '{') {
+          start = i;
+          openChar = ch;
+          closeChar = ch === '[' ? ']' : '}';
+          depth = 1;
+        }
+      } else {
+        if (ch === openChar) depth++;
+        else if (ch === closeChar) {
+          depth--;
+          if (depth === 0 && start !== -1) {
+            var slice = s.slice(start, i + 1).replace(/,\s*([\]}])/g, '$1');
+            try {
+              blocks.push(JSON.parse(slice));
+            } catch (e) { }
+            start = -1;
+          }
+        }
+      }
+    }
+    return blocks;
+  }
+
+  // Tra cứu O(1) bằng Hash Map cache thay vì duyệt tuyến tính DATA cho từng từ (tránh lag khi nhập hàng nghìn từ)
+  var _fallbackWordMap = null;
+  var _fallbackMapLevelCount = -1;
+
+  function ensureFallbackWordMap() {
+    if (typeof DATA === 'undefined' || !DATA) return null;
+    var levels = Object.keys(DATA);
+    if (_fallbackWordMap && _fallbackMapLevelCount === levels.length) {
+      return _fallbackWordMap;
+    }
+    var map = Object.create(null);
+    for (var i = 0; i < levels.length; i++) {
+      if (levels[i] === 'custom') continue;
+      var arr = DATA[levels[i]];
+      if (!Array.isArray(arr)) continue;
+      for (var j = 0; j < arr.length; j++) {
+        var item = arr[j];
+        if (item && item.h && !map[item.h]) {
+          map[item.h] = item;
+        }
+      }
+    }
+    _fallbackWordMap = map;
+    _fallbackMapLevelCount = levels.length;
+    return map;
+  }
+
   function lookupWordFallback(hanzi) {
     if (!hanzi) return null;
     var key = String(hanzi).trim();
@@ -846,17 +1051,8 @@
       var sb = window.WQ_SENTENCE_BANK[key];
       if (sb.p || sb.m || sb.ex) return sb;
     }
-    if (typeof DATA !== 'undefined' && DATA) {
-      var levels = Object.keys(DATA);
-      for (var i = 0; i < levels.length; i++) {
-        var arr = DATA[levels[i]];
-        if (!Array.isArray(arr)) continue;
-        for (var j = 0; j < arr.length; j++) {
-          if (arr[j] && arr[j].h === key) return arr[j];
-        }
-      }
-    }
-    return null;
+    var map = ensureFallbackWordMap();
+    return (map && map[key]) || null;
   }
 
   function normalizeImportedWord(rawItem) {
@@ -917,37 +1113,60 @@
         return { success: false, error: 'Nội dung JSON đang trống' };
       }
 
-      var parsed = JSON.parse(cleaned);
+      var parsedBlocks = [];
+      try {
+        parsedBlocks = [JSON.parse(cleaned)];
+      } catch (singleErr) {
+        // Thử tách nhiều khối JSON nối tiếp (vd: copy 2-3 lượt từ AI nối vào nhau)
+        parsedBlocks = extractJsonBlocks(jsonString);
+        if (!parsedBlocks.length) {
+          throw singleErr;
+        }
+      }
+
       var rawWords = [];
       var suggestedDeckName = '';
 
-      if (Array.isArray(parsed)) {
-        parsed.forEach(function (item) {
-          var nw = normalizeImportedWord(item);
-          if (nw) rawWords.push(nw);
-        });
-      } else if (typeof parsed === 'object' && parsed !== null) {
-        // Trường hợp 1: Object 1 từ duy nhất {"h": "你好", "p": "nǐ hǎo", "m": "Xin chào"}
-        if (parsed.h || parsed.hanzi || parsed.word || parsed.zh) {
-          var single = normalizeImportedWord(parsed);
-          if (single) rawWords.push(single);
-        } else {
-          // Trường hợp 2: Object có {"name": "Bài 11", "words": [...]} hoặc {"Bài 11": [...]}
-          if (typeof parsed.name === 'string' || typeof parsed.deck_name === 'string' || typeof parsed.title === 'string') {
-            suggestedDeckName = (parsed.name || parsed.deck_name || parsed.title || '').trim();
-          }
-          var arrayKeys = Object.keys(parsed).filter(function (k) { return Array.isArray(parsed[k]); });
-          if (!suggestedDeckName && arrayKeys.length === 1 && arrayKeys[0] !== 'words' && arrayKeys[0] !== 'data' && arrayKeys[0] !== 'items') {
-            suggestedDeckName = arrayKeys[0];
-          }
-          arrayKeys.forEach(function (key) {
-            parsed[key].forEach(function (item) {
-              var nw = normalizeImportedWord(item);
-              if (nw) rawWords.push(nw);
-            });
+      var collectFromParsed = function (parsed) {
+        if (Array.isArray(parsed)) {
+          parsed.forEach(function (item) {
+            // Hỗ trợ cả mảng các bộ từ [{name, words: [...]}, ...]
+            if (item && typeof item === 'object' && !Array.isArray(item) && !item.h && !item.hanzi && !item.word && Array.isArray(item.words)) {
+              if (!suggestedDeckName && typeof item.name === 'string') suggestedDeckName = item.name.trim();
+              item.words.forEach(function (subW) {
+                var subNw = normalizeImportedWord(subW);
+                if (subNw) rawWords.push(subNw);
+              });
+              return;
+            }
+            var nw = normalizeImportedWord(item);
+            if (nw) rawWords.push(nw);
           });
+        } else if (typeof parsed === 'object' && parsed !== null) {
+          // Trường hợp 1: Object 1 từ duy nhất {"h": "你好", "p": "nǐ hǎo", "m": "Xin chào"}
+          if (parsed.h || parsed.hanzi || parsed.word || parsed.zh) {
+            var single = normalizeImportedWord(parsed);
+            if (single) rawWords.push(single);
+          } else {
+            // Trường hợp 2: Object có {"name": "Bài 11", "words": [...]} hoặc {"Bài 11": [...]}
+            if (!suggestedDeckName && (typeof parsed.name === 'string' || typeof parsed.deck_name === 'string' || typeof parsed.title === 'string')) {
+              suggestedDeckName = (parsed.name || parsed.deck_name || parsed.title || '').trim();
+            }
+            var arrayKeys = Object.keys(parsed).filter(function (k) { return Array.isArray(parsed[k]); });
+            if (!suggestedDeckName && arrayKeys.length === 1 && arrayKeys[0] !== 'words' && arrayKeys[0] !== 'data' && arrayKeys[0] !== 'items') {
+              suggestedDeckName = arrayKeys[0];
+            }
+            arrayKeys.forEach(function (key) {
+              parsed[key].forEach(function (item) {
+                var nw = normalizeImportedWord(item);
+                if (nw) rawWords.push(nw);
+              });
+            });
+          }
         }
-      }
+      };
+
+      parsedBlocks.forEach(collectFromParsed);
 
       // Gộp các object cùng chữ Hán "h" thành 1 từ với mảng "examples" chứa tất cả các câu ví dụ
       var words = typeof window.deduplicateWords === 'function' ? window.deduplicateWords(rawWords) : rawWords;
@@ -964,7 +1183,8 @@
         count: words.length,
         withExCount: withExCount,
         totalSentencesCount: totalSentencesCount,
-        suggestedDeckName: suggestedDeckName
+        suggestedDeckName: suggestedDeckName,
+        mergedBlocks: parsedBlocks.length
       };
     } catch (error) {
       return { success: false, error: error.message };
@@ -1028,12 +1248,15 @@
     var multiSentNote = res.totalSentencesCount > res.withExCount
       ? ' · Tổng <b>' + res.totalSentencesCount + ' câu ví dụ</b> (tự động random câu khi học 🎲)'
       : ' (có <b>' + res.withExCount + '/' + res.count + '</b> câu ví dụ ghép câu)';
+    var sizeKb = Math.max(1, Math.round(raw.length / 1024));
+    var blockNote = res.mergedBlocks > 1 ? ' · đã tự gộp <b>' + res.mergedBlocks + ' khối JSON</b>' : '';
+    var chunkNote = res.count > 120 ? ' · sẽ tự chia lô khi lưu Cloud ☁️' : '';
 
     liveStatus.style.background = 'rgba(16, 185, 129, 0.08)';
     liveStatus.style.borderColor = 'rgba(16, 185, 129, 0.35)';
     liveStatus.innerHTML =
       '<div style="color: var(--neon-green); font-weight: 700; margin-bottom: 6px;">' +
-      '✅ JSON hợp lệ: Nhận diện <b>' + res.count + ' từ vựng</b>' + multiSentNote +
+      '✅ JSON hợp lệ: Nhận diện <b>' + res.count + ' từ vựng</b> (~' + sizeKb + ' KB)' + multiSentNote + blockNote + chunkNote +
       '</div>' +
       '<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">' + previewChips + '</div>';
   }
@@ -1068,13 +1291,24 @@
     };
 
     customHistory.unshift(newDeck);
-    saveCustomHistory();
+    var savedLocal = saveCustomHistory();
     renderCustomHistory();
 
     if (window.WeiQuanAPI) {
-      window.WeiQuanAPI.createDeck(USER_ID, finalName, wordsToSave.slice()).then(function (res) {
+      var isLarge = wordsToSave.length > 120;
+      if (isLarge && window.showToast) {
+        window.showToast('☁️ Đang tải "' + finalName + '" (' + wordsToSave.length + ' từ) lên Cloud theo từng lô...', 'info');
+      }
+      window.WeiQuanAPI.createDeck(USER_ID, finalName, wordsToSave.slice(), {
+        onProgress: function (uploaded, total) {
+          if (isLarge && uploaded < total && uploaded % 240 === 0 && window.showToast) {
+            window.showToast('☁️ Đang đồng bộ "' + finalName + '": ' + uploaded + '/' + total + ' từ...', 'info');
+          }
+        }
+      }).then(function (res) {
         if (res && res.success && res.deck_id) {
           newDeck.cloudId = res.deck_id;
+          newDeck.id = res.deck_id;
           saveCustomHistory();
           if (window.showToast) {
             window.showToast('☁️ Đã lưu "' + finalName + '" (' + newDeck.wordCount + ' từ) lên Cloud!', 'success');
@@ -1082,11 +1316,14 @@
         }
       }).catch(function (err) {
         console.warn('⚠️ Lưu cloud thất bại, đã lưu local:', err);
+        if (window.showToast) {
+          window.showToast('⚠️ Lưu Cloud thất bại (' + (err && err.message ? err.message : 'lỗi mạng') + ') — ' + (savedLocal ? 'đã giữ bản local' : 'vui lòng thử lại!'), 'warning');
+        }
       });
     }
 
     if (window.showToast) {
-      window.showToast('✅ Đã nhập & lưu bộ từ "' + finalName + '" (' + newDeck.wordCount + ' từ)!', 'success');
+      window.showToast('✅ Đã nhập bộ từ "' + finalName + '" (' + newDeck.wordCount + ' từ)!', 'success');
     }
   }
 
@@ -1126,10 +1363,16 @@
 
     var newWords = [];
     var duplicateWords = [];
+    var existingIdxMap = Object.create(null);
+    for (var ci = 0; ci < currentCustomWords.length; ci++) {
+      if (currentCustomWords[ci] && currentCustomWords[ci].h) {
+        existingIdxMap[currentCustomWords[ci].h] = ci;
+      }
+    }
 
     result.words.forEach(function (word) {
-      var existingIndex = currentCustomWords.findIndex(function (w) { return w.h === word.h; });
-      if (existingIndex === -1) {
+      var existingIndex = existingIdxMap[word.h];
+      if (existingIndex === undefined) {
         newWords.push(word);
       } else {
         duplicateWords.push({ word: word, existing: currentCustomWords[existingIndex], index: existingIndex });
@@ -1361,7 +1604,22 @@
     }
 
     if (jsonTextInput) {
-      jsonTextInput.addEventListener('input', updateJsonLiveStatus);
+      var _liveStatusTimer = null;
+      jsonTextInput.addEventListener('input', function () {
+        clearTimeout(_liveStatusTimer);
+        var len = jsonTextInput.value.length;
+        var delay = len > 40000 ? 450 : 200;
+        if (len > 40000) {
+          var liveStatusEl = document.getElementById('jsonLiveStatus');
+          if (liveStatusEl) {
+            liveStatusEl.style.display = 'block';
+            liveStatusEl.style.background = 'rgba(59, 130, 246, 0.08)';
+            liveStatusEl.style.borderColor = 'rgba(59, 130, 246, 0.35)';
+            liveStatusEl.innerHTML = '<div style="color: #3B82F6; font-weight: 600;">⏳ Đang phân tích JSON lớn (~' + Math.round(len / 1024) + ' KB)...</div>';
+          }
+        }
+        _liveStatusTimer = setTimeout(updateJsonLiveStatus, delay);
+      });
     }
 
     if (jsonFileInput) {

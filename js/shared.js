@@ -459,24 +459,21 @@ window.pickRandomSentenceVariant = pickRandomSentenceVariant;
 
 function deduplicateWords(arr) {
   if (!Array.isArray(arr)) return [];
-  const map = new Map();
+  const idxMap = new Map();
   const result = [];
-  arr.forEach(w => {
-    if (!w || !w.h) return;
+  for (let i = 0; i < arr.length; i++) {
+    const w = arr[i];
+    if (!w || !w.h) continue;
     const key = w.h.trim();
-    if (!map.has(key)) {
+    if (!idxMap.has(key)) {
       const ew = enrichWordWithSentence(w);
-      map.set(key, ew);
+      idxMap.set(key, result.length);
       result.push(ew);
     } else {
-      const idx = result.findIndex(item => item.h.trim() === key);
-      if (idx !== -1) {
-        const merged = mergeWordExamples(result[idx], w);
-        result[idx] = merged;
-        map.set(key, merged);
-      }
+      const idx = idxMap.get(key);
+      result[idx] = mergeWordExamples(result[idx], w);
     }
-  });
+  }
   return result;
 }
 
