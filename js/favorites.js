@@ -12,10 +12,9 @@ function renderFavModalList() {
 
   if (!favs || favs.length === 0) {
     listEl.innerHTML =
-      '<div style="text-align: center; padding: 60px 20px; color: var(--text-muted);">' +
-        '<div style="font-size: 3rem; margin-bottom: 16px;">❤️</div>' +
-        '<p style="font-size: 1rem;">Chưa có từ yêu thích nào.</p>' +
-        '<p style="font-size: 0.9rem; margin-top: 8px;">Nhấn ⭐ trong Flashcard để thêm từ vào đây.</p>' +
+      '<div style="text-align: center; padding: 56px 20px; color: var(--text-muted);">' +
+        '<p style="font-size: 1rem; font-weight: 500; color: var(--text-primary);">Chưa có từ yêu thích</p>' +
+        '<p style="font-size: 0.88rem; margin-top: 8px;">Bấm biểu tượng ngôi sao trong Flashcard hoặc Luyện viết để lưu từ vào đây</p>' +
       '</div>';
     return;
   }
@@ -28,9 +27,7 @@ function renderFavModalList() {
     card.style.cssText = 'display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; margin-bottom: 10px; gap: 12px;';
 
     // Left: word info
-    var esc = window.escapeHtml || function (s) {
-      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    };
+    var esc = window.escapeHtml;
     var infoDiv = document.createElement('div');
     infoDiv.style.cssText = 'flex: 1; min-width: 0;';
     infoDiv.innerHTML =

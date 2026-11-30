@@ -38,9 +38,7 @@ function renderStatsSection() {
   var customDecks = [];
   try { customDecks = JSON.parse(localStorage.getItem('wq_custom_decks')) || []; } catch(e) {}
 
-  var esc = window.escapeHtml || function (s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  };
+  var esc = window.escapeHtml;
 
   // ---------- Compute per-level progress ----------
   var levelStats = {};
@@ -73,22 +71,22 @@ function renderStatsSection() {
   // ---------- Build HTML ----------
   var html = '';
 
-  // Summary cards
+  // Summary cards — calm Xuan-paper typography, tabular numbers, single cinnabar accent
   html += '<div class="stats-summary-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px;">';
 
-  html += _statCard('📚', 'Đã học', learnedList.length + ' từ', 'var(--accent-purple)');
-  html += _statCard('🔥', 'Chuỗi ngày', streak + ' ngày', '#f59e0b');
-  html += _statCard('❤️', 'Yêu thích', favList.length + ' từ', '#ec4899');
-  html += _statCard('🔄', 'Ôn tập hôm nay', dueToday + ' từ', '#06b6d4');
-  html += _statCard('🧠', 'Tổng ôn tập', totalReviewed + ' lượt', '#10b981');
-  html += _statCard('📝', 'Bộ tự tạo', customDecks.length + ' bộ', '#8b5cf6');
+  html += _statCard('Đã học', learnedList.length + ' từ', true);
+  html += _statCard('Chuỗi ngày', streak + ' ngày', false);
+  html += _statCard('Yêu thích', favList.length + ' từ', false);
+  html += _statCard('Ôn tập hôm nay', dueToday + ' từ', false);
+  html += _statCard('Tổng ôn tập', totalReviewed + ' lượt', false);
+  html += _statCard('Bộ tự tạo', customDecks.length + ' bộ', false);
 
   html += '</div>';
 
   // Per-level progress
   if (Object.keys(levelStats).length > 0) {
-    html += '<h3 style="margin-bottom: 16px; color: var(--text-primary);">Tiến độ từng cấp HSK</h3>';
-    html += '<div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px;">';
+    html += '<h3 style="margin-bottom: 16px; font-weight: 600; color: var(--text-primary);">Tiến độ từng cấp HSK</h3>';
+    html += '<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px;">';
 
     Object.keys(levelStats).forEach(function(lvl) {
       var s = levelStats[lvl];
@@ -96,7 +94,7 @@ function renderStatsSection() {
       html += '<div class="glass-card" style="padding: 16px 20px;">';
       html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">';
       html += '<span style="font-weight: 600; color: var(--text-primary);">' + esc(lvl) + '</span>';
-      html += '<span style="font-size: 0.85rem; color: var(--text-secondary);">' + s.learned + ' / ' + s.total + ' từ (' + pct + '%)</span>';
+      html += '<span class="wq-stat-num" style="font-size: 0.85rem; color: var(--text-secondary);">' + s.learned + ' / ' + s.total + ' từ (' + pct + '%)</span>';
       html += '</div>';
       html += '<div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ' + pct + '%;"></div></div>';
       html += '</div>';
@@ -114,21 +112,21 @@ function renderStatsSection() {
     });
     var topWords = srsKeys.slice(0, 10);
 
-    html += '<h3 style="margin-bottom: 16px; color: var(--text-primary);">📈 Từ ôn tập nhiều nhất</h3>';
+    html += '<h3 style="margin-bottom: 16px; font-weight: 600; color: var(--text-primary);">Từ ôn tập nhiều nhất</h3>';
     html += '<div class="glass-card" style="padding: 16px 20px; margin-bottom: 28px;">';
     html += '<table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">';
     html += '<thead><tr style="color: var(--text-muted);">';
-    html += '<th style="text-align: left; padding: 6px 10px;">Chữ</th>';
-    html += '<th style="text-align: left; padding: 6px 10px;">Lần ôn</th>';
-    html += '<th style="text-align: left; padding: 6px 10px;">Ôn tiếp</th>';
+    html += '<th style="text-align: left; padding: 8px 10px; font-weight: 500;">Chữ</th>';
+    html += '<th style="text-align: right; padding: 8px 10px; font-weight: 500;">Lần ôn</th>';
+    html += '<th style="text-align: right; padding: 8px 10px; font-weight: 500;">Ôn tiếp</th>';
     html += '</tr></thead><tbody>';
 
     topWords.forEach(function(h) {
       var item = srsData[h];
-      html += '<tr style="border-top: 1px solid var(--glass-border);">';
-      html += '<td style="padding: 8px 10px; font-size: 1.1rem; color: var(--text-primary);">' + esc(h) + '</td>';
-      html += '<td style="padding: 8px 10px; color: var(--text-secondary);">' + (item.reviewCount || 0) + '</td>';
-      html += '<td style="padding: 8px 10px; color: var(--text-secondary);">' + esc(item.nextReview || '—') + '</td>';
+      html += '<tr style="border-top: 1px solid var(--border-subtle);">';
+      html += '<td style="padding: 10px; font-size: 1.05rem; color: var(--text-primary);">' + esc(h) + '</td>';
+      html += '<td class="wq-stat-num" style="text-align: right; padding: 10px; color: var(--text-secondary);">' + (item.reviewCount || 0) + '</td>';
+      html += '<td class="wq-stat-num" style="text-align: right; padding: 10px; color: var(--text-secondary);">' + esc(item.nextReview || '—') + '</td>';
       html += '</tr>';
     });
 
@@ -143,12 +141,12 @@ function renderStatsSection() {
       return item && item.nextReview && item.nextReview <= today;
     }).slice(0, 20);
 
-    html += '<h3 style="margin-bottom: 16px; color: var(--text-primary);">🔔 Từ cần ôn hôm nay (' + dueToday + ' từ)</h3>';
+    html += '<h3 style="margin-bottom: 16px; font-weight: 600; color: var(--text-primary);">Từ cần ôn hôm nay (' + dueToday + ' từ)</h3>';
     html += '<div class="glass-card" style="padding: 16px 20px; margin-bottom: 28px;">';
-    html += '<div style="display: flex; flex-wrap: wrap; gap: 10px;">';
+    html += '<div style="display: flex; flex-wrap: wrap; gap: 8px;">';
 
     dueWords.forEach(function(h) {
-      html += '<span style="background: rgba(139,92,246,0.15); border: 1px solid var(--accent-purple); border-radius: 8px; padding: 6px 12px; font-size: 1rem; color: var(--text-primary);">' + esc(h) + '</span>';
+      html += '<span style="background: var(--accent-red-subtle); border: 1px solid var(--accent-red-border); border-radius: 8px; padding: 6px 12px; font-size: 1rem; color: var(--text-primary);">' + esc(h) + '</span>';
     });
 
     if (dueToday > 20) {
@@ -160,11 +158,11 @@ function renderStatsSection() {
 
   // Favorites list preview
   if (favList.length > 0) {
-    html += '<h3 style="margin-bottom: 16px; color: var(--text-primary);">❤️ Từ yêu thích (' + favList.length + ')</h3>';
+    html += '<h3 style="margin-bottom: 16px; font-weight: 600; color: var(--text-primary);">Từ yêu thích (' + favList.length + ')</h3>';
     html += '<div class="glass-card" style="padding: 16px 20px;">';
-    html += '<div style="display: flex; flex-wrap: wrap; gap: 10px;">';
+    html += '<div style="display: flex; flex-wrap: wrap; gap: 8px;">';
     favList.slice(0, 30).forEach(function(w) {
-      html += '<span title="' + esc(w.p || '') + ' — ' + esc(w.m || '') + '" style="background: rgba(236,72,153,0.12); border: 1px solid #ec4899; border-radius: 8px; padding: 6px 12px; font-size: 1rem; color: var(--text-primary); cursor: default;">' + esc(w.h) + '</span>';
+      html += '<span title="' + esc(w.p || '') + ' — ' + esc(w.m || '') + '" style="background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 6px 12px; font-size: 1rem; color: var(--text-primary); cursor: default;">' + esc(w.h) + '</span>';
     });
     if (favList.length > 30) {
       html += '<span style="color: var(--text-muted); font-size: 0.85rem; align-self: center;">…và ' + (favList.length - 30) + ' từ khác</span>';
@@ -175,12 +173,12 @@ function renderStatsSection() {
   bodyEl.innerHTML = html;
 }
 
-// ---------- Helper: small summary card ----------
-function _statCard(icon, label, value, color) {
-  return '<div class="glass-card" style="padding: 18px; text-align: center; border-top: 3px solid ' + color + ';">' +
-    '<div style="font-size: 1.8rem; margin-bottom: 6px;">' + icon + '</div>' +
-    '<div style="font-size: 1.3rem; font-weight: 700; color: ' + color + '; margin-bottom: 4px;">' + value + '</div>' +
-    '<div style="font-size: 0.8rem; color: var(--text-muted);">' + label + '</div>' +
+// ---------- Helper: calm typographic summary card ----------
+function _statCard(label, value, isPrimary) {
+  var valColor = isPrimary ? 'var(--accent-red)' : 'var(--text-primary)';
+  return '<div class="glass-card" style="padding: 16px 20px; text-align: left;">' +
+    '<div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;">' + label + '</div>' +
+    '<div class="wq-stat-num" style="font-size: 1.4rem; font-weight: 600; color: ' + valColor + ';">' + value + '</div>' +
     '</div>';
 }
 

@@ -122,33 +122,7 @@ function newQuiz() {
 
 // ==================== RECORD SRS ====================
 function recordSrsAnswer(wordStr, isCorrect) {
-  if (!wordStr) return;
-  const srs = (window.WQStorage && WQStorage.getSRS())
-    || JSON.parse(localStorage.getItem('wq_srs')) || {};
-
-  if (!srs[wordStr]) {
-    srs[wordStr] = { reviewCount: 0, interval: 1, nextReview: '' };
-  }
-
-  const item = srs[wordStr];
-  if (isCorrect) {
-    item.reviewCount += 1;
-    item.interval = item.reviewCount === 1 ? 1 : item.interval * 2;
-  } else {
-    item.reviewCount = 0;
-    item.interval = 1;
-  }
-
-  const nextDate = new Date();
-  nextDate.setDate(nextDate.getDate() + item.interval);
-  item.nextReview = nextDate.toISOString().split('T')[0];
-  srs[wordStr] = item;
-
-  if (window.WQStorage) {
-    WQStorage.saveSRS(srs);
-  } else {
-    localStorage.setItem('wq_srs', JSON.stringify(srs));
-  }
+  if (typeof window.recordWordSRS === 'function') window.recordWordSRS(wordStr, isCorrect, false);
 }
 
 // ==================== ANSWER ====================
@@ -241,37 +215,25 @@ function renderQuizHskGrid() {
   if (!grid || typeof DATA === 'undefined') return;
 
   grid.innerHTML = '';
-  const colors = [
-    'linear-gradient(135deg, #06B6D4 0%, #0891B2 100%)',
-    'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-    'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-    'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
-    'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
-    'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)'
-  ];
+  const esc = window.escapeHtml;
 
-  const esc = window.escapeHtml || function (s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  };
-
-  Object.keys(DATA).filter(function (lvl) { return lvl !== 'custom'; }).forEach(function (lvl, index) {
+  Object.keys(DATA).filter(function (lvl) { return lvl !== 'custom'; }).forEach(function (lvl) {
     const words = DATA[lvl];
     if (!words || words.length === 0) return;
     const total = words.length;
-    const color = colors[index % colors.length];
 
     const card = document.createElement('div');
     card.className = 'hsk-card';
-    card.style.setProperty('--card-color', color);
+    card.style.setProperty('--card-color', 'var(--accent-red)');
     card.innerHTML =
       '<div class="hsk-card-header">' +
       '<h4>' + esc(lvl) + '</h4>' +
       '<span class="word-count">' + total + ' từ</span>' +
       '</div>' +
       '<div style="margin: 16px 0; color: var(--text-secondary); font-size: 0.9rem;">' +
-      'Làm trắc nghiệm với ' + total + ' từ vựng' +
+      'Trắc nghiệm ' + total + ' từ vựng' +
       '</div>' +
-      '<button class="btn start-learn-btn" style="background: ' + color + '; border: none; color: #fff;">✏️ Bắt đầu Quiz</button>';
+      '<button class="btn start-learn-btn">Bắt đầu</button>';
 
     card.querySelector('.start-learn-btn').onclick = function () {
       startQuizWithDeck({ name: lvl, words: words });
@@ -340,24 +302,22 @@ async function renderQuizCustomDecks() {
     return;
   }
 
-  const esc = window.escapeHtml || function (s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  };
+  const esc = window.escapeHtml;
 
   list.innerHTML = '';
   customDecks.forEach(function (d) {
     const card = document.createElement('div');
     card.className = 'hsk-card';
-    card.style.setProperty('--card-color', 'var(--accent-gradient)');
+    card.style.setProperty('--card-color', 'var(--accent-red)');
     card.innerHTML =
       '<div class="hsk-card-header">' +
-      '<h4>📚 ' + esc(d.name) + '</h4>' +
+      '<h4>' + esc(d.name) + '</h4>' +
       '<span class="word-count">' + (d.wordCount || (d.words && d.words.length) || 0) + ' từ</span>' +
       '</div>' +
       '<div style="margin: 16px 0; color: var(--text-secondary); font-size: 0.85rem;">' +
-      '📅 ' + esc(d.createdAt || '') +
+      esc(d.createdAt || 'Đã đồng bộ Cloud') +
       '</div>' +
-      '<button class="btn start-learn-btn" style="background: var(--accent-gradient); border: none; color: #fff;">✏️ Bắt đầu Quiz</button>';
+      '<button class="btn start-learn-btn">Bắt đầu</button>';
 
     card.querySelector('.start-learn-btn').onclick = async function () {
       let words = d.words || [];

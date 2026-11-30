@@ -132,9 +132,9 @@ function renderReviewStatus() {
   var knownBtn = document.getElementById('fcMarkKnownBtn');
   var cardStatusTag = document.getElementById('fcCardStatusTag');
 
-  if (knownBadge) knownBadge.textContent = '✓ Đã thuộc: ' + _fcKnownSet.size;
+  if (knownBadge) knownBadge.textContent = 'Đã thuộc: ' + _fcKnownSet.size;
   if (unknownBadge) {
-    unknownBadge.textContent = '✗ Chưa thuộc: ' + _fcUnknownSet.size;
+    unknownBadge.textContent = 'Chưa thuộc: ' + _fcUnknownSet.size;
     unknownBadge.classList.toggle('has-items', _fcUnknownSet.size > 0);
   }
   if (modeBadge) {
@@ -225,10 +225,7 @@ function closeFlashCompleteModal() {
 function openFlashCompleteModal() {
   stopAutoplay();
   var modal = document.getElementById('fcCompleteModal');
-  if (!modal) {
-    promptFlashcardComplete();
-    return;
-  }
+  if (!modal) return;
 
   var fullCount = (_fcFullDeck && _fcFullDeck.length) ? _fcFullDeck.length : ((window.AppState.deck && window.AppState.deck.length) || 0);
   var unknownCount = _fcUnknownSet.size;
@@ -243,11 +240,10 @@ function openFlashCompleteModal() {
   var fullBtn = document.getElementById('fcStudyFullBtn');
   var quizBtn = document.getElementById('fcGoQuizBtn');
 
-  if (iconEl) iconEl.textContent = unknownCount === 0 ? '🏆' : '🎉';
   if (titleEl) {
     titleEl.textContent = unknownCount === 0
-      ? 'Tuyệt vời! Đã hoàn thành bộ thẻ!'
-      : 'Hoàn thành vòng Flashcard!';
+      ? 'Đã hoàn thành bộ thẻ'
+      : 'Hoàn thành vòng Flashcard';
   }
   if (summaryEl) {
     summaryEl.innerHTML =
@@ -257,19 +253,19 @@ function openFlashCompleteModal() {
   }
   if (msgEl) {
     msgEl.textContent = unknownCount > 0
-      ? 'Bạn còn ' + unknownCount + ' từ chưa thuộc. Bạn muốn ôn tập trung những từ chưa thuộc hay học lại toàn bộ?'
-      : 'Bạn không còn từ nào bị đánh dấu chưa thuộc. Chọn bước tiếp theo bên dưới nhé!';
+      ? 'Còn ' + unknownCount + ' từ chưa thuộc. Chọn ôn tập trung các từ này hoặc học lại toàn bộ.'
+      : 'Không còn từ nào đánh dấu chưa thuộc. Chọn bước tiếp theo bên dưới.';
   }
   if (unknownBtn) {
     if (unknownCount > 0) {
       unknownBtn.style.display = 'inline-flex';
-      unknownBtn.textContent = '🔁 Học lại từ chưa thuộc (' + unknownCount + ' từ)';
+      unknownBtn.textContent = 'Học lại từ chưa thuộc (' + unknownCount + ' từ)';
     } else {
       unknownBtn.style.display = 'none';
     }
   }
   if (fullBtn) {
-    fullBtn.textContent = '📚 Học lại toàn bộ (Full ' + fullCount + ' từ)';
+    fullBtn.textContent = 'Học lại toàn bộ (' + fullCount + ' từ)';
     fullBtn.className = unknownCount > 0
       ? 'wq-popup-btn wq-popup-btn-secondary'
       : 'wq-popup-btn wq-popup-btn-primary';
@@ -588,41 +584,6 @@ function runAutoplayCycle() {
     }
   }, updateInterval);
 }
-
-// ---------- promptFlashcardComplete ----------
-// CHỈ kích hoạt khi người dùng ĐÃ Ở TỪ CUỐI CÙNG và BẤM TIẾP TỤC (fcNext)
-// Tránh việc vừa chuyển sang từ cuối chưa kịp đọc, chưa kịp lật đã bị popup chặn họng!
-async function promptFlashcardComplete() {
-  var deck = window.AppState.deck;
-  var pendingMode = localStorage.getItem('wq_pending_mode');
-  if (!deck || !deck.length) return;
-
-  var confirmed = window.wqPopup
-    ? await window.wqPopup.confirm({
-      icon: '🎉',
-      title: 'Đã xem hết Flashcard!',
-      message: 'Bạn đã xem xong toàn bộ các từ vựng trong bộ này.\nBạn có muốn chuyển sang phần ✏️ Trắc nghiệm để kiểm tra phản xạ không?',
-      confirmText: '✏️ Làm Trắc nghiệm',
-      cancelText: 'Ôn lại từ đầu'
-    })
-    : confirm('🎉 Bạn đã xem xong toàn bộ Flashcard!\nBạn có muốn chuyển sang phần Trắc nghiệm không?');
-
-  if (confirmed) {
-    var deckName = window.AppState.level || 'Custom';
-    localStorage.setItem('wq_pending_deck', JSON.stringify({ name: deckName, words: deck }));
-    localStorage.setItem('wq_pending_mode', 'both');
-    if (typeof showToast === 'function') showToast('✏️ Chuyển sang Trắc nghiệm!', 'info');
-    window.location.href = '../pages/quiz.html';
-  } else {
-    // Người dùng chọn ôn lại: đưa về từ đầu tiên, KHÔNG xóa wq_pending_mode để học xong vẫn chuyển tiếp được!
-    window.AppState.fcIdx = 0;
-    if (typeof fcIdx !== 'undefined') fcIdx = 0;
-    renderFlash();
-    if (typeof saveProgress === 'function') saveProgress();
-  }
-}
-window.promptFlashcardComplete = promptFlashcardComplete;
-window.checkFlashcardComplete = promptFlashcardComplete;
 
 // ---------- DOMContentLoaded ----------
 document.addEventListener('DOMContentLoaded', function () {

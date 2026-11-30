@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WenQing Chinese — Cài đặt</title>
-<link rel="stylesheet" href="../styles.css?v=38">
+<link rel="stylesheet" href="../styles.css?v=40">
 </head>
 <body>
 
 <div id="page-main-content">
   <section class="app-section active" id="section-settings">
     <div class="glass-card settings-card">
-      <h3>⚙️ Cài đặt ứng dụng</h3>
-      <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 16px 0;">
+      <h3 style="font-weight: 600;">Cài đặt ứng dụng</h3>
+      <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 16px 0;">
       <div class="settings-group">
         <div class="settings-item">
           <div class="settings-info">
@@ -22,8 +22,8 @@
           <button class="theme-switch settings-theme-switch" id="settingsThemeBtn" type="button" role="switch" aria-label="Chuyển đổi giao diện Sáng / Tối">
             <span class="theme-switch-label">Tone Sáng (Trắng)</span>
             <span class="theme-switch-track">
-              <span class="theme-switch-icon sun">☀️</span>
-              <span class="theme-switch-icon moon">🌙</span>
+              <span class="theme-switch-icon sun" aria-hidden="true">☀</span>
+              <span class="theme-switch-icon moon" aria-hidden="true">☾</span>
               <span class="theme-switch-thumb"></span>
             </span>
           </button>
@@ -31,10 +31,10 @@
         <div class="settings-item">
           <div class="settings-info">
             <h4>Tốc độ chạy tự động (Flashcard)</h4>
-            <p>Khoảng thời gian chuyển từ khi bật tính năng Autoplay.</p>
+            <p>Khoảng thời gian chuyển từ khi bật tính năng tự động phát.</p>
           </div>
           <div class="select-wrapper" style="width: auto;">
-            <select id="settingsAutoplaySpeed" style="padding: 8px 16px; border-radius: 12px;">
+            <select id="settingsAutoplaySpeed" style="padding: 8px 16px; border-radius: 10px;">
               <option value="3000">3 giây</option>
               <option value="5000" selected>5 giây</option>
               <option value="8000">8 giây</option>
@@ -42,15 +42,15 @@
           </div>
         </div>
       </div>
-      <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 16px 0;">
+      <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 16px 0;">
       <div class="settings-group">
         <div class="settings-item">
           <div class="settings-info">
-            <h4 style="color: var(--neon-red);">Xóa dữ liệu tiến độ</h4>
+            <h4 style="color: var(--accent-red);">Xóa dữ liệu tiến độ</h4>
             <p>Khôi phục lại toàn bộ dữ liệu học tập về trạng thái ban đầu. Hành động này không thể hoàn tác.</p>
           </div>
-          <button class="btn" id="resetProgressBtn" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.4); color: var(--neon-red); padding: 10px 18px; border-radius: 12px; font-weight: 600;">
-            🗑️ Xóa tiến trình
+          <button class="btn" id="resetProgressBtn" style="background: var(--accent-red-subtle); border-color: var(--accent-red-border); color: var(--accent-red); padding: 10px 16px; border-radius: 10px; font-weight: 600;">
+            Xóa tiến trình
           </button>
         </div>
       </div>

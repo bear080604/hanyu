@@ -250,9 +250,7 @@
   function renderCustomHistory() {
     var list = document.getElementById('customHistoryList');
     if (!list) return;
-    var esc = window.escapeHtml || function (s) {
-      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    };
+    var esc = window.escapeHtml;
 
     if (customHistory.length === 0) {
       list.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-muted);">Chưa có lịch sử</div>';
@@ -393,9 +391,7 @@
     }
 
     list.innerHTML = '';
-    var esc = window.escapeHtml || function (s) {
-      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    };
+    var esc = window.escapeHtml;
     var frag = document.createDocumentFragment();
     var limit = Math.min(currentCustomWords.length, _renderedWordsLimit);
     for (var index = 0; index < limit; index++) {
@@ -407,19 +403,19 @@
         var exList = Array.isArray(ew.examples) && ew.examples.length > 0 ? ew.examples : (ew.ex ? [{ ex: ew.ex, exm: ew.exm }] : []);
         if (exList.length > 1) {
           exHtml = '<div style="margin-top: 6px; display: flex; flex-direction: column; gap: 3px;">' +
-            '<div style="font-size: 0.74rem; font-weight: 700; color: var(--accent-purple);">🎲 ' + exList.length + ' câu ví dụ (sẽ random câu khi học):</div>' +
+            '<div style="font-size: 0.74rem; font-weight: 600; color: var(--accent-red);">' + exList.length + ' câu ví dụ (tự động đổi câu khi học):</div>' +
             exList.map(function (exObj, idxEx) {
-              return '<div style="font-size: 0.79rem; color: var(--text-muted); font-style: italic; padding-left: 6px; border-left: 2px solid rgba(139,92,246,0.3);">' +
+              return '<div style="font-size: 0.79rem; color: var(--text-muted); padding-left: 8px; border-left: 2px solid var(--accent-red-border);">' +
                 (idxEx + 1) + '. ' + esc(exObj.ex) + (exObj.exm ? ' — <span style="color: var(--text-secondary);">' + esc(exObj.exm) + '</span>' : '') +
                 '</div>';
             }).join('') +
             '</div>';
         } else if (exList.length === 1) {
-          exHtml = '<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; font-style: italic;">' +
-            '💬 ' + esc(exList[0].ex) + (exList[0].exm ? ' — <span style="color: var(--text-secondary);">' + esc(exList[0].exm) + '</span>' : '') +
+          exHtml = '<div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">' +
+            esc(exList[0].ex) + (exList[0].exm ? ' — <span style="color: var(--text-secondary);">' + esc(exList[0].exm) + '</span>' : '') +
             '</div>';
         } else {
-          exHtml = '<div style="font-size: 0.78rem; color: #f59e0b; margin-top: 4px;">⚠️ Chưa có câu ví dụ (bấm ✏️ để thêm)</div>';
+          exHtml = '<div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Chưa có câu ví dụ</div>';
         }
 
         var item = document.createElement('div');
@@ -534,24 +530,10 @@
 
   // ==================== SEARCH ====================
 
-  function removePinyinTonesLocal(str) {
-    if (!str) return '';
-    var toneMap = {
-      'ā': 'a', 'á': 'a', 'ǎ': 'a', 'à': 'a',
-      'ē': 'e', 'é': 'e', 'ě': 'e', 'è': 'e',
-      'ī': 'i', 'í': 'i', 'ǐ': 'i', 'ì': 'i',
-      'ō': 'o', 'ó': 'o', 'ǒ': 'o', 'ò': 'o',
-      'ū': 'u', 'ú': 'u', 'ǔ': 'u', 'ù': 'u',
-      'ü': 'u', 'ǘ': 'u', 'ǚ': 'u', 'ǜ': 'u'
-    };
-    return str.toLowerCase().split('').map(function (c) {
-      return toneMap[c] || c;
-    }).join('').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  }
-
   function searchInDatabase(query) {
     if (!query || typeof DATA === 'undefined' || Object.keys(DATA).length === 0) return [];
-    var normQuery = removePinyinTonesLocal(query.toLowerCase());
+    var normFn = window.removePinyinTones || function (s) { return String(s || '').toLowerCase(); };
+    var normQuery = normFn(query.toLowerCase());
     var results = [];
     Object.keys(DATA).forEach(function (lvl) {
       if (!DATA[lvl]) return;
@@ -560,7 +542,7 @@
         var matchMean = w.m && w.m.toLowerCase().includes(query.toLowerCase());
         var matchPinyin = w.p && (
           w.p.toLowerCase().includes(query.toLowerCase()) ||
-          removePinyinTonesLocal(w.p).includes(normQuery)
+          normFn(w.p).includes(normQuery)
         );
         if (matchHanzi || matchMean || matchPinyin) {
           if (!results.some(function (r) { return r.h === w.h; })) {
@@ -1205,9 +1187,7 @@
     }
 
     var res = parseImportedJson(raw);
-    var esc = window.escapeHtml || function (s) {
-      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    };
+    var esc = window.escapeHtml;
     liveStatus.style.display = 'block';
 
     if (!res.success) {
@@ -1233,11 +1213,11 @@
 
     var previewChips = res.words.slice(0, 8).map(function (w) {
       var sentBadge = (Array.isArray(w.examples) && w.examples.length > 1)
-        ? ' <span style="font-size:0.72rem; color:var(--accent-purple); font-weight:700;">🎲' + w.examples.length + ' câu</span>'
+        ? ' <span style="font-size:0.72rem; color:var(--accent-red); font-weight:600;">' + w.examples.length + ' câu</span>'
         : '';
-      return '<span style="display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:8px; background:rgba(139,92,246,0.1); border:1px solid var(--glass-border); font-size:0.8rem; color:var(--text-primary);">' +
+      return '<span style="display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:6px; background:var(--bg-raised); border:1px solid var(--border-subtle); font-size:0.8rem; color:var(--text-primary);">' +
         '<b>' + esc(w.h) + '</b>' +
-        (w.p ? ' <span style="color:var(--neon-cyan);">(' + esc(w.p) + ')</span>' : '') +
+        (w.p ? ' <span style="color:var(--accent-red);">(' + esc(w.p) + ')</span>' : '') +
         sentBadge +
         '</span>';
     }).join(' ');
@@ -1446,17 +1426,15 @@
     var list = document.getElementById('duplicateList');
     if (list) {
       list.innerHTML = '';
-      var esc = window.escapeHtml || function (s) {
-        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      };
+      var esc = window.escapeHtml;
       var shown = duplicateWords.slice(0, 10);
       shown.forEach(function (d) {
         var item = document.createElement('div');
-        item.style.cssText = 'padding: 10px; margin-bottom: 8px; background: rgba(139, 92, 246, 0.04); border-radius: 10px; border: 1px solid rgba(245, 158, 11, 0.25);';
+        item.style.cssText = 'padding: 10px 12px; margin-bottom: 8px; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-subtle);';
         item.innerHTML =
           '<div style="display: flex; justify-content: space-between; margin-bottom: 4px;">' +
-          '<span style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">' + esc(d.word.h) + '</span>' +
-          '<span style="font-size: 0.85rem; color: var(--neon-cyan);">' + esc(d.word.p) + '</span>' +
+          '<span style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary);">' + esc(d.word.h) + '</span>' +
+          '<span style="font-size: 0.85rem; color: var(--accent-red);">' + esc(d.word.p) + '</span>' +
           '</div>' +
           '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.85rem;">' +
           '<div>' +

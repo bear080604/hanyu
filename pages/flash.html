@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WenQing Chinese — Flashcard</title>
-  <link rel="stylesheet" href="../styles.css?v=39">
+  <link rel="stylesheet" href="../styles.css?v=40">
 </head>
 
 <body>
@@ -38,11 +38,11 @@
       </div>
 
       <div class="fc-session-bar" id="fcSessionBar">
-        <span class="fc-stat-pill fc-stat-known" id="fcKnownBadge">✓ Đã thuộc: 0</span>
+        <span class="fc-stat-pill fc-stat-known" id="fcKnownBadge">Đã thuộc: 0</span>
         <button type="button" class="fc-stat-pill fc-stat-unknown" id="fcUnknownBadge"
-          title="Bấm để ôn nhanh các từ chưa thuộc">✗ Chưa thuộc: 0</button>
+          title="Bấm để ôn nhanh các từ chưa thuộc">Chưa thuộc: 0</button>
         <span class="fc-mode-pill" id="fcReviewModeBadge" style="display: none;">
-          🔁 Đang ôn từ chưa thuộc
+          Đang ôn từ chưa thuộc
           <button type="button" class="fc-mode-reset-btn" id="fcBackToFullBtn">Về toàn bộ</button>
         </span>
       </div>
@@ -142,19 +142,25 @@
   <div id="fcCompleteModal" class="wq-popup-overlay" style="display: none;" aria-modal="true" role="dialog"
     aria-labelledby="fcCompleteTitle">
     <div class="wq-popup-card fc-complete-card">
-      <div id="fcCompleteIcon" class="wq-popup-icon">🎉</div>
-      <h3 id="fcCompleteTitle" class="wq-popup-title">Hoàn thành vòng Flashcard!</h3>
+      <div id="fcCompleteIcon" class="wq-popup-icon" style="color: var(--accent-red); display: inline-flex;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h3 id="fcCompleteTitle" class="wq-popup-title">Hoàn thành vòng Flashcard</h3>
       <div id="fcCompleteSummary" class="fc-complete-summary"></div>
       <div id="fcCompleteMessage" class="wq-popup-message"></div>
       <div class="fc-complete-actions">
         <button type="button" class="wq-popup-btn wq-popup-btn-primary" id="fcStudyUnknownBtn" style="display: none;">
-          🔁 Học lại từ chưa thuộc
+          Học lại từ chưa thuộc
         </button>
         <button type="button" class="wq-popup-btn wq-popup-btn-secondary" id="fcStudyFullBtn">
-          📚 Học lại toàn bộ (Full)
+          Học lại toàn bộ (Full)
         </button>
         <button type="button" class="wq-popup-btn wq-popup-btn-secondary" id="fcGoQuizBtn" style="display: none;">
-          ✏️ Chuyển sang Trắc nghiệm
+          Chuyển sang Trắc nghiệm
         </button>
         <button type="button" class="fc-complete-close-link" id="fcCloseCompleteBtn">Đóng</button>
       </div>

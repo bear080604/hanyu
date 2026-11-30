@@ -549,57 +549,6 @@ function speak(t) {
   tryPlayTTS();
 }
 
-// ==================== PARTICLE ANIMATION ====================
-(function initParticleCanvas() {
-  const canvas = document.getElementById('bg-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  class Particle {
-    constructor() {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.size = Math.random() * 1.5 + 0.5;
-      this.speedX = (Math.random() - 0.5) * 0.2;
-      this.speedY = (Math.random() - 0.5) * 0.2;
-      this.color = Math.random() > 0.5 ? 'rgba(139, 92, 246, 0.3)' : 'rgba(0, 242, 254, 0.2)';
-    }
-    update() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-      if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-      if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = this.color;
-      ctx.fill();
-    }
-  }
-
-  function initParticles() {
-    particles = [];
-    for (let i = 0; i < 60; i++) particles.push(new Particle());
-  }
-  initParticles();
-
-  function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(animateParticles);
-  }
-  animateParticles();
-})();
-
 // ==================== THEME INIT ====================
 function syncThemeUI() {
   const isLight = document.documentElement.classList.contains('light-theme');
@@ -841,7 +790,7 @@ function applyRange() {
     try {
       const p = JSON.parse(localStorage.getItem('wq_pending_deck') || '{}');
       if (p.name) customName = p.name;
-    } catch (e) {}
+    } catch (e) { }
     window.AppState.level = customName;
   } else {
     window.AppState.level = level;
@@ -925,12 +874,38 @@ function loadProgress() {
   }
 }
 
-// ==================== SYNC DATA HELPER ====================
-window.WQSyncData = function () {
-  favorites = (window.WQStorage && WQStorage.getFavorites()) || JSON.parse(localStorage.getItem('wq_favorites')) || [];
-  window.AppState.favorites = favorites;
-  updateFavOptionText();
-};
+// ==================== SHARED SRS HELPER ====================
+function recordWordSRS(wordStr, isCorrect, markLearned) {
+  if (!wordStr) return;
+  if (markLearned) {
+    const progress = (window.WQStorage && WQStorage.getProgress()) ||
+      JSON.parse(localStorage.getItem('wq_progress') || '{}') || {};
+    if (!progress.learned) progress.learned = [];
+    if (!progress.learned.includes(wordStr)) {
+      progress.learned.push(wordStr);
+      if (window.WQStorage) WQStorage.saveProgress(progress);
+      else localStorage.setItem('wq_progress', JSON.stringify(progress));
+    }
+  }
+
+  const srs = (window.WQStorage && WQStorage.getSRS()) ||
+    JSON.parse(localStorage.getItem('wq_srs') || '{}') || {};
+  const item = srs[wordStr] || { reviewCount: 0, interval: 1, nextReview: '' };
+  if (isCorrect) {
+    item.reviewCount += 1;
+    item.interval = item.reviewCount === 1 ? 1 : item.interval * 2;
+  } else {
+    item.reviewCount = 0;
+    item.interval = 1;
+  }
+  const nextDate = new Date();
+  nextDate.setDate(nextDate.getDate() + item.interval);
+  item.nextReview = nextDate.toISOString().split('T')[0];
+  srs[wordStr] = item;
+  if (window.WQStorage) WQStorage.saveSRS(srs);
+  else localStorage.setItem('wq_srs', JSON.stringify(srs));
+}
+window.recordWordSRS = recordWordSRS;
 
 // ==================== SEARCH FUNCTIONALITY ====================
 function removePinyinTones(str) {
@@ -946,6 +921,7 @@ function removePinyinTones(str) {
   return str.toLowerCase().split('').map(char => toneMap[char] || char).join('')
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
+window.removePinyinTones = removePinyinTones;
 
 function getPageHref(pageFile) {
   const isInPages = location.pathname.indexOf('/pages/') !== -1;
@@ -967,7 +943,7 @@ function updateHomeDashboard() {
   const userStreakVal = document.getElementById('userStreakVal');
 
   if (welcomeText) {
-    welcomeText.textContent = 'Chào mừng bạn học tập! 👋';
+    welcomeText.textContent = 'Tổng quan học tập';
   }
 
   const learnedList = (window.WQStorage && WQStorage.getProgress() && WQStorage.getProgress().learned) ||
@@ -989,16 +965,7 @@ function renderHomeHskGrid() {
   const learnedList = (window.WQStorage && WQStorage.getProgress() && WQStorage.getProgress().learned) ||
     JSON.parse(localStorage.getItem('wq_progress'))?.learned || [];
 
-  const colors = [
-    'linear-gradient(135deg, #06B6D4 0%, #0891B2 100%)',
-    'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-    'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-    'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
-    'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
-    'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)'
-  ];
-
-  Object.keys(DATA).filter(lvl => lvl !== 'custom').forEach((lvl, index) => {
+  Object.keys(DATA).filter(lvl => lvl !== 'custom').forEach((lvl) => {
     const words = DATA[lvl];
     const total = words ? words.length : 0;
     let learnedCount = 0;
@@ -1006,11 +973,10 @@ function renderHomeHskGrid() {
       words.forEach(w => { if (learnedList.includes(w.h)) learnedCount++; });
     }
     const percent = total > 0 ? Math.round((learnedCount / total) * 100) : 0;
-    const color = colors[index % colors.length];
 
     const card = document.createElement('div');
     card.className = 'hsk-card';
-    card.style.setProperty('--card-color', color);
+    card.style.setProperty('--card-color', 'var(--accent-red)');
     card.innerHTML = `
       <div class="hsk-card-header">
         <h4>${escapeHtml(lvl)}</h4>
@@ -1025,7 +991,7 @@ function renderHomeHskGrid() {
           <div class="progress-bar-fill" style="width: ${percent}%;"></div>
         </div>
       </div>
-      <button class="btn start-learn-btn" style="background: ${color}; border: none; color: #fff;">Học ngay</button>
+      <button class="btn start-learn-btn">Học ngay</button>
     `;
 
     card.querySelector('.start-learn-btn').onclick = () => {

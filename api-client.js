@@ -34,34 +34,6 @@ class WeiQuanAPI {
     }
   }
 
-  // ==================== VOCABULARY ====================
-
-  async getVocabulary(params = {}) {
-    const query = new URLSearchParams(params).toString();
-    return this.request(`/api/vocabulary?${query}`);
-  }
-
-  async getVocabularyById(id) {
-    return this.request(`/api/vocabulary/${id}`);
-  }
-
-  async addVocabulary(data) {
-    return this.request('/api/vocabulary', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    });
-  }
-
-  async getLevels() {
-    return this.request('/api/levels');
-  }
-
-  // ==================== SEARCH ====================
-
-  async search(query) {
-    return this.request(`/api/search?q=${encodeURIComponent(query)}`);
-  }
-
   // ==================== CUSTOM DECKS ====================
 
   async getDecks(userId) {
@@ -198,10 +170,6 @@ class WeiQuanAPI {
       ...createRes,
       uploaded_words: uploaded,
     };
-  }
-
-  async getDeck(deckId) {
-    return this.getDeckById(deckId);
   }
 
   _normalizeDeckWord(w) {

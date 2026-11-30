@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WenQing Chinese — Tự tạo</title>
-  <link rel="stylesheet" href="../styles.css?v=38">
+  <link rel="stylesheet" href="../styles.css?v=40">
 </head>
 
 <body>
@@ -14,21 +14,21 @@
     <section class="app-section active" id="section-custom">
       <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
         <h3
-          style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">
-          📝 Tự tạo bộ từ</h3>
+          style="font-size: 1.35rem; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">
+          Tự tạo bộ từ</h3>
         <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">Nhập từ vựng tiếng Trung của
-          bạn để tạo Flashcard học tập</p>
+          bạn để tạo Flashcard, Trắc nghiệm và Ghép câu</p>
 
         <div class="custom-input-section">
-          <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 16px;">Thêm từ mới
+          <h4 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 12px;">Thêm từ mới
           </h4>
           <div style="position: relative; margin-bottom: 16px;">
             <input type="text" id="customSearchInput"
-              placeholder="🔍 Tìm từ: Hán tự hoặc nghĩa tiếng Việt (vd: 你好 hoặc xin chào)" class="auth-input"
+              placeholder="Tìm từ theo Hán tự, Pinyin hoặc nghĩa tiếng Việt (vd: 你好, xin chào)" class="auth-input"
               style="width: 100%; padding-right: 40px;" autocomplete="off">
             <button class="icon-btn" id="customSearchClearBtn"
               style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: none;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -40,38 +40,38 @@
 
           <div id="customSelectedWord" style="display: none;">
             <div
-              style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 16px; padding: 16px; margin-bottom: 16px;">
+              style="background: var(--bg-raised); border: 1px solid var(--border-medium); border-radius: 12px; padding: 16px; margin-bottom: 16px;">
               <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
                 <div>
                   <div
-                    style="font-size: 1.8rem; font-weight: 700; color: var(--text-primary); font-family: 'PingFang SC', sans-serif;"
+                    style="font-size: 1.8rem; font-weight: 600; color: var(--text-primary); font-family: 'PingFang SC', sans-serif;"
                     id="selectedHanzi"></div>
-                  <div style="font-size: 1rem; color: var(--neon-cyan); font-weight: 600; margin-top: 4px;"
+                  <div style="font-size: 1rem; color: var(--accent-red); font-weight: 500; margin-top: 4px;"
                     id="selectedPinyin"></div>
                 </div>
                 <button class="btn" id="deselectWordBtn"
-                  style="padding: 6px 12px; border-radius: 10px; font-size: 0.8rem;">✕ Hủy</button>
+                  style="padding: 6px 12px; border-radius: 8px; font-size: 0.8rem;">Hủy</button>
               </div>
               <div style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 8px;" id="selectedMeaning">
               </div>
-              <div style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;" id="selectedExample"></div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);" id="selectedExample"></div>
             </div>
             <button class="btn" id="addSelectedWordBtn"
-              style="width: 100%; justify-content: center; background: var(--accent-gradient); color: #fff; border: none; padding: 14px; border-radius: 14px; font-weight: 700; margin-bottom: 12px;">
-              ➕ Thêm từ này
+              style="width: 100%; justify-content: center; background: var(--accent-red); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 600; margin-bottom: 12px;">
+              Thêm từ này
             </button>
           </div>
 
           <details id="manualInputDetails" style="margin-top: 16px;">
             <summary
               style="cursor: pointer; color: var(--text-secondary); font-size: 0.9rem; padding: 8px 0; user-select: none;">
-              📝 Hoặc nhập thủ công (nếu không tìm thấy từ)
+              Hoặc nhập thủ công (nếu không tìm thấy từ)
             </summary>
             <div
-              style="margin-top: 12px; padding: 16px; background: rgba(139, 92, 246, 0.04); border: 1px solid var(--glass-border); border-radius: 14px;">
+              style="margin-top: 12px; padding: 16px; background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: 12px;">
               <div
                 style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
-                <input type="text" id="customHanzi" placeholder="Hán tự (例: 你好)" class="auth-input"
+                <input type="text" id="customHanzi" placeholder="Hán tự (vd: 你好)" class="auth-input"
                   style="width: 100%;">
                 <input type="text" id="customPinyin" placeholder="Pinyin (vd: nǐhǎo)" class="auth-input"
                   style="width: 100%;">
@@ -87,45 +87,44 @@
                   style="width: 100%;">
               </div>
               <button class="btn" id="addManualWordBtn"
-                style="width: 100%; justify-content: center; background: var(--accent-gradient); color: #fff; border: none; padding: 12px; border-radius: 14px; font-weight: 700;">
-                ➕ Thêm từ thủ công
+                style="width: 100%; justify-content: center; background: var(--accent-red); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 600;">
+                Thêm từ thủ công
               </button>
             </div>
           </details>
         </div>
 
-        <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 28px 0;">
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 28px 0;">
 
         <div class="custom-words-section">
           <div
             style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
-            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Bộ từ hiện tại (<span
-                id="customWordCount">0</span> từ)</h4>
+            <h4 style="font-size: 1rem; font-weight: 600; color: var(--text-primary);">Bộ từ hiện tại (<span
+                id="customWordCount" style="font-variant-numeric: tabular-nums;">0</span> từ)</h4>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button class="btn" id="importJsonBtn"
-                style="padding: 8px 16px; border-radius: 12px; font-size: 0.85rem; background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); color: #3B82F6;">📥
-                Nhập JSON</button>
+                style="padding: 8px 14px; border-radius: 10px; font-size: 0.85rem;">Nhập JSON</button>
               <button class="btn" id="saveCustomDeckBtn"
-                style="padding: 8px 16px; border-radius: 12px; font-size: 0.85rem; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: var(--neon-green);">💾
-                Lưu bộ từ</button>
+                style="padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; background: rgba(47, 133, 90, 0.12); border-color: rgba(47, 133, 90, 0.3); color: var(--neon-green);">Lưu
+                bộ từ</button>
               <button class="btn" id="studyCustomDeckBtn"
-                style="padding: 8px 16px; border-radius: 12px; font-size: 0.85rem; background: var(--accent-gradient); color: #fff; border: none;">🎯
-                Học ngay</button>
+                style="padding: 8px 16px; border-radius: 10px; font-size: 0.85rem; background: var(--accent-red); color: #fff; border: none; font-weight: 600;">Học
+                ngay</button>
             </div>
           </div>
           <div id="customWordsList"
-            style="display: flex; flex-direction: column; gap: 10px; max-height: 400px; overflow-y: auto; padding: 4px;">
-            <div style="text-align: center; padding: 40px; color: var(--text-muted);">Chưa có từ nào. Hãy thêm từ mới ở
-              trên! 👆</div>
+            style="display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; padding: 4px;">
+            <div style="text-align: center; padding: 40px; color: var(--text-muted);">Chưa có từ nào. Tìm hoặc nhập JSON
+              để bắt đầu</div>
           </div>
         </div>
 
-        <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 28px 0;">
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 28px 0;">
 
         <div class="custom-history-section">
-          <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 16px;">📚 Lịch sử bộ
-            từ đã lưu</h4>
-          <div id="customHistoryList" style="display: flex; flex-direction: column; gap: 10px;">
+          <h4 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;">Lịch sử bộ từ
+            đã lưu</h4>
+          <div id="customHistoryList" style="display: flex; flex-direction: column; gap: 8px;">
             <div style="text-align: center; padding: 40px; color: var(--text-muted);">Chưa có lịch sử</div>
           </div>
         </div>
@@ -137,24 +136,24 @@
   <div id="importJsonModal" class="modal">
     <div class="modal-content" style="max-width: 740px;">
       <div class="modal-header">
-        <h2>📥 Nhập từ vựng từ JSON</h2>
+        <h2>Nhập từ vựng từ JSON</h2>
         <span class="close-btn" id="closeImportJsonBtn">&times;</span>
       </div>
       <div class="modal-body" style="padding: 24px;">
-        <p style="color: var(--text-secondary); margin-bottom: 14px; font-size: 0.9rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 0.9rem;">
           Tải file <code>.json</code> hoặc dán trực tiếp JSON lớn (hàng trăm đến hàng nghìn từ — hỗ trợ cả dán nối tiếp
           nhiều đoạn <code>```json</code> từ AI, dấu phẩy thừa, hoặc danh sách chữ Hán).
         </p>
 
         <details
-          style="margin-bottom: 16px; background: rgba(139, 92, 246, 0.04); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--glass-border);">
-          <summary style="cursor: pointer; color: var(--accent-purple); font-weight: 600; user-select: none;">📋 Xem các
-            định dạng JSON được hỗ trợ</summary>
+          style="margin-bottom: 16px; background: var(--bg-raised); padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border-subtle);">
+          <summary style="cursor: pointer; color: var(--accent-red); font-weight: 600; user-select: none;">Xem các định
+            dạng JSON được hỗ trợ</summary>
           <div style="margin-top: 12px; font-size: 0.84rem; color: var(--text-secondary);">
             <p style="font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">1. Chuẩn đầy đủ (Flashcard +
               Trắc nghiệm + Ghép câu + Tooltip từng mảnh từ + Điền từ):</p>
             <pre
-              style="background: rgba(139, 92, 246, 0.06); border: 1px solid var(--glass-border); padding: 10px 12px; border-radius: 8px; overflow-x: auto;"><code>[
+              style="background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 10px 12px; border-radius: 8px; overflow-x: auto;"><code>[
   {
     "h": "老师",
     "p": "lǎoshī",
@@ -176,27 +175,27 @@
               <code>tokens</code> / <code>options</code>, hệ thống tự tách câu hoặc tách theo dấu <code>/</code> trong
               <code>ex</code>):</p>
             <pre
-              style="background: rgba(139, 92, 246, 0.06); border: 1px solid var(--glass-border); padding: 10px 12px; border-radius: 8px; overflow-x: auto;"><code>{"name": "Bài 11", "words": [{"h": "老师", "p": "lǎoshī", "m": "Giáo viên", "ex": "王老师 / 教 / 我们 / 汉语。", "exm": "Thầy Vương dạy chúng tôi tiếng Trung."}]}</code></pre>
+              style="background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 10px 12px; border-radius: 8px; overflow-x: auto;"><code>{"name": "Bài 11", "words": [{"h": "老师", "p": "lǎoshī", "m": "Giáo viên", "ex": "王老师 / 教 / 我们 / 汉语。", "exm": "Thầy Vương dạy chúng tôi tiếng Trung."}]}</code></pre>
             <p style="font-weight: 600; color: var(--text-primary); margin: 10px 0 6px;">3. Danh sách chữ Hán nhanh (tự
               động tra Pinyin, Nghĩa &amp; Câu ví dụ từ kho dữ liệu):</p>
             <pre
-              style="background: rgba(139, 92, 246, 0.06); border: 1px solid var(--glass-border); padding: 10px 12px; border-radius: 8px; overflow-x: auto;"><code>["你好", "谢谢", "老师", "学习"]</code></pre>
+              style="background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 10px 12px; border-radius: 8px; overflow-x: auto;"><code>["你好", "谢谢", "老师", "学习"]</code></pre>
           </div>
         </details>
 
         <div
-          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px;">
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
           <div>
             <label
-              style="display: block; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; font-size: 0.88rem;">📁
-              Chọn file JSON từ máy</label>
+              style="display: block; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; font-size: 0.88rem;">Chọn
+              file JSON từ máy</label>
             <input type="file" id="jsonFileInput" accept=".json,application/json,.txt" class="auth-input"
               style="cursor: pointer; padding: 10px 12px;">
           </div>
           <div>
             <label
-              style="display: block; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; font-size: 0.88rem;">🏷️
-              Tên bộ từ (nếu muốn lưu ngay)</label>
+              style="display: block; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; font-size: 0.88rem;">Tên
+              bộ từ (nếu muốn lưu ngay)</label>
             <input type="text" id="jsonDeckNameInput" placeholder="VD: Bài 11 (để trống nếu chỉ thêm vào bộ hiện tại)"
               class="auth-input" style="padding: 10px 14px;">
           </div>
@@ -205,17 +204,17 @@
         <div style="margin-bottom: 12px;">
           <div
             style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-            <label style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">📝 Nội dung JSON</label>
+            <label style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Nội dung JSON</label>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
               <button type="button" class="btn" id="insertSampleJsonBtn"
-                style="padding: 5px 10px; border-radius: 8px; font-size: 0.78rem;">📋 Chèn mẫu</button>
+                style="padding: 6px 10px; border-radius: 8px; font-size: 0.78rem;">Chèn mẫu</button>
               <button type="button" class="btn" id="formatJsonBtn"
-                style="padding: 5px 10px; border-radius: 8px; font-size: 0.78rem;">🪄 Tự sửa &amp; Format</button>
+                style="padding: 6px 10px; border-radius: 8px; font-size: 0.78rem;">Tự sửa &amp; Format</button>
               <button type="button" class="btn" id="copyAiPromptBtn"
-                style="padding: 5px 10px; border-radius: 8px; font-size: 0.78rem;"
-                title="Copy câu lệnh để nhờ ChatGPT/Gemini tạo JSON từ vựng chuẩn">🤖 Copy Prompt AI</button>
+                style="padding: 6px 10px; border-radius: 8px; font-size: 0.78rem;"
+                title="Copy câu lệnh để nhờ ChatGPT/Gemini tạo JSON từ vựng chuẩn">Copy Prompt AI</button>
               <button type="button" class="btn" id="clearJsonBtn"
-                style="padding: 5px 10px; border-radius: 8px; font-size: 0.78rem;">🗑️ Xóa</button>
+                style="padding: 6px 10px; border-radius: 8px; font-size: 0.78rem;">Xóa</button>
             </div>
           </div>
           <textarea id="jsonTextInput"
@@ -226,17 +225,17 @@
 
         <!-- Khung trạng thái kiểm tra trực tiếp (Live Validation & Preview) -->
         <div id="jsonLiveStatus"
-          style="display: none; margin-bottom: 16px; padding: 12px 14px; border-radius: 12px; font-size: 0.86rem; border: 1px solid var(--glass-border);">
+          style="display: none; margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.86rem; border: 1px solid var(--border-subtle);">
         </div>
 
         <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
-          <button class="btn" id="cancelImportJsonBtn" style="padding: 10px 18px; border-radius: 12px;">Hủy</button>
+          <button class="btn" id="cancelImportJsonBtn" style="padding: 10px 18px; border-radius: 10px;">Hủy</button>
           <button class="btn" id="confirmImportJsonBtn"
-            style="padding: 10px 18px; border-radius: 12px; background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.4); color: var(--accent-purple); font-weight: 700;">➕
-            Thêm vào danh sách</button>
+            style="padding: 10px 18px; border-radius: 10px; background: var(--accent-red-subtle); border-color: var(--accent-red-border); color: var(--accent-red); font-weight: 600;">Thêm
+            vào danh sách</button>
           <button class="btn" id="importAndSaveDeckBtn"
-            style="padding: 10px 20px; border-radius: 12px; background: var(--accent-gradient); color: #fff; border: none; font-weight: 700;">💾
-            Nhập &amp; Lưu bộ từ ngay</button>
+            style="padding: 10px 20px; border-radius: 10px; background: var(--accent-red); color: #fff; border: none; font-weight: 600;">Nhập
+            &amp; Lưu bộ từ ngay</button>
         </div>
       </div>
     </div>
@@ -246,27 +245,27 @@
   <div id="duplicateConfirmModal" class="modal">
     <div class="modal-content" style="max-width: 600px;">
       <div class="modal-header">
-        <h2>⚠️ Phát hiện từ trùng lặp</h2>
+        <h2>Phát hiện từ trùng lặp</h2>
         <span class="close-btn" id="closeDuplicateModalBtn">&times;</span>
       </div>
       <div class="modal-body" style="padding: 24px;">
         <div id="duplicateSummary"
-          style="margin-bottom: 20px; padding: 16px; background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 12px;">
+          style="margin-bottom: 16px; padding: 16px; background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: 10px;">
         </div>
         <div id="duplicateList"
-          style="max-height: 300px; overflow-y: auto; margin-bottom: 20px; padding: 12px; background: rgba(139, 92, 246, 0.04); border: 1px solid var(--glass-border); border-radius: 12px;">
+          style="max-height: 300px; overflow-y: auto; margin-bottom: 16px; padding: 12px; background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: 10px;">
         </div>
-        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Bạn muốn làm gì với các từ
-          trùng lặp?</p>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Bạn muốn xử lý các từ trùng lặp
+          như thế nào?</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
           <button class="btn" id="skipDuplicatesBtn"
-            style="padding: 12px 20px; border-radius: 12px; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: var(--neon-green); justify-content: center; font-weight: 700;">✅
-            Chỉ thêm từ mới (<span id="newWordsCount">0</span> từ)</button>
+            style="padding: 12px 20px; border-radius: 10px; background: rgba(47, 133, 90, 0.12); border-color: rgba(47, 133, 90, 0.3); color: var(--neon-green); justify-content: center; font-weight: 600;">Chỉ
+            thêm từ mới (<span id="newWordsCount">0</span> từ)</button>
           <button class="btn" id="overwriteDuplicatesBtn"
-            style="padding: 12px 20px; border-radius: 12px; background: rgba(249, 115, 22, 0.15); border-color: rgba(249, 115, 22, 0.4); color: #F97316; justify-content: center; font-weight: 700;">🔄
-            Ghi đè từ cũ (cập nhật <span id="duplicateWordsCount">0</span> từ)</button>
+            style="padding: 12px 20px; border-radius: 10px; background: var(--accent-red-subtle); border-color: var(--accent-red-border); color: var(--accent-red); justify-content: center; font-weight: 600;">Ghi
+            đè từ cũ (cập nhật <span id="duplicateWordsCount">0</span> từ)</button>
           <button class="btn" id="cancelDuplicateBtn"
-            style="padding: 10px 20px; border-radius: 12px; justify-content: center;">❌ Hủy bỏ</button>
+            style="padding: 10px 20px; border-radius: 10px; justify-content: center;">Hủy bỏ</button>
         </div>
       </div>
     </div>

@@ -679,9 +679,7 @@ function showWordTooltip(targetEl, info, modeOpts) {
   var tip = ensureTooltipEl();
   var hideMeaning = modeOpts && modeOpts.hideMeaning;
 
-  var esc = window.escapeHtml || function (s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  };
+  var esc = window.escapeHtml;
   var html = '<div class="s-tip-hanzi">' + esc(info.h || '') + '</div>';
   if (info.p) {
     html += '<div class="s-tip-pinyin">' + esc(info.p) + '</div>';
@@ -1033,8 +1031,8 @@ function renderCurrentQuestionUI(validDeck) {
   var badgeEl = document.getElementById('sTaskBadge');
   if (badgeEl) {
     badgeEl.textContent = sActiveSubMode === 'arrange'
-      ? '🧩 Sắp xếp các mảnh từ thành câu hoàn chỉnh'
-      : '✍️ Chọn từ thích hợp điền vào chỗ trống';
+      ? 'Sắp xếp các mảnh từ thành câu hoàn chỉnh'
+      : 'Chọn từ thích hợp điền vào chỗ trống';
   }
 
   if (meaningEl) {
@@ -1042,19 +1040,17 @@ function renderCurrentQuestionUI(validDeck) {
   }
 
   if (wordHintEl) {
-    var escHint = window.escapeHtml || function (s) {
-      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    };
+    var escHint = window.escapeHtml;
     var baseHint = sActiveSubMode === 'arrange'
-      ? '💡 Từ vựng trọng tâm: <strong>' + escHint(getCleanHanzi(sCur.h)) + '</strong> (' + escHint(sCur.p || '') + ') — ' + escHint(sCur.m || '')
-      : '💡 Gợi ý nghĩa từ cần điền: <strong>' + escHint(sCur.m || '') + '</strong>';
+      ? 'Từ trọng tâm: <strong>' + escHint(getCleanHanzi(sCur.h)) + '</strong> (' + escHint(sCur.p || '') + ') — ' + escHint(sCur.m || '')
+      : 'Gợi ý nghĩa từ cần điền: <strong>' + escHint(sCur.m || '') + '</strong>';
     var extraBadges = '';
     if (sCur._isRetry) {
-      extraBadges += ' <span style="display:inline-flex; align-items:center; gap:4px; margin-left:8px; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:700; background:rgba(245,158,11,0.14); color:#d97706; border:1px solid rgba(245,158,11,0.35);">🔄 Ôn lại từ sai</span>';
+      extraBadges += ' <span style="display:inline-flex; align-items:center; gap:4px; margin-left:8px; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:600; background:rgba(245,158,11,0.12); color:#b45309; border:1px solid rgba(245,158,11,0.3);">Ôn lại từ sai</span>';
     }
     if (Array.isArray(sCur.examples) && sCur.examples.length > 1) {
       var vIdx = (typeof sCur._variantIndex === 'number' ? sCur._variantIndex : 0) + 1;
-      extraBadges += ' <button type="button" onclick="window.switchCurrentWordSentence && window.switchCurrentWordSentence()" style="display:inline-flex; align-items:center; gap:4px; margin-left:8px; padding:2px 9px; border-radius:999px; font-size:0.75rem; font-weight:700; cursor:pointer; background:rgba(139,92,246,0.12); color:var(--accent-purple); border:1px solid rgba(139,92,246,0.35);">🎲 Câu ' + vIdx + '/' + sCur.examples.length + ' · Đổi câu</button>';
+      extraBadges += ' <button type="button" onclick="window.switchCurrentWordSentence && window.switchCurrentWordSentence()" style="display:inline-flex; align-items:center; gap:4px; margin-left:8px; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; background:var(--accent-red-subtle); color:var(--accent-red); border:1px solid var(--accent-red-border);">Câu ' + vIdx + '/' + sCur.examples.length + ' · Đổi câu</button>';
     }
     wordHintEl.innerHTML = baseHint + extraBadges;
   }
@@ -1458,9 +1454,7 @@ function setupFillQuestion(wordObj, validDeck) {
     var btn = document.createElement('div');
     btn.className = 'q-opt s-fill-opt';
     var cleanH = getCleanHanzi(opt.h);
-    var escOpt = window.escapeHtml || function (s) {
-      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    };
+    var escOpt = window.escapeHtml;
     btn.innerHTML =
       '<div class="s-opt-hanzi">' + escOpt(cleanH) + '</div>' +
       '<div class="s-opt-hint-label">Trỏ vào để xem Pinyin</div>';
@@ -1648,36 +1642,7 @@ function updateScoreUI() {
 }
 
 function recordSentenceSRS(wordStr, isCorrect) {
-  if (!wordStr) return;
-  // Also mark word as learned
-  var progress = (window.WQStorage && WQStorage.getProgress()) ||
-    JSON.parse(localStorage.getItem('wq_progress')) || {};
-  if (!progress.learned) progress.learned = [];
-  if (progress.learned.indexOf(wordStr) === -1) {
-    progress.learned.push(wordStr);
-    if (window.WQStorage) WQStorage.saveProgress(progress);
-    else localStorage.setItem('wq_progress', JSON.stringify(progress));
-  }
-
-  var srs = (window.WQStorage && WQStorage.getSRS()) ||
-    JSON.parse(localStorage.getItem('wq_srs')) || {};
-  if (!srs[wordStr]) {
-    srs[wordStr] = { reviewCount: 0, interval: 1, nextReview: '' };
-  }
-  var item = srs[wordStr];
-  if (isCorrect) {
-    item.reviewCount += 1;
-    item.interval = item.reviewCount === 1 ? 1 : item.interval * 2;
-  } else {
-    item.reviewCount = 0;
-    item.interval = 1;
-  }
-  var nextDate = new Date();
-  nextDate.setDate(nextDate.getDate() + item.interval);
-  item.nextReview = nextDate.toISOString().split('T')[0];
-  srs[wordStr] = item;
-  if (window.WQStorage) WQStorage.saveSRS(srs);
-  else localStorage.setItem('wq_srs', JSON.stringify(srs));
+  if (typeof window.recordWordSRS === 'function') window.recordWordSRS(wordStr, isCorrect, true);
 }
 
 // ==================== DECK SELECTION GRIDS ====================
@@ -1686,20 +1651,9 @@ function renderSentenceHskGrid() {
   if (!grid || typeof DATA === 'undefined') return;
 
   grid.innerHTML = '';
-  var colors = [
-    'linear-gradient(135deg, #06B6D4 0%, #0891B2 100%)',
-    'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-    'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-    'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
-    'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
-    'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)'
-  ];
+  var esc = window.escapeHtml;
 
-  var esc = window.escapeHtml || function (s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  };
-
-  Object.keys(DATA).filter(function (lvl) { return lvl !== 'custom'; }).forEach(function (lvl, index) {
+  Object.keys(DATA).filter(function (lvl) { return lvl !== 'custom'; }).forEach(function (lvl) {
     var words = DATA[lvl];
     if (!words || words.length === 0) return;
     var sentenceCount = words.filter(function (w) {
@@ -1708,19 +1662,18 @@ function renderSentenceHskGrid() {
     }).length;
     if (sentenceCount === 0) return;
 
-    var color = colors[index % colors.length];
     var card = document.createElement('div');
     card.className = 'hsk-card';
-    card.style.setProperty('--card-color', color);
+    card.style.setProperty('--card-color', 'var(--accent-red)');
     card.innerHTML =
       '<div class="hsk-card-header">' +
       '<h4>' + esc(lvl) + '</h4>' +
       '<span class="word-count">' + sentenceCount + ' câu</span>' +
       '</div>' +
       '<div style="margin: 16px 0; color: var(--text-secondary); font-size: 0.9rem;">' +
-      'Luyện sắp xếp câu & điền từ với ' + sentenceCount + ' câu mẫu' +
+      'Sắp xếp câu và điền từ với ' + sentenceCount + ' câu mẫu' +
       '</div>' +
-      '<button class="btn start-learn-btn" style="background: ' + color + '; border: none; color: #fff;">🧩 Bắt đầu luyện câu</button>';
+      '<button class="btn start-learn-btn">Bắt đầu</button>';
 
     card.querySelector('.start-learn-btn').onclick = function () {
       startSentenceWithDeck({ name: lvl, words: words });
@@ -1789,25 +1742,23 @@ function _renderCustomDeckCards(list, customDecks) {
     return;
   }
 
-  var esc = window.escapeHtml || function (s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  };
+  var esc = window.escapeHtml;
 
   list.innerHTML = '';
   customDecks.forEach(function (d) {
     var count = d.wordCount || (d.words && d.words.length) || 0;
     var card = document.createElement('div');
     card.className = 'hsk-card';
-    card.style.setProperty('--card-color', 'var(--accent-gradient)');
+    card.style.setProperty('--card-color', 'var(--accent-red)');
     card.innerHTML =
       '<div class="hsk-card-header">' +
-      '<h4>📚 ' + esc(d.name) + '</h4>' +
+      '<h4>' + esc(d.name) + '</h4>' +
       '<span class="word-count">' + count + ' câu</span>' +
       '</div>' +
       '<div style="margin: 16px 0; color: var(--text-secondary); font-size: 0.85rem;">' +
-      '📅 ' + esc(d.createdAt || 'Đã đồng bộ Cloud') +
+      esc(d.createdAt || 'Đã đồng bộ Cloud') +
       '</div>' +
-      '<button class="btn start-learn-btn" style="background: var(--accent-gradient); border: none; color: #fff;">🧩 Luyện câu ngay</button>';
+      '<button class="btn start-learn-btn">Bắt đầu</button>';
 
     card.querySelector('.start-learn-btn').onclick = function () {
       var cloudId = d.cloudId || d.id;
