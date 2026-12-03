@@ -13,15 +13,15 @@ function renderFavModalList() {
   if (!favs || favs.length === 0) {
     listEl.innerHTML =
       '<div style="text-align: center; padding: 56px 20px; color: var(--text-muted);">' +
-        '<p style="font-size: 1rem; font-weight: 500; color: var(--text-primary);">Chưa có từ yêu thích</p>' +
-        '<p style="font-size: 0.88rem; margin-top: 8px;">Bấm biểu tượng ngôi sao trong Flashcard hoặc Luyện viết để lưu từ vào đây</p>' +
+      '<p style="font-size: 1rem; font-weight: 500; color: var(--text-primary);">Chưa có từ yêu thích</p>' +
+      '<p style="font-size: 0.88rem; margin-top: 8px;">Bấm biểu tượng ngôi sao trong Flashcard hoặc Luyện viết để lưu từ vào đây</p>' +
       '</div>';
     return;
   }
 
   listEl.innerHTML = '';
 
-  favs.forEach(function(w, idx) {
+  favs.forEach(function (w, idx) {
     var card = document.createElement('div');
     card.className = 'glass-card fav-item';
     card.style.cssText = 'display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; margin-bottom: 10px; gap: 12px;';
@@ -47,12 +47,12 @@ function renderFavModalList() {
     speakBtn.setAttribute('aria-label', 'Phát âm ' + w.h);
     speakBtn.innerHTML =
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
-        '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
-        '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+      '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+      '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+      '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
       '</svg>';
-    speakBtn.onclick = (function(word) {
-      return function(e) {
+    speakBtn.onclick = (function (word) {
+      return function (e) {
         e.stopPropagation();
         if (typeof speak === 'function') speak(word.h);
       };
@@ -66,14 +66,14 @@ function renderFavModalList() {
     deleteBtn.style.color = 'var(--neon-red, #ef4444)';
     deleteBtn.innerHTML =
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<polyline points="3 6 5 6 21 6"></polyline>' +
-        '<path d="M19 6l-1 14H6L5 6"></path>' +
-        '<path d="M10 11v6"></path>' +
-        '<path d="M14 11v6"></path>' +
-        '<path d="M9 6V4h6v2"></path>' +
+      '<polyline points="3 6 5 6 21 6"></polyline>' +
+      '<path d="M19 6l-1 14H6L5 6"></path>' +
+      '<path d="M10 11v6"></path>' +
+      '<path d="M14 11v6"></path>' +
+      '<path d="M9 6V4h6v2"></path>' +
       '</svg>';
-    deleteBtn.onclick = (function(word) {
-      return function(e) {
+    deleteBtn.onclick = (function (word) {
+      return function (e) {
         e.stopPropagation();
         _removeFavorite(word.h);
       };
@@ -91,7 +91,7 @@ function renderFavModalList() {
 // ==================== REMOVE FAVORITE ====================
 function _removeFavorite(hanzi) {
   var favs = (window.AppState && window.AppState.favorites) || [];
-  var idx = favs.findIndex(function(f) { return f.h === hanzi; });
+  var idx = favs.findIndex(function (f) { return f.h === hanzi; });
   if (idx === -1) return;
 
   favs.splice(idx, 1);
@@ -114,13 +114,13 @@ function _removeFavorite(hanzi) {
 }
 
 // ==================== DOM CONTENT LOADED ====================
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   // Load favorites from localStorage into AppState
   var storedFavs = [];
   if (window.WQStorage && WQStorage.getFavorites) {
     storedFavs = WQStorage.getFavorites() || [];
   } else {
-    try { storedFavs = JSON.parse(localStorage.getItem('wq_favorites')) || []; } catch(e) {}
+    try { storedFavs = JSON.parse(localStorage.getItem('wq_favorites')) || []; } catch (e) { }
   }
 
   if (window.AppState) {

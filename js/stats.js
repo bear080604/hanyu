@@ -13,7 +13,7 @@ function renderStatsSection() {
   if (window.WQStorage && WQStorage.getProgress) {
     progressData = WQStorage.getProgress();
   } else {
-    try { progressData = JSON.parse(localStorage.getItem('wq_progress')); } catch(e) {}
+    try { progressData = JSON.parse(localStorage.getItem('wq_progress')); } catch (e) { }
   }
   var learnedList = (progressData && progressData.learned) || [];
 
@@ -22,7 +22,7 @@ function renderStatsSection() {
   if (window.WQStorage && WQStorage.getSRS) {
     srsData = WQStorage.getSRS();
   } else {
-    try { srsData = JSON.parse(localStorage.getItem('wq_srs')); } catch(e) {}
+    try { srsData = JSON.parse(localStorage.getItem('wq_srs')); } catch (e) { }
   }
   srsData = srsData || {};
 
@@ -31,12 +31,12 @@ function renderStatsSection() {
   if (window.WQStorage && WQStorage.getFavorites) {
     favList = WQStorage.getFavorites() || [];
   } else {
-    try { favList = JSON.parse(localStorage.getItem('wq_favorites')) || []; } catch(e) {}
+    try { favList = JSON.parse(localStorage.getItem('wq_favorites')) || []; } catch (e) { }
   }
 
   // ---------- Read custom decks ----------
   var customDecks = [];
-  try { customDecks = JSON.parse(localStorage.getItem('wq_custom_decks')) || []; } catch(e) {}
+  try { customDecks = JSON.parse(localStorage.getItem('wq_custom_decks')) || []; } catch (e) { }
 
   var esc = window.escapeHtml;
 
@@ -44,12 +44,12 @@ function renderStatsSection() {
   var levelStats = {};
   var totalWordsGlobal = 0;
   if (typeof DATA !== 'undefined') {
-    Object.keys(DATA).forEach(function(lvl) {
+    Object.keys(DATA).forEach(function (lvl) {
       if (lvl === 'custom') return;
       var words = DATA[lvl];
       if (!words || !words.length) return;
       var count = 0;
-      words.forEach(function(w) { if (learnedList.indexOf(w.h) !== -1) count++; });
+      words.forEach(function (w) { if (learnedList.indexOf(w.h) !== -1) count++; });
       levelStats[lvl] = { total: words.length, learned: count };
       totalWordsGlobal += words.length;
     });
@@ -58,7 +58,7 @@ function renderStatsSection() {
   // ---------- SRS review due today ----------
   var today = new Date().toISOString().split('T')[0];
   var dueToday = 0;
-  Object.keys(srsData).forEach(function(h) {
+  Object.keys(srsData).forEach(function (h) {
     var item = srsData[h];
     if (item && item.nextReview && item.nextReview <= today) dueToday++;
   });
@@ -88,7 +88,7 @@ function renderStatsSection() {
     html += '<h3 style="margin-bottom: 16px; font-weight: 600; color: var(--text-primary);">Tiến độ từng cấp HSK</h3>';
     html += '<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px;">';
 
-    Object.keys(levelStats).forEach(function(lvl) {
+    Object.keys(levelStats).forEach(function (lvl) {
       var s = levelStats[lvl];
       var pct = s.total > 0 ? Math.round((s.learned / s.total) * 100) : 0;
       html += '<div class="glass-card" style="padding: 16px 20px;">';
@@ -107,7 +107,7 @@ function renderStatsSection() {
   var srsKeys = Object.keys(srsData);
   if (srsKeys.length > 0) {
     // Sort by reviewCount descending to find most-reviewed
-    srsKeys.sort(function(a, b) {
+    srsKeys.sort(function (a, b) {
       return (srsData[b].reviewCount || 0) - (srsData[a].reviewCount || 0);
     });
     var topWords = srsKeys.slice(0, 10);
@@ -121,7 +121,7 @@ function renderStatsSection() {
     html += '<th style="text-align: right; padding: 8px 10px; font-weight: 500;">Ôn tiếp</th>';
     html += '</tr></thead><tbody>';
 
-    topWords.forEach(function(h) {
+    topWords.forEach(function (h) {
       var item = srsData[h];
       html += '<tr style="border-top: 1px solid var(--border-subtle);">';
       html += '<td style="padding: 10px; font-size: 1.05rem; color: var(--text-primary);">' + esc(h) + '</td>';
@@ -136,7 +136,7 @@ function renderStatsSection() {
 
   // Words due for review today
   if (dueToday > 0) {
-    var dueWords = Object.keys(srsData).filter(function(h) {
+    var dueWords = Object.keys(srsData).filter(function (h) {
       var item = srsData[h];
       return item && item.nextReview && item.nextReview <= today;
     }).slice(0, 20);
@@ -145,7 +145,7 @@ function renderStatsSection() {
     html += '<div class="glass-card" style="padding: 16px 20px; margin-bottom: 28px;">';
     html += '<div style="display: flex; flex-wrap: wrap; gap: 8px;">';
 
-    dueWords.forEach(function(h) {
+    dueWords.forEach(function (h) {
       html += '<span style="background: var(--accent-red-subtle); border: 1px solid var(--accent-red-border); border-radius: 8px; padding: 6px 12px; font-size: 1rem; color: var(--text-primary);">' + esc(h) + '</span>';
     });
 
@@ -161,7 +161,7 @@ function renderStatsSection() {
     html += '<h3 style="margin-bottom: 16px; font-weight: 600; color: var(--text-primary);">Từ yêu thích (' + favList.length + ')</h3>';
     html += '<div class="glass-card" style="padding: 16px 20px;">';
     html += '<div style="display: flex; flex-wrap: wrap; gap: 8px;">';
-    favList.slice(0, 30).forEach(function(w) {
+    favList.slice(0, 30).forEach(function (w) {
       html += '<span title="' + esc(w.p || '') + ' — ' + esc(w.m || '') + '" style="background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 6px 12px; font-size: 1rem; color: var(--text-primary); cursor: default;">' + esc(w.h) + '</span>';
     });
     if (favList.length > 30) {
@@ -185,17 +185,17 @@ function _statCard(label, value, isPrimary) {
 // ==================== CLOUD SYNC FOR CUSTOM DECK COUNT ====================
 function syncCloudCustomDecksForStats() {
   if (!window.WeiQuanAPI || !window.WeiQuanAPI.getDecks) return;
-  window.WeiQuanAPI.getDecks('default_user').then(function(res) {
+  window.WeiQuanAPI.getDecks('default_user').then(function (res) {
     if (!res || !res.success || !Array.isArray(res.data)) return;
     var localDecks = [];
-    try { localDecks = JSON.parse(localStorage.getItem('wq_custom_decks')) || []; } catch(e) {}
+    try { localDecks = JSON.parse(localStorage.getItem('wq_custom_decks')) || []; } catch (e) { }
     var localById = {};
-    localDecks.forEach(function(d) {
+    localDecks.forEach(function (d) {
       var key = String(d.cloudId || d.id);
       localById[key] = d;
     });
-    var merged = res.data.map(function(cd) {
-      var existing = localById[String(cd.id)] || localDecks.find(function(ld) { return ld.name === cd.name; });
+    var merged = res.data.map(function (cd) {
+      var existing = localById[String(cd.id)] || localDecks.find(function (ld) { return ld.name === cd.name; });
       var words = (existing && Array.isArray(existing.words) && existing.words.length > 0) ? existing.words : [];
       return {
         id: cd.id,
@@ -206,20 +206,20 @@ function syncCloudCustomDecksForStats() {
         createdAt: (cd.created_at || '').split(' ')[0].split('T')[0] || ''
       };
     });
-    var cloudIds = new Set(res.data.map(function(cd) { return String(cd.id); }));
-    var unsynced = localDecks.filter(function(ld) {
-      return !ld.cloudId && !cloudIds.has(String(ld.id)) && !merged.some(function(m) { return m.name === ld.name; });
+    var cloudIds = new Set(res.data.map(function (cd) { return String(cd.id); }));
+    var unsynced = localDecks.filter(function (ld) {
+      return !ld.cloudId && !cloudIds.has(String(ld.id)) && !merged.some(function (m) { return m.name === ld.name; });
     });
     localStorage.setItem('wq_custom_decks', JSON.stringify(unsynced.concat(merged)));
     renderStatsSection();
-  }).catch(function() {});
+  }).catch(function () { });
 }
 
 // ==================== DOM CONTENT LOADED ====================
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   renderStatsSection();
   syncCloudCustomDecksForStats();
-  document.addEventListener('wq:data-ready', function() {
+  document.addEventListener('wq:data-ready', function () {
     renderStatsSection();
   });
 });
