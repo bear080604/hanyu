@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WenQing Chinese — Lộ trình Hán ngữ Q1</title>
+  <link rel="stylesheet" href="../styles.css?v=42">
+</head>
+
+<body>
+
+  <div id="page-main-content">
+    <section class="app-section active" id="courseSection">
+      <!-- Top Course Hero & Progress Summary -->
+      <div class="course-hero">
+        <div class="course-hero-main">
+          <div class="course-eyebrow">
+            <span>Giáo trình Hán ngữ Quyển 1 · Bản mới</span>
+            <span class="course-sync-pill" id="courseSyncStatus">Đang đồng bộ D1...</span>
+          </div>
+          <h1 class="course-hero-title">Lộ trình chinh phục 15 bài</h1>
+          <p class="course-hero-sub">Học theo chặng ngắn 2–3 phút: Từ vựng → Ngữ pháp &amp; Xếp câu → Hội thoại bài khóa → Kiểm tra phản xạ.</p>
+        </div>
+        <div class="course-hero-actions">
+          <button type="button" class="btn primary course-continue-btn" id="courseContinueBtn">
+            <span>Tiếp tục học</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Metrics Strip -->
+      <div class="course-stats-strip" id="courseStatsStrip">
+        <div class="course-stat-chip">
+          <span class="course-stat-label">Tiến độ</span>
+          <strong class="course-stat-value" id="courseStatUnits">0 / 15 bài</strong>
+        </div>
+        <div class="course-stat-chip">
+          <span class="course-stat-label">Từ đã thuộc</span>
+          <strong class="course-stat-value" id="courseStatVocab">0 / 330 từ</strong>
+        </div>
+        <div class="course-stat-chip">
+          <span class="course-stat-label">Sao đạt được</span>
+          <strong class="course-stat-value" id="courseStatStars">0 / 45 ★</strong>
+        </div>
+        <div class="course-stat-chip">
+          <span class="course-stat-label">Điểm XP</span>
+          <strong class="course-stat-value" id="courseStatXP">0 XP</strong>
+        </div>
+      </div>
+
+      <!-- 15-Unit Winding Roadmap -->
+      <div class="course-roadmap" id="courseRoadmap">
+        <div class="course-loading">Đang tải lộ trình 15 bài Giáo trình Hán ngữ Q1...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Full-Screen SuperChinese Lesson Player -->
+  <div id="coursePlayerOverlay" class="course-player-overlay" style="display: none;" role="dialog" aria-modal="true"
+    aria-label="Màn học theo lộ trình">
+    <div class="course-player-shell">
+      <header class="course-player-header">
+        <button type="button" class="course-icon-btn" id="cpCloseBtn" aria-label="Thoát màn học" title="Thoát">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="course-progress-wrap">
+          <div class="course-progress-meta">
+            <span class="course-progress-title" id="cpStageTitle">Bài 1 · Từ vựng</span>
+            <span class="course-progress-count" id="cpStepCount">1 / 10</span>
+          </div>
+          <div class="course-progress-track">
+            <div class="course-progress-fill" id="cpProgressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="course-player-tools">
+          <button type="button" class="course-tool-pill" id="cpPinyinToggleBtn" aria-pressed="true"
+            title="Ẩn/hiện Pinyin (Phím P)">
+            <span>拼音</span>
+          </button>
+          <button type="button" class="course-tool-pill" id="cpSlowToggleBtn" aria-pressed="false"
+            title="Bật/tắt tốc độ đọc chậm 0.7x">
+            <span>0.7x</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="course-player-body" id="cpBody"></main>
+
+      <footer class="course-player-footer" id="cpFooter">
+        <div class="course-feedback-banner" id="cpFeedback" style="display: none;"></div>
+        <div class="course-footer-actions" id="cpFooterActions"></div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal Hồ sơ -->
+  <div id="profileModal" class="modal" aria-modal="true" role="dialog" aria-label="Hồ sơ cá nhân">
+    <div class="modal-content glass-card"
+      style="max-width:480px; width:90%; max-height:85vh; overflow-y:auto; border-radius:16px; padding:28px; position:relative;">
+      <button id="closeProfileModalBtn" class="icon-btn" style="position:absolute; top:16px; right:16px;"
+        aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h2 style="font-size:1.15rem; font-weight:600; color:var(--text-primary); margin-bottom:20px;">Hồ sơ cá nhân</h2>
+      <div id="profileModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Custom Popup Overlay -->
+  <div id="wqPopupOverlay" class="wq-popup-overlay" style="display: none;">
+    <div class="wq-popup-card">
+      <div id="wqPopupIcon" class="wq-popup-icon"></div>
+      <h3 id="wqPopupTitle" class="wq-popup-title">Thông báo</h3>
+      <div id="wqPopupMessage" class="wq-popup-message"></div>
+      <input type="text" id="wqPopupInput" class="auth-input wq-popup-input" style="display: none;"
+        autocomplete="off" />
+      <div id="wqPopupActions" class="wq-popup-actions"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script src="../data/data.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../storage.js" defer></script>
+  <script src="../api-client.js" defer></script>
+  <script src="../profile.js" defer></script>
+  <script src="../js/shared.js" defer></script>
+  <script src="../js/course.js" defer></script>
+
+</body>
+
+</html>

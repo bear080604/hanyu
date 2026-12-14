@@ -41,6 +41,7 @@
 
   var SVG_ICONS = {
     home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
+    course: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>',
     flash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>',
     quiz: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>',
     sentence: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>',
@@ -54,6 +55,7 @@
 
   var NAV_ITEMS = [
     { page: 'home', href: root + 'index.html', icon: SVG_ICONS.home, label: 'Trang chủ' },
+    { page: 'course', href: root + 'pages/course.html', icon: SVG_ICONS.course, label: 'Lộ trình' },
     { page: 'flash', href: root + 'pages/flash.html', icon: SVG_ICONS.flash, label: 'Flashcard' },
     { page: 'quiz', href: root + 'pages/quiz.html', icon: SVG_ICONS.quiz, label: 'Trắc nghiệm' },
     { page: 'sentence', href: root + 'pages/sentence.html', icon: SVG_ICONS.sentence, label: 'Ghép câu' },
@@ -68,6 +70,7 @@
   var PAGE_TITLES = {
     'index.html': 'Trang chủ',
     '': 'Trang chủ',
+    'course.html': 'Lộ trình Hán ngữ Q1',
     'flash.html': 'Flashcard',
     'quiz.html': 'Trắc nghiệm',
     'sentence.html': 'Ghép câu',

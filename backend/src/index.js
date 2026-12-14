@@ -112,6 +112,25 @@ const HOST_ONLY_ACTIONS = new Set([
 ]);
 
 let _customDeckWordsSchemaReady = false;
+let _courseProgressSchemaReady = false;
+
+async function ensureCourseProgressSchema(db) {
+  if (_courseProgressSchemaReady || !db) return;
+  try {
+    await db.prepare(`
+      CREATE TABLE IF NOT EXISTS course_progress (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        course_id TEXT NOT NULL DEFAULT 'hanngu_q1',
+        progress_json TEXT NOT NULL,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+        UNIQUE(user_id, course_id)
+      )
+    `).run();
+    _courseProgressSchemaReady = true;
+  } catch (e) { }
+}
 
 async function ensureCustomDeckWordsSchema(db) {
   if (_customDeckWordsSchemaReady || !db) return;
@@ -1004,6 +1023,86 @@ export default {
         return jsonResponse({ success: true, message: 'Deck deleted' });
       }
 
+      // ==================== COURSE PROGRESS (Lộ trình Hán ngữ Q1) ====================
+
+      // GET /api/course-progress?user_id=...&course_id=hanngu_q1
+      if (path === '/api/course-progress' && method === 'GET') {
+        if (!env || !env.DB) {
+          return errorResponse('D1 Database not configured', 503);
+        }
+        const username = (url.searchParams.get('user_id') || 'default_user').trim();
+        const courseId = (url.searchParams.get('course_id') || 'hanngu_q1').trim();
+        await ensureCourseProgressSchema(env.DB);
+
+        const { results: userRec } = await env.DB.prepare(
+          'SELECT id FROM users WHERE username = ?'
+        ).bind(username).all();
+
+        if (!userRec || userRec.length === 0) {
+          return jsonResponse({ success: true, data: null });
+        }
+
+        const { results } = await env.DB.prepare(
+          'SELECT progress_json, updated_at FROM course_progress WHERE user_id = ? AND course_id = ? LIMIT 1'
+        ).bind(userRec[0].id, courseId).all();
+
+        if (!results || results.length === 0) {
+          return jsonResponse({ success: true, data: null });
+        }
+
+        let parsed = null;
+        try { parsed = JSON.parse(results[0].progress_json); } catch (e) { }
+        return jsonResponse({
+          success: true,
+          data: parsed,
+          updated_at: results[0].updated_at || null,
+        });
+      }
+
+      // PUT /api/course-progress
+      if (path === '/api/course-progress' && method === 'PUT') {
+        if (!env || !env.DB) {
+          return errorResponse('D1 Database not configured', 503);
+        }
+        const body = await request.json();
+        const username = String((body && body.user_id) || 'default_user').trim();
+        const courseId = String((body && body.course_id) || 'hanngu_q1').trim();
+        const progressObj = body && body.progress;
+
+        if (!username || !courseId || !progressObj || typeof progressObj !== 'object' || Array.isArray(progressObj)) {
+          return errorResponse('Invalid course progress payload', 400);
+        }
+
+        const progressJson = JSON.stringify(progressObj);
+        if (progressJson.length > 65536) {
+          return errorResponse('Course progress payload too large', 413);
+        }
+
+        await ensureCourseProgressSchema(env.DB);
+
+        const { results: existingUser } = await env.DB.prepare(
+          'SELECT id FROM users WHERE username = ?'
+        ).bind(username).all();
+
+        let numericUserId;
+        if (!existingUser || existingUser.length === 0) {
+          const ins = await env.DB.prepare('INSERT INTO users (username) VALUES (?)').bind(username).run();
+          numericUserId = ins.meta.last_row_id;
+        } else {
+          numericUserId = existingUser[0].id;
+        }
+
+        await env.DB.prepare(`
+          INSERT INTO course_progress (user_id, course_id, progress_json, updated_at)
+          VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+          ON CONFLICT(user_id, course_id) DO UPDATE SET
+            progress_json = excluded.progress_json,
+            updated_at = CURRENT_TIMESTAMP
+        `).bind(numericUserId, courseId, progressJson).run();
+
+        return jsonResponse({ success: true, message: 'Course progress saved' });
+      }
+
       // ==================== HEALTH CHECK ====================
 
       if (path === '/api/health' || path === '/') {
@@ -1019,6 +1118,7 @@ export default {
             search: '/api/search?q=...',
             levels: '/api/levels',
             decks: '/api/decks',
+            course_progress: '/api/course-progress',
             arena_sync: '/api/arena/sync',
             arena_rooms: '/api/arena/rooms',
           },

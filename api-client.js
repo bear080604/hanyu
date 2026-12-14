@@ -243,6 +243,20 @@ class WeiQuanAPI {
     });
   }
 
+  // ==================== COURSE PROGRESS ====================
+
+  async getCourseProgress(userId = 'default_user', courseId = 'hanngu_q1') {
+    const q = `user_id=${encodeURIComponent(userId)}&course_id=${encodeURIComponent(courseId)}`;
+    return this.request(`/api/course-progress?${q}`);
+  }
+
+  async saveCourseProgress(userId = 'default_user', courseId = 'hanngu_q1', progress = {}) {
+    return this.request('/api/course-progress', {
+      method: 'PUT',
+      body: JSON.stringify({ user_id: userId, course_id: courseId, progress }),
+    });
+  }
+
   // ==================== HEALTH ====================
 
   async health() {

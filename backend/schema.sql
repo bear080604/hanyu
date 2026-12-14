@@ -97,3 +97,15 @@ CREATE TABLE IF NOT EXISTS arena_rooms (
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_arena_rooms_public ON arena_rooms(is_public, updated_at);
+
+-- Bảng lưu tiến độ Lộ trình Hán ngữ (đồng bộ đa thiết bị)
+CREATE TABLE IF NOT EXISTS course_progress (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  course_id TEXT NOT NULL DEFAULT 'hanngu_q1',
+  progress_json TEXT NOT NULL,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  UNIQUE(user_id, course_id)
+);
+CREATE INDEX IF NOT EXISTS idx_course_progress_user ON course_progress(user_id, course_id);
