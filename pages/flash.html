@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WenQing Chinese — Flashcard</title>
-  <link rel="stylesheet" href="../styles.css?v=40">
+  <link rel="stylesheet" href="../styles.css?v=41">
 </head>
 
 <body>
@@ -14,7 +14,7 @@
     <section class="app-section active panel" id="flash">
       <div class="statbar"><span id="fcCount"></span><span id="fcLevel"></span></div>
       <div class="autoplay-bar">
-        <button class="btn" id="autoplayBtn" style="padding: 8px 16px; font-size: 0.85rem; border-radius: 12px;">
+        <button class="btn" id="autoplayBtn" style="padding: 8px 16px; font-size: 0.85rem; border-radius: 10px;">
           <span id="autoplayBtnText">Tự động phát</span>
         </button>
         <button class="btn fc-pinyin-toggle-btn" id="fcTogglePinyinBtn" type="button" aria-pressed="false"
@@ -25,6 +25,18 @@
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
           <span id="fcTogglePinyinText">Ẩn Pinyin</span>
+        </button>
+        <button class="btn fc-mix-btn" id="fcMixBtn" type="button"
+          title="Học trộn nhiều bài với thuật toán Smart SRS">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span>Học Mix Trộn</span>
         </button>
         <div class="autoplay-speed" style="display: none;">
           <label for="autoplaySpeed">Thời gian:</label>
@@ -42,7 +54,7 @@
         <button type="button" class="fc-stat-pill fc-stat-unknown" id="fcUnknownBadge"
           title="Bấm để ôn nhanh các từ chưa thuộc">Chưa thuộc: 0</button>
         <span class="fc-mode-pill" id="fcReviewModeBadge" style="display: none;">
-          Đang ôn từ chưa thuộc
+          <span id="fcReviewModeText">Đang ôn từ chưa thuộc</span>
           <button type="button" class="fc-mode-reset-btn" id="fcBackToFullBtn">Về toàn bộ</button>
         </span>
       </div>
@@ -56,6 +68,7 @@
             <div class="fc-hint">Bấm để lật thẻ</div>
           </div>
           <div class="fc-face fc-back">
+            <div class="fc-back-lesson" id="fcBackLessonTag" style="display: none;"></div>
             <div class="fc-back-pinyin" id="fcBackPinyin"></div>
             <div class="fc-mean" id="fcMean"></div>
             <div class="fc-ex" id="fcEx">
@@ -139,6 +152,62 @@
     </div>
   </div>
 
+  <div id="fcMixModal" class="wq-popup-overlay" style="display: none;" aria-modal="true" role="dialog"
+    aria-labelledby="fcMixModalTitle">
+    <div class="wq-popup-card fc-mix-modal-card">
+      <div class="fc-mix-modal-head">
+        <h3 id="fcMixModalTitle" class="wq-popup-title" style="margin: 0; text-align: left;">Học Mix Trộn</h3>
+        <span class="fc-mix-pool-summary" id="fcMixPoolSummary">0 bài · 0 từ</span>
+      </div>
+
+      <div class="fc-mix-section">
+        <div class="fc-mix-label-row">
+          <span class="fc-mix-label">Chọn bài / bộ từ cần trộn</span>
+          <div class="fc-mix-quick-links">
+            <button type="button" class="fc-mix-link-btn" id="fcMixSelectAllBtn">Chọn tất cả</button>
+            <button type="button" class="fc-mix-link-btn" id="fcMixClearAllBtn">Bỏ chọn</button>
+          </div>
+        </div>
+        <div class="fc-mix-lesson-list" id="fcMixLessonList"></div>
+      </div>
+
+      <div class="fc-mix-section">
+        <span class="fc-mix-label">Chế độ lọc thẻ</span>
+        <div class="fc-mix-modes" id="fcMixModeGroup">
+          <button type="button" class="fc-mix-mode-btn active" data-mix-mode="smart">Thông minh (SRS)</button>
+          <button type="button" class="fc-mix-mode-btn" data-mix-mode="random">Ngẫu nhiên</button>
+          <button type="button" class="fc-mix-mode-btn" data-mix-mode="weak">Chỉ từ yếu</button>
+        </div>
+      </div>
+
+      <div class="fc-mix-row">
+        <div class="fc-mix-field">
+          <label class="fc-mix-label" for="fcMixLimitSel">Số thẻ / phiên</label>
+          <select id="fcMixLimitSel" class="fc-mix-select">
+            <option value="10">10 thẻ</option>
+            <option value="20" selected>20 thẻ</option>
+            <option value="30">30 thẻ</option>
+            <option value="50">50 thẻ</option>
+            <option value="all">Tất cả</option>
+          </select>
+        </div>
+        <div class="fc-mix-field">
+          <label class="fc-mix-label" for="fcMixDirectionSel">Chiều hiển thị</label>
+          <select id="fcMixDirectionSel" class="fc-mix-select">
+            <option value="normal" selected>Hán → Nghĩa</option>
+            <option value="reversed">Nghĩa → Hán (Đảo)</option>
+            <option value="mixed">Trộn 2 chiều</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fc-complete-actions" style="margin-top: 16px;">
+        <button type="button" class="wq-popup-btn wq-popup-btn-primary" id="fcStartMixBtn">Bắt đầu học Mix</button>
+        <button type="button" class="fc-complete-close-link" id="fcCloseMixModalBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <div id="fcCompleteModal" class="wq-popup-overlay" style="display: none;" aria-modal="true" role="dialog"
     aria-labelledby="fcCompleteTitle">
     <div class="wq-popup-card fc-complete-card">
@@ -191,6 +260,7 @@
   <script src="../api-client.js" defer></script>
   <script src="../profile.js" defer></script>
   <script src="../js/shared.js" defer></script>
+  <script src="../js/mix-srs.js" defer></script>
   <script src="../js/flash.js" defer></script>
 
 </body>

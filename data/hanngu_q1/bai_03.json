@@ -1,0 +1,221 @@
+{
+  "name": "Bài 3-GT",
+  "words": [
+    {
+      "h": "学",
+      "p": "xué",
+      "m": "Học",
+      "pos": "动",
+      "ex": "我在学汉语。",
+      "exp": "Wǒ zài xué Hànyǔ",
+      "exm": "Tôi đang học tiếng Trung."
+    },
+    {
+      "h": "英语",
+      "p": "Yīngyǔ",
+      "m": "Tiếng Anh",
+      "pos": "名",
+      "ex": "你会说英语吗？",
+      "exp": "Nǐ huì shuō Yīngyǔ ma",
+      "exm": "Bạn biết nói tiếng Anh không?"
+    },
+    {
+      "h": "阿拉伯语",
+      "p": "Ālābóyǔ",
+      "m": "Tiếng Ả Rập",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "德语",
+      "p": "Déyǔ",
+      "m": "Tiếng Đức",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "俄语",
+      "p": "Éyǔ",
+      "m": "Tiếng Nga",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "法语",
+      "p": "Fǎyǔ",
+      "m": "Tiếng Pháp",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "韩国语",
+      "p": "Hánguóyǔ",
+      "m": "Tiếng Hàn Quốc",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "日语",
+      "p": "Rìyǔ",
+      "m": "Tiếng Nhật",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "西班牙语",
+      "p": "Xībānyáyǔ",
+      "m": "Tiếng Tây Ban Nha",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "去",
+      "p": "qù",
+      "m": "Đi",
+      "pos": "动",
+      "ex": "他吃完饭就去了。",
+      "exp": "Tā chī wán fàn jiù qù le",
+      "exm": "Anh ấy ăn xong rồi đi ngay."
+    },
+    {
+      "h": "对",
+      "p": "duì",
+      "m": "Đúng, phải",
+      "pos": "形",
+      "ex": "你的答案是对的。",
+      "exp": "Nǐ de dá'àn shì duì de",
+      "exm": "Câu trả lời của bạn là đúng."
+    },
+    {
+      "h": "邮局",
+      "p": "yóujú",
+      "m": "Bưu điện",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "寄",
+      "p": "jì",
+      "m": "Gửi (thư, bưu phẩm)",
+      "pos": "动",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "信",
+      "p": "xìn",
+      "m": "Thư",
+      "pos": "名",
+      "ex": "我给你写了一封信。",
+      "exp": "Wǒ gěi nǐ xiě le yì fēng xìn",
+      "exm": "Tôi đã viết cho bạn một bức thư."
+    },
+    {
+      "h": "银行",
+      "p": "yínháng",
+      "m": "Ngân hàng",
+      "pos": "名",
+      "ex": "他去银行取钱。",
+      "exp": "Tā qù yínháng qǔ qián",
+      "exm": "Anh ấy đi ngân hàng rút tiền."
+    },
+    {
+      "h": "取",
+      "p": "qǔ",
+      "m": "Rút, lấy (tiền, đồ)",
+      "pos": "动",
+      "ex": "我去银行取钱。",
+      "exp": "Wǒ qù yínháng qǔ qián",
+      "exm": "Tôi đi ngân hàng rút tiền."
+    },
+    {
+      "h": "钱",
+      "p": "qián",
+      "m": "Tiền",
+      "pos": "名",
+      "ex": "我没钱。",
+      "exp": "Wǒ méi qián",
+      "exm": "Tôi không có tiền."
+    },
+    {
+      "h": "明天",
+      "p": "míngtiān",
+      "m": "Ngày mai",
+      "pos": "名",
+      "ex": "明天是星期几？",
+      "exp": "Míngtiān shì xīngqī jǐ",
+      "exm": "Ngày mai là thứ mấy?"
+    },
+    {
+      "h": "天",
+      "p": "tiān",
+      "m": "Ngày, trời",
+      "pos": "名",
+      "ex": "今天是星期天。",
+      "exp": "Jīntiān shì xīngqītiān",
+      "exm": "Hôm nay là Chủ nhật."
+    },
+    {
+      "h": "见",
+      "p": "jiàn",
+      "m": "Gặp, thấy",
+      "pos": "动",
+      "ex": "我在公园见到朋友。",
+      "exp": "Wǒ zài gōngyuán jiàn dào péngyǒu",
+      "exm": "Tôi gặp bạn ở công viên."
+    },
+    {
+      "h": "六",
+      "p": "liù",
+      "m": "Số sáu (6)",
+      "pos": "数",
+      "ex": "我家有六口人。",
+      "exp": "Wǒ jiā yǒu liù kǒu rén",
+      "exm": "Nhà tôi có sáu người."
+    },
+    {
+      "h": "七",
+      "p": "qī",
+      "m": "Số bảy (7)",
+      "pos": "数",
+      "ex": "我有七本书。",
+      "exp": "Wǒ yǒu qī běn shū",
+      "exm": "Tôi có bảy quyển sách."
+    },
+    {
+      "h": "九",
+      "p": "jiǔ",
+      "m": "Số chín (9)",
+      "pos": "数",
+      "ex": "这个班有九个学生。",
+      "exp": "Zhège bān yǒu jiǔ gè xuéshēng",
+      "exm": "Lớp này có chín học sinh."
+    },
+    {
+      "h": "北京",
+      "p": "Běijīng",
+      "m": "Bắc Kinh",
+      "pos": "专名",
+      "ex": "北京是中国的首都。",
+      "exp": "Běijīng shì zhōngguó de shǒudū",
+      "exm": "Bắc Kinh là thủ đô của Trung Quốc."
+    }
+  ]
+}

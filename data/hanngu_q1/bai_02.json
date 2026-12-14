@@ -1,0 +1,131 @@
+{
+  "name": "Bài 2-GT",
+  "words": [
+    {
+      "h": "忙",
+      "p": "máng",
+      "m": "Bận, bận rộn",
+      "pos": "形",
+      "ex": "他最近很忙。",
+      "exp": "Tā zuìjìn hěn máng",
+      "exm": "Dạo này anh ấy rất bận."
+    },
+    {
+      "h": "吗",
+      "p": "ma",
+      "m": "Không, à (trợ từ nghi vấn cuối câu)",
+      "pos": "助",
+      "ex": "你喜欢中国菜吗？",
+      "exp": "Nǐ xǐhuan Zhōngguó cài ma",
+      "exm": "Bạn có thích món ăn Trung Quốc không?"
+    },
+    {
+      "h": "很",
+      "p": "hěn",
+      "m": "Rất",
+      "pos": "副",
+      "ex": "今天的课文很长， 生词很多。",
+      "exp": "Jīntiān de kèwén hěn cháng, shēngcí hěnduō",
+      "exm": "Hôm nay bài khoá rất dài, nên từ mới rất nhiều."
+    },
+    {
+      "h": "汉语",
+      "p": "Hànyǔ",
+      "m": "Tiếng Hán, tiếng Trung",
+      "pos": "名",
+      "ex": "他的汉语说得很好。",
+      "exp": "Tā de Hànyǔ shuō de hěn hăo",
+      "exm": "Anh ấy nói tiếng Trung rất giỏi."
+    },
+    {
+      "h": "难",
+      "p": "nán",
+      "m": "Khó",
+      "pos": "形",
+      "ex": "这个问题很难回答。",
+      "exp": "Zhège wèntí hěn nán huídá",
+      "exm": "Câu hỏi này rất khó trả lời."
+    },
+    {
+      "h": "太",
+      "p": "tài",
+      "m": "Quá, lắm",
+      "pos": "副",
+      "ex": "这个菜太好吃了。",
+      "exp": "Zhège cài tài hǎochī le",
+      "exm": "Món ăn này quá ngon."
+    },
+    {
+      "h": "爸爸",
+      "p": "bàba",
+      "m": "Bố, ba",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "妈妈",
+      "p": "māma",
+      "m": "Mẹ, má",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "他",
+      "p": "tā",
+      "m": "Anh ấy, ông ấy",
+      "pos": "代",
+      "ex": "他是我的朋友。",
+      "exp": "Tā shì wǒ de péngyǒu",
+      "exm": "Anh ấy là bạn của tôi."
+    },
+    {
+      "h": "她",
+      "p": "tā",
+      "m": "Cô ấy, bà ấy",
+      "pos": "代",
+      "ex": "她喜欢听音乐。",
+      "exp": "Tā xǐhuan tīng yīnyuè",
+      "exm": "Cô ấy thích nghe nhạc."
+    },
+    {
+      "h": "男",
+      "p": "nán",
+      "m": "Nam, đàn ông",
+      "pos": "形",
+      "ex": "我们班有很多男同学。",
+      "exp": "Wǒmen bān yǒu hěnduō nán tóngxué",
+      "exm": "Lớp chúng tôi có rất nhiều bạn học sinh nam."
+    },
+    {
+      "h": "哥哥",
+      "p": "gēge",
+      "m": "Anh trai",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "弟弟",
+      "p": "dìdi",
+      "m": "Em trai",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "妹妹",
+      "p": "mèimei",
+      "m": "Em gái",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

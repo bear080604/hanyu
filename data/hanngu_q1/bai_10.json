@@ -1,0 +1,185 @@
+{
+  "name": "Bài 10-GT",
+  "words": [
+    {
+      "h": "办公室",
+      "p": "bàngōngshì",
+      "m": "Văn phòng",
+      "pos": "名",
+      "ex": "老师在办公室工作。",
+      "exp": "Lǎoshī zài bàngōngshì gōngzuò",
+      "exm": "Giáo viên đang làm việc ở văn phòng."
+    },
+    {
+      "h": "办公",
+      "p": "bàn gōng",
+      "m": "Làm việc (ở văn phòng)",
+      "pos": "动",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "找",
+      "p": "zhǎo",
+      "m": "Tìm, tìm kiếm",
+      "pos": "动",
+      "ex": "我在找我的手机。",
+      "exp": "Wǒ zài zhǎo wǒ de shǒujī",
+      "exm": "Tôi đang tìm điện thoại của tôi."
+    },
+    {
+      "h": "在",
+      "p": "zài",
+      "m": "Ở, tại",
+      "pos": "动、介",
+      "ex": "我在家看电视。",
+      "exp": "Wǒ zài jiā kàn diànshì",
+      "exm": "Tôi ở nhà xem tivi."
+    },
+    {
+      "h": "家",
+      "p": "jiā",
+      "m": "Nhà, gia đình; lượng từ cho gia đình/công ty",
+      "pos": "名、量",
+      "ex": "我家在上海。",
+      "exp": "Wǒ jiā zài Shànghǎi",
+      "exm": "Nhà tôi ở Thượng Hải."
+    },
+    {
+      "h": "呢",
+      "p": "ne",
+      "m": "Đấy, nhé, thế (trợ từ ngữ khí cuối câu trần thuật/nghi vấn)",
+      "pos": "助",
+      "ex": "他在家呢。",
+      "exp": "Tā zài jiā ne.",
+      "exm": "Anh ấy đang ở nhà đấy."
+    },
+    {
+      "h": "住",
+      "p": "zhù",
+      "m": "Sống, cư trú, ở",
+      "pos": "动",
+      "ex": "你住在哪个城市？",
+      "exp": "Nǐ zhù zài nǎge chéngshì",
+      "exm": "Bạn sống ở thành phố nào?"
+    },
+    {
+      "h": "号",
+      "p": "hào",
+      "m": "Số (nhà, phòng, điện thoại)",
+      "pos": "名",
+      "ex": "你的房间号是多少？",
+      "exp": "Nǐ de fángjiān hào shì duōshǎo",
+      "exm": "Số phòng của bạn là bao nhiêu?"
+    },
+    {
+      "h": "楼",
+      "p": "lóu",
+      "m": "Tòa nhà, tầng lầu",
+      "pos": "名",
+      "ex": "他们住在五楼。",
+      "exp": "Tāmen zhù zài wǔ lóu",
+      "exm": "Họ sống ở tầng năm."
+    },
+    {
+      "h": "门",
+      "p": "mén",
+      "m": "Cửa, cổng",
+      "pos": "名",
+      "ex": "我把门关上了。",
+      "exp": "Wǒ bǎ mén guānshàng le",
+      "exm": "Tôi đã đóng cửa lại."
+    },
+    {
+      "h": "零（〇）",
+      "p": "líng",
+      "m": "Số không (0)",
+      "pos": "数",
+      "ex": "这个数字是零。",
+      "exp": "Zhège shùzì shì líng",
+      "exm": "Số này là số không."
+    },
+    {
+      "h": "房间",
+      "p": "fángjiān",
+      "m": "Phòng, căn phòng",
+      "pos": "名",
+      "ex": "这是我的房间。",
+      "exp": "Zhè shì wǒ de fángjiān",
+      "exm": "Đây là phòng của tôi."
+    },
+    {
+      "h": "知道",
+      "p": "zhīdào",
+      "m": "Biết",
+      "pos": "动",
+      "ex": "你知道他的名字吗？",
+      "exp": "Nǐ zhīdào tā de míngzi ma?",
+      "exm": "Bạn có biết tên của anh ấy không?"
+    },
+    {
+      "h": "电话",
+      "p": "diànhuà",
+      "m": "Điện thoại",
+      "pos": "名",
+      "ex": "他正在打电话。",
+      "exp": "Tā zhèngzài dǎ diànhuà",
+      "exm": "Anh ấy đang gọi điện thoại."
+    },
+    {
+      "h": "电",
+      "p": "diàn",
+      "m": "Điện",
+      "pos": "名",
+      "ex": "我的手机没电了。",
+      "exp": "Wǒ de shǒujī méi diàn le",
+      "exm": "Điện thoại tôi hết pin rồi."
+    },
+    {
+      "h": "话",
+      "p": "huà",
+      "m": "Lời nói, câu nói",
+      "pos": "名",
+      "ex": "她的话让我很高兴。",
+      "exp": "Tā de huà ràng wǒ hěn gāoxìng",
+      "exm": "Lời của cô ấy làm tôi rất vui."
+    },
+    {
+      "h": "号码",
+      "p": "hàomǎ",
+      "m": "Số, mã số",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "手机",
+      "p": "shǒujī",
+      "m": "Điện thoại di động",
+      "pos": "名",
+      "ex": "我的手机在那里。",
+      "exp": "Wǒ de shǒujī zài nàlǐ",
+      "exm": "Điện thoại của tôi ở đằng kia."
+    },
+    {
+      "h": "手",
+      "p": "shǒu",
+      "m": "Tay, bàn tay",
+      "pos": "名",
+      "ex": "请把手洗干净。",
+      "exp": "Qǐng bǎ shǒu xǐ gānjìng",
+      "exm": "Hãy rửa tay sạch sẽ."
+    },
+    {
+      "h": "李昌浩",
+      "p": "Lǐ Chānghào",
+      "m": "Lý Xương Hạo (tên người Hàn Quốc)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

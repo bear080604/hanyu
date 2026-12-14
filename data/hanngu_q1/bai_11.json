@@ -1,0 +1,202 @@
+{
+  "name": "Bài 11-GT",
+  "words": [
+    {
+      "h": "秘书",
+      "p": "mìshū",
+      "m": "Thư ký",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "先",
+      "p": "xiān",
+      "m": "Trước, trước tiên",
+      "pos": "副",
+      "ex": "你先去，我等一下再去。",
+      "exp": "Nǐ xiān qù, wǒ děng yīxià zài qù",
+      "exm": "Bạn đi trước đi, tôi sẽ đi sau."
+    },
+    {
+      "h": "介绍",
+      "p": "jièshào",
+      "m": "Giới thiệu",
+      "pos": "动",
+      "ex": "我来介绍一下我的朋友。",
+      "exp": "Wǒ lái jièshào yīxià wǒ de péngyou",
+      "exm": "Tôi giới thiệu chút về bạn của tôi."
+    },
+    {
+      "h": "一下儿",
+      "p": "yíxiàr",
+      "m": "Một chút, một cái (sau động từ)",
+      "pos": "数量",
+      "ex": "你等我一下儿。",
+      "exp": "Nǐ děng wǒ yíxiàr",
+      "exm": "Đợi tôi một chút."
+    },
+    {
+      "h": "校长",
+      "p": "xiàozhǎng",
+      "m": "Hiệu trưởng",
+      "pos": "名",
+      "ex": "校长在开会。",
+      "exp": "Xiàozhǎng zài kāihuì",
+      "exm": "Hiệu trưởng đang họp."
+    },
+    {
+      "h": "位",
+      "p": "wèi",
+      "m": "Vị (lượng từ trang trọng cho người)",
+      "pos": "量",
+      "ex": "这位老师很有名。",
+      "exp": "Zhè wèi lǎoshī hěn yǒumíng",
+      "exm": "Vị giáo viên này rất nổi tiếng."
+    },
+    {
+      "h": "教授",
+      "p": "jiàoshòu",
+      "m": "Giáo sư",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "欢迎",
+      "p": "huānyíng",
+      "m": "Hoan nghênh, chào mừng",
+      "pos": "动",
+      "ex": "欢迎你来我家玩。",
+      "exp": "Huānyíng nǐ lái wǒ jiā wán",
+      "exm": "Chào mừng bạn đến nhà tôi chơi."
+    },
+    {
+      "h": "留学生",
+      "p": "liúxuéshēng",
+      "m": "Lưu học sinh, du học sinh",
+      "pos": "名",
+      "ex": "我是留学生。",
+      "exp": "Wǒ shì liúxuéshēng",
+      "exm": "Tôi là du học sinh."
+    },
+    {
+      "h": "留学",
+      "p": "liú xué",
+      "m": "Du học",
+      "pos": "动",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "我们",
+      "p": "wǒmen",
+      "m": "Chúng tôi, chúng ta",
+      "pos": "代",
+      "ex": "我们是好朋友。",
+      "exp": "Wǒmen shì hǎo péngyǒu",
+      "exm": "Chúng tôi là bạn tốt của nhau."
+    },
+    {
+      "h": "你们",
+      "p": "nǐmen",
+      "m": "Các bạn (ngôi 2 số nhiều)",
+      "pos": "代",
+      "ex": "你们要去哪儿？",
+      "exp": "Nǐmen yào qù nǎr",
+      "exm": "Các bạn muốn đi đâu?"
+    },
+    {
+      "h": "他们",
+      "p": "tāmen",
+      "m": "Họ, bọn họ",
+      "pos": "代",
+      "ex": "他们在学校学习。",
+      "exp": "Tāmen zài xuéxiào xuéxí",
+      "exm": "Họ đang học ở trường."
+    },
+    {
+      "h": "都",
+      "p": "dōu",
+      "m": "Đều",
+      "pos": "副",
+      "ex": "我们都很忙。",
+      "exp": "Wǒmen dōu hěn máng",
+      "exm": "Chúng tôi đều rất bận."
+    },
+    {
+      "h": "和",
+      "p": "hé",
+      "m": "Và, với",
+      "pos": "连",
+      "ex": "我买了一本书和一件衣服。",
+      "exp": "Wǒ mǎile yī běn shū hé yī jiàn yīfú",
+      "exm": "Tôi đã mua 1 cuốn sách và 1 bộ quần áo."
+    },
+    {
+      "h": "俩",
+      "p": "liǎ",
+      "m": "Hai (người/cái)",
+      "pos": "数",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "学生",
+      "p": "xuésheng",
+      "m": "Học sinh, sinh viên",
+      "pos": "名",
+      "ex": "她是我的学生。",
+      "exp": "Tā shì wǒ de xuéshēng",
+      "exm": "Cô ấy là học sinh của tôi."
+    },
+    {
+      "h": "没什么",
+      "p": "méi shénme",
+      "m": "Không có gì",
+      "ex": "没什么好担心的。",
+      "exp": "Méi shénme hǎo dānxīn de",
+      "exm": "Không có gì đáng lo lắng cả."
+    },
+    {
+      "h": "马",
+      "p": "Mǎ",
+      "m": "Mã (họ người Trung Quốc)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "田芳",
+      "p": "Tián Fāng",
+      "m": "Điền Phương (tên người Trung Quốc)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "罗兰",
+      "p": "Luólán",
+      "m": "Roland / La Lan (tên người)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "爱德华",
+      "p": "Àidéhuá",
+      "m": "Edward (tên người)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

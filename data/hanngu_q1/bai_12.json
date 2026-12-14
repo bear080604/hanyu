@@ -1,0 +1,176 @@
+{
+  "name": "Bài 12-GT",
+  "words": [
+    {
+      "h": "语言",
+      "p": "yǔyán",
+      "m": "Ngôn ngữ",
+      "pos": "名",
+      "ex": "你会几种语言？",
+      "exp": "Nǐ huì jǐ zhǒng yǔyán",
+      "exm": "Bạn biết bao nhiêu ngôn ngữ?"
+    },
+    {
+      "h": "大学",
+      "p": "dàxué",
+      "m": "Đại học",
+      "pos": "名",
+      "ex": "他在北京大学学习。",
+      "exp": "Tā zài Běijīng dàxué xuéxí",
+      "exm": "Anh ấy học ở Đại học Bắc Kinh."
+    },
+    {
+      "h": "怎么样",
+      "p": "zěnmeyàng",
+      "m": "Như thế nào",
+      "pos": "代",
+      "ex": "你今天怎么样？",
+      "exp": "Nǐ jīntiān zěnme yàng",
+      "exm": "Hôm nay bạn thế nào?"
+    },
+    {
+      "h": "觉得",
+      "p": "juéde",
+      "m": "Cảm thấy, thấy rằng",
+      "pos": "动",
+      "ex": "我觉得这本书很好看。",
+      "exp": "Wǒ juéde zhè běn shū hěn hǎokàn",
+      "exm": "Tôi cảm thấy cuốn sách này rất hay."
+    },
+    {
+      "h": "语法",
+      "p": "yǔfǎ",
+      "m": "Ngữ pháp",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "听",
+      "p": "tīng",
+      "m": "Nghe",
+      "pos": "动",
+      "ex": "他在听歌。",
+      "exp": "Tā zài tīng gē",
+      "exm": "Anh ấy đang nghe nhạc."
+    },
+    {
+      "h": "说",
+      "p": "shuō",
+      "m": "Nói",
+      "pos": "动",
+      "ex": "我会说汉语。",
+      "exp": "Wǒ huì shuō Hànyǔ",
+      "exm": "Tôi biết nói tiếng Trung."
+    },
+    {
+      "h": "比较",
+      "p": "bǐjiào",
+      "m": "Tương đối, khá; so sánh",
+      "pos": "副、动",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "容易",
+      "p": "róngyì",
+      "m": "Dễ, dễ dàng",
+      "pos": "形",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "但是",
+      "p": "dànshì",
+      "m": "Nhưng, nhưng mà",
+      "pos": "连",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "读",
+      "p": "dú",
+      "m": "Đọc",
+      "pos": "动",
+      "ex": "我正在读书。",
+      "exp": "Wǒ zhèngzài dú shū",
+      "exm": "Tôi đang đọc sách."
+    },
+    {
+      "h": "写",
+      "p": "xiě",
+      "m": "Viết",
+      "pos": "动",
+      "ex": "请写下你的名字。",
+      "exp": "Qǐng xiě xià nǐ de míngzi",
+      "exm": "Vui lòng viết tên của bạn xuống."
+    },
+    {
+      "h": "给",
+      "p": "gěi",
+      "m": "Cho (giới từ)",
+      "pos": "介",
+      "ex": "妈妈给我买了一本书。",
+      "exp": "Māma gěi wǒ mǎi le yī běn shū",
+      "exm": "Mẹ đã mua cho tôi một quyển sách."
+    },
+    {
+      "h": "新",
+      "p": "xīn",
+      "m": "Mới",
+      "pos": "形",
+      "ex": "我买了一件新衣服。",
+      "exp": "Wǒ mǎi le yí jiàn xīn yīfú",
+      "exm": "Tôi đã mua một bộ quần áo mới."
+    },
+    {
+      "h": "同学",
+      "p": "tóngxué",
+      "m": "Bạn học",
+      "pos": "名",
+      "ex": "这是我的同学。",
+      "exp": "Zhè shì wǒ de tóngxué",
+      "exm": "Đây là bạn học của tôi."
+    },
+    {
+      "h": "同屋",
+      "p": "tóngwū",
+      "m": "Bạn cùng phòng",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "班",
+      "p": "bān",
+      "m": "Lớp học",
+      "pos": "名",
+      "ex": "我们班有四十五个学生。",
+      "exp": "Wǒmen bān yǒu sìshíwǔ gè xuéshēng",
+      "exm": "Lớp của chúng tôi có 45 học sinh."
+    },
+    {
+      "h": "北京语言大学",
+      "p": "Běijīng Yǔyán Dàxué",
+      "m": "Đại học Ngôn ngữ Bắc Kinh",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "林",
+      "p": "Lín",
+      "m": "Lâm (họ người Trung Quốc)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

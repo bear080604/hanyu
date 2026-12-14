@@ -1,5 +1,5 @@
 // Service Worker — WenQing Chinese
-const CACHE_NAME = 'wenqing-v43';
+const CACHE_NAME = 'wenqing-v44';
 const RELATIVE_ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const RELATIVE_ASSETS = [
   './data/data.js',
   './js/layout.js',
   './js/shared.js',
+  './js/mix-srs.js',
   './js/flash.js',
   './js/quiz.js',
   './js/sentence.js',

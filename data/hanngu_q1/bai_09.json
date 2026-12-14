@@ -1,0 +1,176 @@
+{
+  "name": "Bài 9-GT",
+  "words": [
+    {
+      "h": "下午",
+      "p": "xiàwǔ",
+      "m": "Buổi chiều",
+      "pos": "名",
+      "ex": "我下午三点有个会议。",
+      "exp": "Wǒ xiàwǔ sān diǎn yǒu gè huìyì",
+      "exm": "Tôi có một cuộc họp vào lúc 3 giờ chiều."
+    },
+    {
+      "h": "上午",
+      "p": "shàngwǔ",
+      "m": "Buổi sáng",
+      "pos": "名",
+      "ex": "我上午有一个会议。",
+      "exp": "Wǒ shàngwǔ yǒu yī gè huìyì",
+      "exm": "Tôi có một cuộc họp vào buổi sáng."
+    },
+    {
+      "h": "图书馆",
+      "p": "túshūguǎn",
+      "m": "Thư viện",
+      "pos": "名",
+      "ex": "学校里有三个图书馆。",
+      "exp": "Xuéxiào li yǒu sān gè túshū guǎn",
+      "exm": "Trường có ba thư viện."
+    },
+    {
+      "h": "换",
+      "p": "huàn",
+      "m": "Đổi (tiền, đồ)",
+      "pos": "动",
+      "ex": "你要换衣服吗？",
+      "exp": "Nǐ yào huàn yīfu ma",
+      "exm": "Bạn có muốn thay quần áo không?"
+    },
+    {
+      "h": "小姐",
+      "p": "xiǎojiě",
+      "m": "Cô, tiểu thư",
+      "pos": "名",
+      "ex": "王小姐是我的同事。",
+      "exp": "Wáng xiǎojiě shì wǒ de tóngshì",
+      "exm": "Cô Vương là đồng nghiệp của tôi."
+    },
+    {
+      "h": "营业员",
+      "p": "yíngyèyuán",
+      "m": "Nhân viên giao dịch / bán hàng",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "人民币",
+      "p": "rénmínbì",
+      "m": "Nhân dân tệ (RMB)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "百",
+      "p": "bǎi",
+      "m": "Trăm (100)",
+      "pos": "数",
+      "ex": "我有一百块钱。",
+      "exp": "Wǒ yǒu yībǎi kuài qián",
+      "exm": "Tôi có một trăm tệ."
+    },
+    {
+      "h": "千",
+      "p": "qiān",
+      "m": "Nghìn (1.000)",
+      "pos": "数",
+      "ex": "这个手机两千块。",
+      "exp": "Zhège shǒujī liǎng qiān kuài",
+      "exm": "Chiếc điện thoại này hai nghìn tệ."
+    },
+    {
+      "h": "万",
+      "p": "wàn",
+      "m": "Vạn (10.000)",
+      "pos": "数",
+      "ex": "这个手机两万元。",
+      "exp": "Zhè gè shǒujī liǎng wàn yuán",
+      "exm": "Chiếc điện thoại này giá 20 nghìn nhân dân tệ."
+    },
+    {
+      "h": "美元",
+      "p": "měiyuán",
+      "m": "Đô la Mỹ (USD)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "港币",
+      "p": "gǎngbì",
+      "m": "Đô la Hồng Kông",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "日元",
+      "p": "rìyuán",
+      "m": "Yên Nhật",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "韩元",
+      "p": "hányuán",
+      "m": "Won Hàn Quốc",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "欧元",
+      "p": "ōuyuán",
+      "m": "Đồng Euro",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "等",
+      "p": "děng",
+      "m": "Đợi, chờ",
+      "pos": "动",
+      "ex": "我在等她的电话。",
+      "exp": "Wǒ zài děng tā de diànhuà",
+      "exm": "Tôi đang đợi cuộc gọi của cô ấy."
+    },
+    {
+      "h": "一会儿",
+      "p": "yíhuìr",
+      "m": "Một lát, một chốc",
+      "pos": "数量",
+      "ex": "请等我一会儿。",
+      "exp": "Qǐng děng wǒ yíhuìr",
+      "exm": "Vui lòng đợi tôi một lát."
+    },
+    {
+      "h": "先生",
+      "p": "xiānsheng",
+      "m": "Ông, tiên sinh, ngài",
+      "pos": "名",
+      "ex": "这位是李先生。",
+      "exp": "Zhè wèi shì Lǐ xiānsheng",
+      "exm": "Đây là ông Lý."
+    },
+    {
+      "h": "数",
+      "p": "shǔ",
+      "m": "Đếm",
+      "pos": "动",
+      "ex": "我来数一数有多少人。",
+      "exp": "Wǒ lái shǔ yī shǔ yǒu duōshǎo rén",
+      "exm": "Để tôi đếm có bao nhiêu người."
+    }
+  ]
+}

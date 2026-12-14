@@ -1,0 +1,211 @@
+{
+  "name": "Bài 4-GT",
+  "words": [
+    {
+      "h": "今天",
+      "p": "jīntiān",
+      "m": "Hôm nay",
+      "pos": "名",
+      "ex": "今天的天气很好。",
+      "exp": "Jīntiān de tiānqì hěn hǎo",
+      "exm": "Thời tiết hôm nay rất đẹp."
+    },
+    {
+      "h": "昨天",
+      "p": "zuótiān",
+      "m": "Hôm qua",
+      "pos": "名",
+      "ex": "昨天天气很好，我们去公园了。",
+      "exp": "Zuótiān tiānqì hěn hǎo, wǒmen qù gōngyuán le",
+      "exm": "Hôm qua thời tiết rất đẹp, chúng tôi đã đi công viên."
+    },
+    {
+      "h": "星期",
+      "p": "xīngqī",
+      "m": "Tuần, thứ",
+      "pos": "名",
+      "ex": "这个星期很忙。",
+      "exp": "Zhège xīngqī hěn máng",
+      "exm": "Tuần này rất bận."
+    },
+    {
+      "h": "星期一",
+      "p": "Xīngqīyī",
+      "m": "Thứ Hai",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "星期二",
+      "p": "Xīngqī’èr",
+      "m": "Thứ Ba",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "星期三",
+      "p": "Xīngqīsān",
+      "m": "Thứ Tư",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "星期四",
+      "p": "Xīngqīsì",
+      "m": "Thứ Năm",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "星期五",
+      "p": "Xīngqīwǔ",
+      "m": "Thứ Sáu",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "星期六",
+      "p": "Xīngqīliù",
+      "m": "Thứ Bảy",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "星期天",
+      "p": "Xīngqītiān",
+      "m": "Chủ Nhật",
+      "pos": "名",
+      "ex": "星期天我喜欢睡懒觉。",
+      "exp": "Xīngqītiān wǒ xǐhuan shuì lǎnjiào",
+      "exm": "Chủ nhật tôi thích ngủ nướng."
+    },
+    {
+      "h": "几",
+      "p": "jǐ",
+      "m": "Mấy, vài",
+      "pos": "代",
+      "ex": "你有几个兄弟姐妹？",
+      "exp": "Nǐ yǒu jǐ gè xiōngdì jiěmèi",
+      "exm": "Bạn có mấy anh chị em?"
+    },
+    {
+      "h": "二",
+      "p": "èr",
+      "m": "Số hai (2)",
+      "pos": "数",
+      "ex": "我们班有二十人。",
+      "exp": "Wǒmen bān yǒu èrshí rén",
+      "exm": "Lớp chúng ta có 20 người."
+    },
+    {
+      "h": "三",
+      "p": "sān",
+      "m": "Số ba (3)",
+      "pos": "数",
+      "ex": "我有三个好朋友。",
+      "exp": "Wǒ yǒu sān gè hǎo péngyǒu",
+      "exm": "Tôi có ba người bạn tốt."
+    },
+    {
+      "h": "四",
+      "p": "sì",
+      "m": "Số bốn (4)",
+      "pos": "数",
+      "ex": "他家有四口人。",
+      "exp": "Tā jiā yǒu sì kǒu rén",
+      "exm": "Gia đình anh ấy có bốn người."
+    },
+    {
+      "h": "哪儿",
+      "p": "nǎr",
+      "m": "Ở đâu, đâu",
+      "pos": "代",
+      "ex": "那部电影是在哪儿拍的？",
+      "exp": "Nà bù diànyǐng shì zài nǎr pāi de",
+      "exm": "Bộ phim đó được quay ở đâu vậy?"
+    },
+    {
+      "h": "那儿",
+      "p": "nàr",
+      "m": "Chỗ kia, ở đó",
+      "pos": "代",
+      "ex": "你要去那儿做什么？",
+      "exp": "Nǐ yào qù nàr zuò shénme",
+      "exm": "Bạn muốn đến đó làm gì?"
+    },
+    {
+      "h": "我",
+      "p": "wǒ",
+      "m": "Tôi",
+      "pos": "代",
+      "ex": "我是学生。",
+      "exp": "Wǒ shì xuéshēng",
+      "exm": "Tôi là học sinh."
+    },
+    {
+      "h": "回",
+      "p": "huí",
+      "m": "Về, quay về",
+      "pos": "动",
+      "ex": "我每天六点回家。",
+      "exp": "Wǒ měitiān liù diǎn huí jiā",
+      "exm": "Tôi về nhà lúc 6 giờ mỗi ngày."
+    },
+    {
+      "h": "学校",
+      "p": "xuéxiào",
+      "m": "Trường học",
+      "pos": "名",
+      "ex": "我们学校很大。",
+      "exp": "Wǒmen xuéxiào hěn dà",
+      "exm": "Trường của chúng tôi rất lớn."
+    },
+    {
+      "h": "再见",
+      "p": "zàijiàn",
+      "m": "Tạm biệt",
+      "pos": "动",
+      "ex": "A: 明天见！",
+      "exp": "A:Míngtiān jiàn!",
+      "exm": "A: Hẹn gặp lại ngày mai!"
+    },
+    {
+      "h": "对不起",
+      "p": "duìbuqǐ",
+      "m": "Xin lỗi",
+      "pos": "动",
+      "ex": "对不起，我迟到了。",
+      "exp": "Duìbuqǐ, wǒ chídào le",
+      "exm": "Xin lỗi, tôi đã đến muộn."
+    },
+    {
+      "h": "没关系",
+      "p": "méi guānxi",
+      "m": "Không sao đâu",
+      "ex": "没关系，我没生气。",
+      "exp": "Méiguānxi, wǒ méi shēngqì",
+      "exm": "Không sao, tôi không giận đâu."
+    },
+    {
+      "h": "天安门",
+      "p": "Tiān’ān Mén",
+      "m": "Thiên An Môn",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

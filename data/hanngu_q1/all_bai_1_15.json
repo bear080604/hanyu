@@ -1,0 +1,3041 @@
+[
+  {
+    "name": "Bài 1-GT",
+    "words": [
+      {
+        "h": "你",
+        "p": "nǐ",
+        "m": "Bạn, anh, chị (ngôi 2 số ít)",
+        "pos": "代",
+        "ex": "你喜欢吃什么？",
+        "exp": "Nǐ xǐhuan chī shénme",
+        "exm": "Bạn thích ăn gì?"
+      },
+      {
+        "h": "好",
+        "p": "hǎo",
+        "m": "Tốt, khỏe, đẹp",
+        "pos": "形",
+        "ex": "你身体好吗？",
+        "exp": "Nǐ shēntǐ hǎo ma",
+        "exm": "Bạn có khỏe không?"
+      },
+      {
+        "h": "你好",
+        "p": "nǐ hǎo",
+        "m": "Xin chào",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "一",
+        "p": "yī",
+        "m": "Số một (1)",
+        "pos": "数",
+        "ex": "我只有一个妹妹。",
+        "exp": "Wǒ zhǐ yǒu yī gè mèimei",
+        "exm": "Tôi chỉ có một em gái."
+      },
+      {
+        "h": "五",
+        "p": "wǔ",
+        "m": "Số năm (5)",
+        "pos": "数",
+        "ex": "她今天买了五个苹果。",
+        "exp": "Tā jīntiān mǎi le wǔ gè píngguǒ",
+        "exm": "Hôm nay cô ấy đã mua năm quả táo."
+      },
+      {
+        "h": "八",
+        "p": "bā",
+        "m": "Số tám (8)",
+        "pos": "数",
+        "ex": "他买了八个苹果。",
+        "exp": "Tā mǎi le bā gè píngguǒ",
+        "exm": "Anh ấy đã mua tám quả táo."
+      },
+      {
+        "h": "大",
+        "p": "dà",
+        "m": "To, lớn",
+        "pos": "形",
+        "ex": "这个房子很大。",
+        "exp": "Zhège fángzi hěn dà",
+        "exm": "Căn nhà này rất lớn."
+      },
+      {
+        "h": "不",
+        "p": "bù",
+        "m": "Không",
+        "pos": "副",
+        "ex": "我不喜欢吃辣。",
+        "exp": "Wǒ bù xǐhuān chī là",
+        "exm": "Tôi không thích ăn cay."
+      },
+      {
+        "h": "口",
+        "p": "kǒu",
+        "m": "Miệng; nhân khẩu (lượng từ cho thành viên gia đình)",
+        "pos": "名、量",
+        "ex": "我用盐水漱口。",
+        "exp": "Wǒ yòng yánshuǐ shù kǒu",
+        "exm": "Tôi dùng nước muối để súc miệng."
+      },
+      {
+        "h": "白",
+        "p": "bái",
+        "m": "Trắng, màu trắng",
+        "pos": "形",
+        "ex": "我姐姐的皮肤很白。",
+        "exp": "Wǒ jiějiě de pífū hěn bái",
+        "exm": "Da của chị tôi rất trắng."
+      },
+      {
+        "h": "女",
+        "p": "nǚ",
+        "m": "Nữ, phụ nữ",
+        "pos": "形",
+        "ex": "我的女儿非常可爱。",
+        "exp": "Wǒ de nǚ ér fēicháng kě ài",
+        "exm": "Con gái tôi rất dễ thương."
+      },
+      {
+        "h": "马",
+        "p": "mǎ",
+        "m": "Con ngựa",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 2-GT",
+    "words": [
+      {
+        "h": "忙",
+        "p": "máng",
+        "m": "Bận, bận rộn",
+        "pos": "形",
+        "ex": "他最近很忙。",
+        "exp": "Tā zuìjìn hěn máng",
+        "exm": "Dạo này anh ấy rất bận."
+      },
+      {
+        "h": "吗",
+        "p": "ma",
+        "m": "Không, à (trợ từ nghi vấn cuối câu)",
+        "pos": "助",
+        "ex": "你喜欢中国菜吗？",
+        "exp": "Nǐ xǐhuan Zhōngguó cài ma",
+        "exm": "Bạn có thích món ăn Trung Quốc không?"
+      },
+      {
+        "h": "很",
+        "p": "hěn",
+        "m": "Rất",
+        "pos": "副",
+        "ex": "今天的课文很长， 生词很多。",
+        "exp": "Jīntiān de kèwén hěn cháng, shēngcí hěnduō",
+        "exm": "Hôm nay bài khoá rất dài, nên từ mới rất nhiều."
+      },
+      {
+        "h": "汉语",
+        "p": "Hànyǔ",
+        "m": "Tiếng Hán, tiếng Trung",
+        "pos": "名",
+        "ex": "他的汉语说得很好。",
+        "exp": "Tā de Hànyǔ shuō de hěn hăo",
+        "exm": "Anh ấy nói tiếng Trung rất giỏi."
+      },
+      {
+        "h": "难",
+        "p": "nán",
+        "m": "Khó",
+        "pos": "形",
+        "ex": "这个问题很难回答。",
+        "exp": "Zhège wèntí hěn nán huídá",
+        "exm": "Câu hỏi này rất khó trả lời."
+      },
+      {
+        "h": "太",
+        "p": "tài",
+        "m": "Quá, lắm",
+        "pos": "副",
+        "ex": "这个菜太好吃了。",
+        "exp": "Zhège cài tài hǎochī le",
+        "exm": "Món ăn này quá ngon."
+      },
+      {
+        "h": "爸爸",
+        "p": "bàba",
+        "m": "Bố, ba",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "妈妈",
+        "p": "māma",
+        "m": "Mẹ, má",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "他",
+        "p": "tā",
+        "m": "Anh ấy, ông ấy",
+        "pos": "代",
+        "ex": "他是我的朋友。",
+        "exp": "Tā shì wǒ de péngyǒu",
+        "exm": "Anh ấy là bạn của tôi."
+      },
+      {
+        "h": "她",
+        "p": "tā",
+        "m": "Cô ấy, bà ấy",
+        "pos": "代",
+        "ex": "她喜欢听音乐。",
+        "exp": "Tā xǐhuan tīng yīnyuè",
+        "exm": "Cô ấy thích nghe nhạc."
+      },
+      {
+        "h": "男",
+        "p": "nán",
+        "m": "Nam, đàn ông",
+        "pos": "形",
+        "ex": "我们班有很多男同学。",
+        "exp": "Wǒmen bān yǒu hěnduō nán tóngxué",
+        "exm": "Lớp chúng tôi có rất nhiều bạn học sinh nam."
+      },
+      {
+        "h": "哥哥",
+        "p": "gēge",
+        "m": "Anh trai",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "弟弟",
+        "p": "dìdi",
+        "m": "Em trai",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "妹妹",
+        "p": "mèimei",
+        "m": "Em gái",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 3-GT",
+    "words": [
+      {
+        "h": "学",
+        "p": "xué",
+        "m": "Học",
+        "pos": "动",
+        "ex": "我在学汉语。",
+        "exp": "Wǒ zài xué Hànyǔ",
+        "exm": "Tôi đang học tiếng Trung."
+      },
+      {
+        "h": "英语",
+        "p": "Yīngyǔ",
+        "m": "Tiếng Anh",
+        "pos": "名",
+        "ex": "你会说英语吗？",
+        "exp": "Nǐ huì shuō Yīngyǔ ma",
+        "exm": "Bạn biết nói tiếng Anh không?"
+      },
+      {
+        "h": "阿拉伯语",
+        "p": "Ālābóyǔ",
+        "m": "Tiếng Ả Rập",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "德语",
+        "p": "Déyǔ",
+        "m": "Tiếng Đức",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "俄语",
+        "p": "Éyǔ",
+        "m": "Tiếng Nga",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "法语",
+        "p": "Fǎyǔ",
+        "m": "Tiếng Pháp",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "韩国语",
+        "p": "Hánguóyǔ",
+        "m": "Tiếng Hàn Quốc",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "日语",
+        "p": "Rìyǔ",
+        "m": "Tiếng Nhật",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "西班牙语",
+        "p": "Xībānyáyǔ",
+        "m": "Tiếng Tây Ban Nha",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "去",
+        "p": "qù",
+        "m": "Đi",
+        "pos": "动",
+        "ex": "他吃完饭就去了。",
+        "exp": "Tā chī wán fàn jiù qù le",
+        "exm": "Anh ấy ăn xong rồi đi ngay."
+      },
+      {
+        "h": "对",
+        "p": "duì",
+        "m": "Đúng, phải",
+        "pos": "形",
+        "ex": "你的答案是对的。",
+        "exp": "Nǐ de dá'àn shì duì de",
+        "exm": "Câu trả lời của bạn là đúng."
+      },
+      {
+        "h": "邮局",
+        "p": "yóujú",
+        "m": "Bưu điện",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "寄",
+        "p": "jì",
+        "m": "Gửi (thư, bưu phẩm)",
+        "pos": "动",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "信",
+        "p": "xìn",
+        "m": "Thư",
+        "pos": "名",
+        "ex": "我给你写了一封信。",
+        "exp": "Wǒ gěi nǐ xiě le yì fēng xìn",
+        "exm": "Tôi đã viết cho bạn một bức thư."
+      },
+      {
+        "h": "银行",
+        "p": "yínháng",
+        "m": "Ngân hàng",
+        "pos": "名",
+        "ex": "他去银行取钱。",
+        "exp": "Tā qù yínháng qǔ qián",
+        "exm": "Anh ấy đi ngân hàng rút tiền."
+      },
+      {
+        "h": "取",
+        "p": "qǔ",
+        "m": "Rút, lấy (tiền, đồ)",
+        "pos": "动",
+        "ex": "我去银行取钱。",
+        "exp": "Wǒ qù yínháng qǔ qián",
+        "exm": "Tôi đi ngân hàng rút tiền."
+      },
+      {
+        "h": "钱",
+        "p": "qián",
+        "m": "Tiền",
+        "pos": "名",
+        "ex": "我没钱。",
+        "exp": "Wǒ méi qián",
+        "exm": "Tôi không có tiền."
+      },
+      {
+        "h": "明天",
+        "p": "míngtiān",
+        "m": "Ngày mai",
+        "pos": "名",
+        "ex": "明天是星期几？",
+        "exp": "Míngtiān shì xīngqī jǐ",
+        "exm": "Ngày mai là thứ mấy?"
+      },
+      {
+        "h": "天",
+        "p": "tiān",
+        "m": "Ngày, trời",
+        "pos": "名",
+        "ex": "今天是星期天。",
+        "exp": "Jīntiān shì xīngqītiān",
+        "exm": "Hôm nay là Chủ nhật."
+      },
+      {
+        "h": "见",
+        "p": "jiàn",
+        "m": "Gặp, thấy",
+        "pos": "动",
+        "ex": "我在公园见到朋友。",
+        "exp": "Wǒ zài gōngyuán jiàn dào péngyǒu",
+        "exm": "Tôi gặp bạn ở công viên."
+      },
+      {
+        "h": "六",
+        "p": "liù",
+        "m": "Số sáu (6)",
+        "pos": "数",
+        "ex": "我家有六口人。",
+        "exp": "Wǒ jiā yǒu liù kǒu rén",
+        "exm": "Nhà tôi có sáu người."
+      },
+      {
+        "h": "七",
+        "p": "qī",
+        "m": "Số bảy (7)",
+        "pos": "数",
+        "ex": "我有七本书。",
+        "exp": "Wǒ yǒu qī běn shū",
+        "exm": "Tôi có bảy quyển sách."
+      },
+      {
+        "h": "九",
+        "p": "jiǔ",
+        "m": "Số chín (9)",
+        "pos": "数",
+        "ex": "这个班有九个学生。",
+        "exp": "Zhège bān yǒu jiǔ gè xuéshēng",
+        "exm": "Lớp này có chín học sinh."
+      },
+      {
+        "h": "北京",
+        "p": "Běijīng",
+        "m": "Bắc Kinh",
+        "pos": "专名",
+        "ex": "北京是中国的首都。",
+        "exp": "Běijīng shì zhōngguó de shǒudū",
+        "exm": "Bắc Kinh là thủ đô của Trung Quốc."
+      }
+    ]
+  },
+  {
+    "name": "Bài 4-GT",
+    "words": [
+      {
+        "h": "今天",
+        "p": "jīntiān",
+        "m": "Hôm nay",
+        "pos": "名",
+        "ex": "今天的天气很好。",
+        "exp": "Jīntiān de tiānqì hěn hǎo",
+        "exm": "Thời tiết hôm nay rất đẹp."
+      },
+      {
+        "h": "昨天",
+        "p": "zuótiān",
+        "m": "Hôm qua",
+        "pos": "名",
+        "ex": "昨天天气很好，我们去公园了。",
+        "exp": "Zuótiān tiānqì hěn hǎo, wǒmen qù gōngyuán le",
+        "exm": "Hôm qua thời tiết rất đẹp, chúng tôi đã đi công viên."
+      },
+      {
+        "h": "星期",
+        "p": "xīngqī",
+        "m": "Tuần, thứ",
+        "pos": "名",
+        "ex": "这个星期很忙。",
+        "exp": "Zhège xīngqī hěn máng",
+        "exm": "Tuần này rất bận."
+      },
+      {
+        "h": "星期一",
+        "p": "Xīngqīyī",
+        "m": "Thứ Hai",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "星期二",
+        "p": "Xīngqī’èr",
+        "m": "Thứ Ba",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "星期三",
+        "p": "Xīngqīsān",
+        "m": "Thứ Tư",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "星期四",
+        "p": "Xīngqīsì",
+        "m": "Thứ Năm",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "星期五",
+        "p": "Xīngqīwǔ",
+        "m": "Thứ Sáu",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "星期六",
+        "p": "Xīngqīliù",
+        "m": "Thứ Bảy",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "星期天",
+        "p": "Xīngqītiān",
+        "m": "Chủ Nhật",
+        "pos": "名",
+        "ex": "星期天我喜欢睡懒觉。",
+        "exp": "Xīngqītiān wǒ xǐhuan shuì lǎnjiào",
+        "exm": "Chủ nhật tôi thích ngủ nướng."
+      },
+      {
+        "h": "几",
+        "p": "jǐ",
+        "m": "Mấy, vài",
+        "pos": "代",
+        "ex": "你有几个兄弟姐妹？",
+        "exp": "Nǐ yǒu jǐ gè xiōngdì jiěmèi",
+        "exm": "Bạn có mấy anh chị em?"
+      },
+      {
+        "h": "二",
+        "p": "èr",
+        "m": "Số hai (2)",
+        "pos": "数",
+        "ex": "我们班有二十人。",
+        "exp": "Wǒmen bān yǒu èrshí rén",
+        "exm": "Lớp chúng ta có 20 người."
+      },
+      {
+        "h": "三",
+        "p": "sān",
+        "m": "Số ba (3)",
+        "pos": "数",
+        "ex": "我有三个好朋友。",
+        "exp": "Wǒ yǒu sān gè hǎo péngyǒu",
+        "exm": "Tôi có ba người bạn tốt."
+      },
+      {
+        "h": "四",
+        "p": "sì",
+        "m": "Số bốn (4)",
+        "pos": "数",
+        "ex": "他家有四口人。",
+        "exp": "Tā jiā yǒu sì kǒu rén",
+        "exm": "Gia đình anh ấy có bốn người."
+      },
+      {
+        "h": "哪儿",
+        "p": "nǎr",
+        "m": "Ở đâu, đâu",
+        "pos": "代",
+        "ex": "那部电影是在哪儿拍的？",
+        "exp": "Nà bù diànyǐng shì zài nǎr pāi de",
+        "exm": "Bộ phim đó được quay ở đâu vậy?"
+      },
+      {
+        "h": "那儿",
+        "p": "nàr",
+        "m": "Chỗ kia, ở đó",
+        "pos": "代",
+        "ex": "你要去那儿做什么？",
+        "exp": "Nǐ yào qù nàr zuò shénme",
+        "exm": "Bạn muốn đến đó làm gì?"
+      },
+      {
+        "h": "我",
+        "p": "wǒ",
+        "m": "Tôi",
+        "pos": "代",
+        "ex": "我是学生。",
+        "exp": "Wǒ shì xuéshēng",
+        "exm": "Tôi là học sinh."
+      },
+      {
+        "h": "回",
+        "p": "huí",
+        "m": "Về, quay về",
+        "pos": "动",
+        "ex": "我每天六点回家。",
+        "exp": "Wǒ měitiān liù diǎn huí jiā",
+        "exm": "Tôi về nhà lúc 6 giờ mỗi ngày."
+      },
+      {
+        "h": "学校",
+        "p": "xuéxiào",
+        "m": "Trường học",
+        "pos": "名",
+        "ex": "我们学校很大。",
+        "exp": "Wǒmen xuéxiào hěn dà",
+        "exm": "Trường của chúng tôi rất lớn."
+      },
+      {
+        "h": "再见",
+        "p": "zàijiàn",
+        "m": "Tạm biệt",
+        "pos": "动",
+        "ex": "A: 明天见！",
+        "exp": "A:Míngtiān jiàn!",
+        "exm": "A: Hẹn gặp lại ngày mai!"
+      },
+      {
+        "h": "对不起",
+        "p": "duìbuqǐ",
+        "m": "Xin lỗi",
+        "pos": "动",
+        "ex": "对不起，我迟到了。",
+        "exp": "Duìbuqǐ, wǒ chídào le",
+        "exm": "Xin lỗi, tôi đã đến muộn."
+      },
+      {
+        "h": "没关系",
+        "p": "méi guānxi",
+        "m": "Không sao đâu",
+        "ex": "没关系，我没生气。",
+        "exp": "Méiguānxi, wǒ méi shēngqì",
+        "exm": "Không sao, tôi không giận đâu."
+      },
+      {
+        "h": "天安门",
+        "p": "Tiān’ān Mén",
+        "m": "Thiên An Môn",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 5-GT",
+    "words": [
+      {
+        "h": "这",
+        "p": "zhè",
+        "m": "Đây, này",
+        "pos": "代",
+        "ex": "这是我的书。",
+        "exp": "Zhè shì wǒ de shū",
+        "exm": "Đây là sách của tôi."
+      },
+      {
+        "h": "是",
+        "p": "shì",
+        "m": "Là",
+        "pos": "动",
+        "ex": "他是我的好朋友。",
+        "exp": "Tā shì wǒ de hǎo péngyǒu",
+        "exm": "Anh ấy là bạn tốt của tôi."
+      },
+      {
+        "h": "老师",
+        "p": "lǎoshī",
+        "m": "Giáo viên, thầy/cô giáo",
+        "pos": "名",
+        "ex": "她是我们的汉语老师。",
+        "exp": "Tā shì wǒmen de Hànyǔ lǎoshī",
+        "exm": "Cô ấy là giáo viên tiếng Trung của chúng tôi."
+      },
+      {
+        "h": "您",
+        "p": "nín",
+        "m": "Ngài, ông, bà (kính ngữ của 你)",
+        "pos": "代",
+        "ex": "您喜欢喝茶还是喝咖啡？",
+        "exp": "Nín xǐhuan hē chá háishì hē kāfēi",
+        "exm": "Ngài thích uống trà hay cà phê?"
+      },
+      {
+        "h": "请",
+        "p": "qǐng",
+        "m": "Mời, xin",
+        "pos": "动",
+        "ex": "请给我一杯水。",
+        "exp": "Qǐng gěi wǒ yì bēi shuǐ",
+        "exm": "Xin hãy cho tôi một cốc nước."
+      },
+      {
+        "h": "进",
+        "p": "jìn",
+        "m": "Vào, bước vào",
+        "pos": "动",
+        "ex": "请进！",
+        "exp": "Qǐng jìn",
+        "exm": "Xin mời vào!"
+      },
+      {
+        "h": "坐",
+        "p": "zuò",
+        "m": "Ngồi",
+        "pos": "动",
+        "ex": "请坐这里，老师马上来。",
+        "exp": "Qǐng zuò zhèlǐ, lǎoshī mǎshàng lái",
+        "exm": "Mời ngồi đây, thầy giáo sẽ đến ngay."
+      },
+      {
+        "h": "喝",
+        "p": "hē",
+        "m": "Uống",
+        "pos": "动",
+        "ex": "我每天早上都喝咖啡。",
+        "exp": "Wǒ měitiān zǎoshang dōu hē kāfēi",
+        "exm": "Mỗi sáng tôi đều uống cà phê."
+      },
+      {
+        "h": "茶",
+        "p": "chá",
+        "m": "Trà",
+        "pos": "名",
+        "ex": "我喜欢喝茶。",
+        "exp": "Wǒ xǐhuān hē chá",
+        "exm": "Tôi thích uống trà."
+      },
+      {
+        "h": "谢谢",
+        "p": "xièxie",
+        "m": "Cảm ơn",
+        "pos": "动",
+        "ex": "谢谢你的帮助。",
+        "exp": "Xièxie nǐ de bāngzhù",
+        "exm": "Cảm ơn sự giúp đỡ của bạn."
+      },
+      {
+        "h": "不客气",
+        "p": "bú kèqi",
+        "m": "Không có gì, đừng khách sáo",
+        "ex": "A: 谢谢你！",
+        "exp": "A: Xièxiè nǐ",
+        "exm": "A: Cảm ơn bạn!"
+      },
+      {
+        "h": "客气",
+        "p": "kèqi",
+        "m": "Khách sáo, lịch sự",
+        "pos": "形",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "工作",
+        "p": "gōngzuò",
+        "m": "Công việc; làm việc",
+        "pos": "名、动",
+        "ex": "他的工作非常忙。",
+        "exp": "Tā de gōngzuò fēicháng máng",
+        "exm": "Công việc của anh ấy rất bận."
+      },
+      {
+        "h": "身体",
+        "p": "shēntǐ",
+        "m": "Sức khỏe, cơ thể",
+        "pos": "名",
+        "ex": "你身体好吗？",
+        "exp": "Nǐ shēntǐ hǎo ma",
+        "exm": "Sức khỏe của bạn có tốt không?"
+      },
+      {
+        "h": "身",
+        "p": "shēn",
+        "m": "Thân thể, cơ thể",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "十",
+        "p": "shí",
+        "m": "Số mười (10)",
+        "pos": "数",
+        "ex": "他十岁就会游泳。",
+        "exp": "Tā shí suì jiù huì yóuyǒng",
+        "exm": "Anh ấy mười tuổi đã biết bơi."
+      },
+      {
+        "h": "日",
+        "p": "rì",
+        "m": "Ngày, mặt trời",
+        "pos": "名",
+        "ex": "他的生日在六月。",
+        "exp": "Tā de shēngrì zài liù yuè",
+        "exm": "Ngày sinh nhật của anh ấy vào tháng sáu."
+      },
+      {
+        "h": "王",
+        "p": "Wáng",
+        "m": "Vương (họ người Trung Quốc)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 6-GT",
+    "words": [
+      {
+        "h": "请问",
+        "p": "qǐngwèn",
+        "m": "Xin hỏi",
+        "pos": "动",
+        "ex": "请问您有空吗？",
+        "exp": "Qǐngwèn nín yǒu kòng ma",
+        "exm": "Xin hỏi anh có rảnh không ạ?"
+      },
+      {
+        "h": "问",
+        "p": "wèn",
+        "m": "Hỏi",
+        "pos": "动",
+        "ex": "你可以问问老师这个问题。",
+        "exp": "Nǐ kěyǐ wèn wèn lǎoshī zhège wèntí",
+        "exm": "Bạn có thể hỏi giáo viên câu hỏi này."
+      },
+      {
+        "h": "贵姓",
+        "p": "guìxìng",
+        "m": "Quý danh, họ của ngài (kính ngữ)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "姓",
+        "p": "xìng",
+        "m": "Họ, mang họ",
+        "pos": "动、名",
+        "ex": "我姓王，你呢？",
+        "exp": "Wǒ xìng Wáng, nǐ ne",
+        "exm": "Tôi họ Vương, còn bạn?"
+      },
+      {
+        "h": "叫",
+        "p": "jiào",
+        "m": "Gọi, tên là",
+        "pos": "动",
+        "ex": "妈妈叫我回家。",
+        "exp": "Māmā jiào wǒ huí jiā",
+        "exm": "Mẹ gọi tôi về nhà."
+      },
+      {
+        "h": "名字",
+        "p": "míngzi",
+        "m": "Tên",
+        "pos": "名",
+        "ex": "你的名字是什么？",
+        "exp": "Nǐ de míngzi shì shénme",
+        "exm": "Tên của bạn là gì?"
+      },
+      {
+        "h": "哪",
+        "p": "nǎ",
+        "m": "Nào",
+        "pos": "代",
+        "ex": "你喜欢哪本书？",
+        "exp": "Nǐ xǐhuān nǎ běn shū",
+        "exm": "Bạn thích quyển sách nào?"
+      },
+      {
+        "h": "国",
+        "p": "guó",
+        "m": "Nước, quốc gia",
+        "pos": "名",
+        "ex": "中国的美食非常有名。",
+        "exp": "Zhōngguó de měishí fēicháng yǒumíng",
+        "exm": "Ẩm thực của Trung Quốc rất nổi tiếng."
+      },
+      {
+        "h": "人",
+        "p": "rén",
+        "m": "Người",
+        "pos": "名",
+        "ex": "这个世界上有很多好人。",
+        "exp": "Zhège shìjiè shàng yǒu hěn duō hǎorén",
+        "exm": "Trên thế giới này có rất nhiều người tốt."
+      },
+      {
+        "h": "认识",
+        "p": "rènshi",
+        "m": "Quen biết, nhận biết",
+        "pos": "动",
+        "ex": "我认识他。",
+        "exp": "Wǒ rènshi tā",
+        "exm": "Tôi quen biết anh ấy."
+      },
+      {
+        "h": "高兴",
+        "p": "gāoxìng",
+        "m": "Vui vẻ, vui mừng",
+        "pos": "形",
+        "ex": "今天我很高兴。",
+        "exp": "Jīntiān wǒ hěn gāoxìng",
+        "exm": "Hôm nay tôi rất vui."
+      },
+      {
+        "h": "也",
+        "p": "yě",
+        "m": "Cũng",
+        "pos": "副",
+        "ex": "我也喜欢吃苹果。",
+        "exp": "Wǒ yě xǐhuan chī píngguǒ",
+        "exm": "Tôi cũng thích ăn táo."
+      },
+      {
+        "h": "学习",
+        "p": "xuéxí",
+        "m": "Học tập",
+        "pos": "动",
+        "ex": "我们应该认真学习。",
+        "exp": "Wǒmen yīnggāi rènzhēn xuéxí",
+        "exm": "Chúng ta nên học tập chăm chỉ."
+      },
+      {
+        "h": "什么",
+        "p": "shénme",
+        "m": "Cái gì",
+        "pos": "代",
+        "ex": "你想吃什么？",
+        "exp": "Nǐ xiǎng chī shénme",
+        "exm": "Bạn muốn ăn gì?"
+      },
+      {
+        "h": "发音",
+        "p": "fāyīn",
+        "m": "Phát âm",
+        "pos": "名、动",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "汉字",
+        "p": "Hànzì",
+        "m": "Chữ Hán",
+        "pos": "名",
+        "ex": "我会写汉字。",
+        "exp": "Wǒ huì xiě Hànzì",
+        "exm": "Tôi biết viết chữ Hán."
+      },
+      {
+        "h": "书",
+        "p": "shū",
+        "m": "Sách",
+        "pos": "名",
+        "ex": "我喜欢看书。",
+        "exp": "Wǒ xǐhuan kàn shū",
+        "exm": "Tôi thích đọc sách."
+      },
+      {
+        "h": "谁",
+        "p": "shéi/shuí",
+        "m": "Ai",
+        "pos": "代",
+        "ex": "这是谁的书？",
+        "exp": "Zhè shì shéi de shū",
+        "exm": "Đây là sách của ai?"
+      },
+      {
+        "h": "的",
+        "p": "de",
+        "m": "Của (trợ từ kết cấu định ngữ)",
+        "pos": "助",
+        "ex": "这是我的书。",
+        "exp": "Zhè shì wǒ de shū",
+        "exm": "Đây là sách của tôi."
+      },
+      {
+        "h": "那",
+        "p": "nà",
+        "m": "Kia, đó",
+        "pos": "代",
+        "ex": "那是我的书。",
+        "exp": "Nà shì wǒ de shū",
+        "exm": "Đó là sách của tôi."
+      },
+      {
+        "h": "杂志",
+        "p": "zázhì",
+        "m": "Tạp chí",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "……文",
+        "p": "……wén",
+        "m": "Tiếng... (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "中文",
+        "p": "Zhōngwén",
+        "m": "Tiếng Trung (văn viết)",
+        "pos": "名",
+        "ex": "你的中文很好。",
+        "exp": "Nǐ de Zhōngwén hěn hǎo",
+        "exm": "Tiếng Trung của bạn rất tốt"
+      },
+      {
+        "h": "阿拉伯文",
+        "p": "Ālābówén",
+        "m": "Tiếng Ả Rập (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "德文",
+        "p": "Déwén",
+        "m": "Tiếng Đức (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "俄文",
+        "p": "Éwén",
+        "m": "Tiếng Nga (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "法文",
+        "p": "Fǎwén",
+        "m": "Tiếng Pháp (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "韩文",
+        "p": "Hánwén",
+        "m": "Tiếng Hàn (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "日文",
+        "p": "Rìwén",
+        "m": "Tiếng Nhật (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "西班牙文",
+        "p": "Xībānyáwén",
+        "m": "Tiếng Tây Ban Nha (văn viết)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "英文",
+        "p": "Yīngwén",
+        "m": "Tiếng Anh (văn viết)",
+        "pos": "名",
+        "ex": "他的英文很好。",
+        "exp": "Tā de Yīngwén hěn hǎo",
+        "exm": "Tiếng Anh của anh ấy rất tốt."
+      },
+      {
+        "h": "朋友",
+        "p": "péngyou",
+        "m": "Bạn bè",
+        "pos": "名",
+        "ex": "我有很多朋友。",
+        "exp": "Wǒ yǒu hěn duō péngyou",
+        "exm": "Tôi có rất nhiều bạn."
+      },
+      {
+        "h": "麦克",
+        "p": "Màikè",
+        "m": "Mike / Mạch Khắc (tên người)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "张东",
+        "p": "Zhāng Dōng",
+        "m": "Trương Đông (tên người Trung Quốc)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "张",
+        "p": "Zhāng",
+        "m": "Trương (họ người Trung Quốc)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "中国",
+        "p": "Zhōngguó",
+        "m": "Trung Quốc",
+        "pos": "专名",
+        "ex": "中国是一个美丽的国家。",
+        "exp": "Zhōngguó shì yī gè měilì de guójiā",
+        "exm": "Trung Quốc là một đất nước xinh đẹp."
+      },
+      {
+        "h": "德国",
+        "p": "Déguó",
+        "m": "Nước Đức",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "俄国",
+        "p": "Éguó",
+        "m": "Nước Nga",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "法国",
+        "p": "Fǎguó",
+        "m": "Nước Pháp",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "韩国",
+        "p": "Hánguó",
+        "m": "Hàn Quốc",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "美国",
+        "p": "Měiguó",
+        "m": "Nước Mỹ",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "日本（国）",
+        "p": "Rìběn (guó)",
+        "m": "Nhật Bản",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "英国",
+        "p": "Yīngguó",
+        "m": "Nước Anh",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 7-GT",
+    "words": [
+      {
+        "h": "中午",
+        "p": "zhōngwǔ",
+        "m": "Buổi trưa",
+        "pos": "名",
+        "ex": "我们中午去吃饭吧。",
+        "exp": "Wǒmen zhōngwǔ qù chīfàn ba",
+        "exm": "Chúng ta đi ăn trưa nhé."
+      },
+      {
+        "h": "吃",
+        "p": "chī",
+        "m": "Ăn",
+        "pos": "动",
+        "ex": "我喜欢吃苹果。",
+        "exp": "Wǒ xǐhuan chī píngguǒ",
+        "exm": "Tôi thích ăn táo."
+      },
+      {
+        "h": "饭",
+        "p": "fàn",
+        "m": "Cơm, bữa ăn",
+        "pos": "名",
+        "ex": "我还没吃晚饭呢。",
+        "exp": "Wǒ hái méi chī wǎnfàn ne",
+        "exm": "Tôi vẫn chưa ăn cơm tối."
+      },
+      {
+        "h": "食堂",
+        "p": "shítáng",
+        "m": "Nhà ăn, căng-tin",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "馒头",
+        "p": "mántou",
+        "m": "Màn thầu (bánh bao không nhân)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "要",
+        "p": "yào",
+        "m": "Muốn, cần",
+        "pos": "动",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "个",
+        "p": "gè",
+        "m": "Cái, chiếc, người (lượng từ phổ biến)",
+        "pos": "量",
+        "ex": "我买了一个新手机。",
+        "exp": "Wǒ mǎi le yī gè xīn shǒujī",
+        "exm": "Tôi đã mua một chiếc điện thoại mới."
+      },
+      {
+        "h": "米饭",
+        "p": "mǐfàn",
+        "m": "Cơm",
+        "pos": "名",
+        "ex": "我每天都吃米饭。",
+        "exp": "Wǒ měitiān dōu chī mǐfàn",
+        "exm": "Ngày nào tôi cũng ăn cơm."
+      },
+      {
+        "h": "米",
+        "p": "mǐ",
+        "m": "Gạo",
+        "pos": "名",
+        "ex": "我想买一公斤米。",
+        "exp": "Wǒ xiǎng mǎi yì gōngjīn mǐ",
+        "exm": "Tôi muốn mua một ký gạo."
+      },
+      {
+        "h": "碗",
+        "p": "wǎn",
+        "m": "Bát, chén",
+        "pos": "名",
+        "ex": "我买了一个碗。",
+        "exp": "Wǒ mǎi le yí gè wǎn",
+        "exm": "Tôi đã mua một cái bát."
+      },
+      {
+        "h": "鸡蛋",
+        "p": "jīdàn",
+        "m": "Trứng gà",
+        "pos": "名",
+        "ex": "我买了一些鸡蛋。",
+        "exp": "Wǒ mǎi le yīxiē jīdàn",
+        "exm": "Tôi đã mua một vài quả trứng."
+      },
+      {
+        "h": "鸡",
+        "p": "jī",
+        "m": "Gà",
+        "pos": "名",
+        "ex": "我家有两只小鸡。",
+        "exp": "Wǒ jiā yǒu liǎng zhī xiǎo jī",
+        "exm": "Nhà tôi có hai con gà con."
+      },
+      {
+        "h": "蛋",
+        "p": "dàn",
+        "m": "Trứng",
+        "pos": "名",
+        "ex": "我喜欢吃鸡蛋。",
+        "exp": "Wǒ xǐhuan chī jīdàn",
+        "exm": "Tôi thích ăn trứng gà."
+      },
+      {
+        "h": "汤",
+        "p": "tāng",
+        "m": "Canh, súp",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "啤酒",
+        "p": "píjiǔ",
+        "m": "Bia",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "酒",
+        "p": "jiǔ",
+        "m": "Rượu",
+        "pos": "名",
+        "ex": "我不喝酒。",
+        "exp": "Wǒ bù hē jiǔ",
+        "exm": "Tôi không uống rượu."
+      },
+      {
+        "h": "这些",
+        "p": "zhèxiē",
+        "m": "Những cái này",
+        "pos": "代",
+        "ex": "这些水果很好吃。",
+        "exp": "Zhèxiē shuǐguǒ hěn hǎochī",
+        "exm": "Những loại trái cây này rất ngon."
+      },
+      {
+        "h": "些",
+        "p": "xiē",
+        "m": "Một vài, một số",
+        "pos": "量",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "一些",
+        "p": "yìxiē",
+        "m": "Một số, một vài",
+        "pos": "数量",
+        "ex": "这里有一些苹果。",
+        "exp": "Zhèlǐ yǒu yìxiē píngguǒ",
+        "exm": "Ở đây có một vài quả táo."
+      },
+      {
+        "h": "那些",
+        "p": "nàxiē",
+        "m": "Những cái kia",
+        "pos": "代",
+        "ex": "那些书都送给你吧。",
+        "exp": "Nàxiē shū dōu sòng gěi nǐ ba",
+        "exm": "Những cuốn sách này đều cho cậu."
+      },
+      {
+        "h": "饺子",
+        "p": "jiǎozi",
+        "m": "Sủi cảo, bánh chẻo",
+        "pos": "名",
+        "ex": "我很喜欢吃饺子。",
+        "exp": "Wǒ hěn xǐhuān chī jiǎozi",
+        "exm": "Tôi rất thích ăn sủi cảo."
+      },
+      {
+        "h": "包子",
+        "p": "bāozi",
+        "m": "Bánh bao",
+        "pos": "名",
+        "ex": "我今天早上吃了两个包子。",
+        "exp": "Wǒ jīntiān zǎoshang chī le liǎng gè bāozǐ",
+        "exm": "Sáng nay tôi đã ăn 2 cái bánh bao."
+      },
+      {
+        "h": "面条儿",
+        "p": "miàntiáor",
+        "m": "Mì sợi",
+        "pos": "名",
+        "ex": "这碗面条儿很好吃。",
+        "exp": "Zhè wǎn miàntiáor hěn hǎochī",
+        "exm": "Tô mì này rất ngon."
+      },
+      {
+        "h": "玛丽",
+        "p": "Mǎlì",
+        "m": "Mary / Mã Lệ (tên người)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 8-GT",
+    "words": [
+      {
+        "h": "买",
+        "p": "mǎi",
+        "m": "Mua",
+        "pos": "动",
+        "ex": "我想买一件衣服。",
+        "exp": "Wǒ xiǎng mǎi yí jiàn yīfu",
+        "exm": "Tôi muốn mua một cái áo."
+      },
+      {
+        "h": "水果",
+        "p": "shuǐguǒ",
+        "m": "Hoa quả, trái cây",
+        "pos": "名",
+        "ex": "我每天都吃水果。",
+        "exp": "Wǒ měitiān dōu chī shuǐguǒ",
+        "exm": "Tôi ăn trái cây mỗi ngày."
+      },
+      {
+        "h": "苹果",
+        "p": "píngguǒ",
+        "m": "Quả táo",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "斤",
+        "p": "jīn",
+        "m": "Cân Trung Quốc (1 cân = 0.5 kg)",
+        "pos": "量",
+        "ex": "我买了两斤苹果。",
+        "exp": "Wǒ mǎi le liǎng jīn píngguǒ",
+        "exm": "Tôi mua một cân táo."
+      },
+      {
+        "h": "公斤",
+        "p": "gōngjīn",
+        "m": "Ki-lô-gam (kg)",
+        "pos": "量",
+        "ex": "这个西瓜有两公斤。",
+        "exp": "Zhège xīguā yǒu liǎng gōngjīn",
+        "exm": "Quả dưa hấu này nặng hai kg."
+      },
+      {
+        "h": "多少",
+        "p": "duōshao",
+        "m": "Bao nhiêu",
+        "pos": "代",
+        "ex": "这个多少钱？",
+        "exp": "Zhège duōshǎo qián?",
+        "exm": "Cái này bao nhiêu tiền?"
+      },
+      {
+        "h": "多",
+        "p": "duō",
+        "m": "Nhiều",
+        "pos": "形",
+        "ex": "今天的作业不太多。",
+        "exp": "Jīntiān de zuòyè bù tài duō",
+        "exm": "Bài tập hôm nay không nhiều lắm."
+      },
+      {
+        "h": "少",
+        "p": "shǎo",
+        "m": "Ít",
+        "pos": "形",
+        "ex": "这里的人很少。",
+        "exp": "Zhèlǐ de rén hěn shǎo",
+        "exm": "Ở đây rất ít người."
+      },
+      {
+        "h": "块（元）",
+        "p": "kuài (yuán)",
+        "m": "Đồng, tệ (đơn vị tiền tệ Trung Quốc)",
+        "pos": "量",
+        "ex": "苹果一斤五块钱。",
+        "exp": "Píngguǒ yì jīn wǔ kuài qián.",
+        "exm": "Táo 5 tệ một cân."
+      },
+      {
+        "h": "角（毛）",
+        "p": "jiǎo (máo)",
+        "m": "Hào (bằng 1/10 tệ)",
+        "pos": "量",
+        "ex": "一共二十一块三毛。",
+        "exp": "Yígòng èrshíyī kuài sān máo.",
+        "exm": "Tổng cộng 21 tệ 3 hào."
+      },
+      {
+        "h": "分",
+        "p": "fēn",
+        "m": "Xu (đơn vị tiền, bằng 1/100 tệ)",
+        "pos": "量",
+        "ex": "两块五毛五分。",
+        "exp": "Liǎng kuài wǔ máo wǔ fēn.",
+        "exm": "Hai tệ năm hào năm xu."
+      },
+      {
+        "h": "贵",
+        "p": "guì",
+        "m": "Đắt",
+        "pos": "形",
+        "ex": "这件衣服太贵了。",
+        "exp": "Zhè jiàn yīfu tài guì le",
+        "exm": "Bộ quần áo này quá đắt!"
+      },
+      {
+        "h": "太……了",
+        "p": "tài……le",
+        "m": "Quá... rồi",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "便宜",
+        "p": "piányi",
+        "m": "Rẻ",
+        "pos": "形",
+        "ex": "这件衣服很便宜。",
+        "exp": "Zhè jiàn yīfu hěn piányi",
+        "exm": "Bộ quần áo này rất rẻ."
+      },
+      {
+        "h": "（一）点儿",
+        "p": "(yì) diǎnr",
+        "m": "Một chút, một ít",
+        "pos": "量",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "来",
+        "p": "lái",
+        "m": "Lấy, mua, gọi (món/hàng)",
+        "pos": "动",
+        "ex": "我来两斤苹果。",
+        "exp": "Wǒ lái liǎng jīn píngguǒ.",
+        "exm": "Cho tôi lấy hai cân táo."
+      },
+      {
+        "h": "吧",
+        "p": "ba",
+        "m": "Nhé, nhỉ, đi (trợ từ ngữ khí gợi ý/nhờ vả)",
+        "pos": "助",
+        "ex": "我们去公园玩儿吧。",
+        "exp": "Wǒmen qù gōngyuán wán er ba",
+        "exm": "Chúng mình đi công viên chơi nhé."
+      },
+      {
+        "h": "还",
+        "p": "hái",
+        "m": "Còn, vẫn, thêm nữa",
+        "pos": "副",
+        "ex": "他有一个哥哥，还有一个妹妹。",
+        "exp": "Tā yǒu yī gè gēge, hái yǒu yī gè mèimei",
+        "exm": "Cậu ấy có một anh trai, còn có một em gái nữa."
+      },
+      {
+        "h": "别的",
+        "p": "bié de",
+        "m": "Khác, cái khác",
+        "ex": "我不要别的，只要那支钢笔。",
+        "exp": "Wǒ bùyào bié de, zhǐyào nà zhī gāngbǐ",
+        "exm": "Tôi không cần cái nào khác, chỉ cần cây bút đó."
+      },
+      {
+        "h": "橘子",
+        "p": "júzi",
+        "m": "Quả quýt",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "怎么",
+        "p": "zěnme",
+        "m": "Thế nào, sao",
+        "pos": "代",
+        "ex": "你怎么来学校的？",
+        "exp": "Nǐ zěnme lái xuéxiào de",
+        "exm": "Bạn đến trường bằng cách nào?"
+      },
+      {
+        "h": "卖",
+        "p": "mài",
+        "m": "Bán",
+        "pos": "动",
+        "ex": "他在市场卖水果。",
+        "exp": "Tā zài shìchǎng mài shuǐguǒ",
+        "exm": "Anh ấy bán trái cây ở chợ."
+      },
+      {
+        "h": "两",
+        "p": "liǎng",
+        "m": "Hai (dùng trước lượng từ)",
+        "pos": "数",
+        "ex": "我有两个姐姐。",
+        "exp": "Wǒ yǒu liǎng gè jiějie",
+        "exm": "Tôi có hai chị gái."
+      },
+      {
+        "h": "一共",
+        "p": "yígòng",
+        "m": "Tổng cộng",
+        "pos": "副",
+        "ex": "这些书一共多少钱？",
+        "exp": "Zhèxiē shū yígòng duōshǎo qián?",
+        "exm": "Những quyển sách này tổng cộng bao nhiêu tiền?"
+      },
+      {
+        "h": "给",
+        "p": "gěi",
+        "m": "Đưa, cho",
+        "pos": "动",
+        "ex": "给你钱。",
+        "exp": "Gěi nǐ qián.",
+        "exm": "Đưa tiền cho bạn này."
+      },
+      {
+        "h": "找",
+        "p": "zhǎo",
+        "m": "Trả lại (tiền thừa)",
+        "pos": "动",
+        "ex": "这是五十，找您二十九块。",
+        "exp": "Zhè shì wǔshí, zhǎo nín èrshíjiǔ kuài.",
+        "exm": "Đây là 50 tệ, trả lại ngài 29 tệ."
+      }
+    ]
+  },
+  {
+    "name": "Bài 9-GT",
+    "words": [
+      {
+        "h": "下午",
+        "p": "xiàwǔ",
+        "m": "Buổi chiều",
+        "pos": "名",
+        "ex": "我下午三点有个会议。",
+        "exp": "Wǒ xiàwǔ sān diǎn yǒu gè huìyì",
+        "exm": "Tôi có một cuộc họp vào lúc 3 giờ chiều."
+      },
+      {
+        "h": "上午",
+        "p": "shàngwǔ",
+        "m": "Buổi sáng",
+        "pos": "名",
+        "ex": "我上午有一个会议。",
+        "exp": "Wǒ shàngwǔ yǒu yī gè huìyì",
+        "exm": "Tôi có một cuộc họp vào buổi sáng."
+      },
+      {
+        "h": "图书馆",
+        "p": "túshūguǎn",
+        "m": "Thư viện",
+        "pos": "名",
+        "ex": "学校里有三个图书馆。",
+        "exp": "Xuéxiào li yǒu sān gè túshū guǎn",
+        "exm": "Trường có ba thư viện."
+      },
+      {
+        "h": "换",
+        "p": "huàn",
+        "m": "Đổi (tiền, đồ)",
+        "pos": "动",
+        "ex": "你要换衣服吗？",
+        "exp": "Nǐ yào huàn yīfu ma",
+        "exm": "Bạn có muốn thay quần áo không?"
+      },
+      {
+        "h": "小姐",
+        "p": "xiǎojiě",
+        "m": "Cô, tiểu thư",
+        "pos": "名",
+        "ex": "王小姐是我的同事。",
+        "exp": "Wáng xiǎojiě shì wǒ de tóngshì",
+        "exm": "Cô Vương là đồng nghiệp của tôi."
+      },
+      {
+        "h": "营业员",
+        "p": "yíngyèyuán",
+        "m": "Nhân viên giao dịch / bán hàng",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "人民币",
+        "p": "rénmínbì",
+        "m": "Nhân dân tệ (RMB)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "百",
+        "p": "bǎi",
+        "m": "Trăm (100)",
+        "pos": "数",
+        "ex": "我有一百块钱。",
+        "exp": "Wǒ yǒu yībǎi kuài qián",
+        "exm": "Tôi có một trăm tệ."
+      },
+      {
+        "h": "千",
+        "p": "qiān",
+        "m": "Nghìn (1.000)",
+        "pos": "数",
+        "ex": "这个手机两千块。",
+        "exp": "Zhège shǒujī liǎng qiān kuài",
+        "exm": "Chiếc điện thoại này hai nghìn tệ."
+      },
+      {
+        "h": "万",
+        "p": "wàn",
+        "m": "Vạn (10.000)",
+        "pos": "数",
+        "ex": "这个手机两万元。",
+        "exp": "Zhè gè shǒujī liǎng wàn yuán",
+        "exm": "Chiếc điện thoại này giá 20 nghìn nhân dân tệ."
+      },
+      {
+        "h": "美元",
+        "p": "měiyuán",
+        "m": "Đô la Mỹ (USD)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "港币",
+        "p": "gǎngbì",
+        "m": "Đô la Hồng Kông",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "日元",
+        "p": "rìyuán",
+        "m": "Yên Nhật",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "韩元",
+        "p": "hányuán",
+        "m": "Won Hàn Quốc",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "欧元",
+        "p": "ōuyuán",
+        "m": "Đồng Euro",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "等",
+        "p": "děng",
+        "m": "Đợi, chờ",
+        "pos": "动",
+        "ex": "我在等她的电话。",
+        "exp": "Wǒ zài děng tā de diànhuà",
+        "exm": "Tôi đang đợi cuộc gọi của cô ấy."
+      },
+      {
+        "h": "一会儿",
+        "p": "yíhuìr",
+        "m": "Một lát, một chốc",
+        "pos": "数量",
+        "ex": "请等我一会儿。",
+        "exp": "Qǐng děng wǒ yíhuìr",
+        "exm": "Vui lòng đợi tôi một lát."
+      },
+      {
+        "h": "先生",
+        "p": "xiānsheng",
+        "m": "Ông, tiên sinh, ngài",
+        "pos": "名",
+        "ex": "这位是李先生。",
+        "exp": "Zhè wèi shì Lǐ xiānsheng",
+        "exm": "Đây là ông Lý."
+      },
+      {
+        "h": "数",
+        "p": "shǔ",
+        "m": "Đếm",
+        "pos": "动",
+        "ex": "我来数一数有多少人。",
+        "exp": "Wǒ lái shǔ yī shǔ yǒu duōshǎo rén",
+        "exm": "Để tôi đếm có bao nhiêu người."
+      }
+    ]
+  },
+  {
+    "name": "Bài 10-GT",
+    "words": [
+      {
+        "h": "办公室",
+        "p": "bàngōngshì",
+        "m": "Văn phòng",
+        "pos": "名",
+        "ex": "老师在办公室工作。",
+        "exp": "Lǎoshī zài bàngōngshì gōngzuò",
+        "exm": "Giáo viên đang làm việc ở văn phòng."
+      },
+      {
+        "h": "办公",
+        "p": "bàn gōng",
+        "m": "Làm việc (ở văn phòng)",
+        "pos": "动",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "找",
+        "p": "zhǎo",
+        "m": "Tìm, tìm kiếm",
+        "pos": "动",
+        "ex": "我在找我的手机。",
+        "exp": "Wǒ zài zhǎo wǒ de shǒujī",
+        "exm": "Tôi đang tìm điện thoại của tôi."
+      },
+      {
+        "h": "在",
+        "p": "zài",
+        "m": "Ở, tại",
+        "pos": "动、介",
+        "ex": "我在家看电视。",
+        "exp": "Wǒ zài jiā kàn diànshì",
+        "exm": "Tôi ở nhà xem tivi."
+      },
+      {
+        "h": "家",
+        "p": "jiā",
+        "m": "Nhà, gia đình; lượng từ cho gia đình/công ty",
+        "pos": "名、量",
+        "ex": "我家在上海。",
+        "exp": "Wǒ jiā zài Shànghǎi",
+        "exm": "Nhà tôi ở Thượng Hải."
+      },
+      {
+        "h": "呢",
+        "p": "ne",
+        "m": "Đấy, nhé, thế (trợ từ ngữ khí cuối câu trần thuật/nghi vấn)",
+        "pos": "助",
+        "ex": "他在家呢。",
+        "exp": "Tā zài jiā ne.",
+        "exm": "Anh ấy đang ở nhà đấy."
+      },
+      {
+        "h": "住",
+        "p": "zhù",
+        "m": "Sống, cư trú, ở",
+        "pos": "动",
+        "ex": "你住在哪个城市？",
+        "exp": "Nǐ zhù zài nǎge chéngshì",
+        "exm": "Bạn sống ở thành phố nào?"
+      },
+      {
+        "h": "号",
+        "p": "hào",
+        "m": "Số (nhà, phòng, điện thoại)",
+        "pos": "名",
+        "ex": "你的房间号是多少？",
+        "exp": "Nǐ de fángjiān hào shì duōshǎo",
+        "exm": "Số phòng của bạn là bao nhiêu?"
+      },
+      {
+        "h": "楼",
+        "p": "lóu",
+        "m": "Tòa nhà, tầng lầu",
+        "pos": "名",
+        "ex": "他们住在五楼。",
+        "exp": "Tāmen zhù zài wǔ lóu",
+        "exm": "Họ sống ở tầng năm."
+      },
+      {
+        "h": "门",
+        "p": "mén",
+        "m": "Cửa, cổng",
+        "pos": "名",
+        "ex": "我把门关上了。",
+        "exp": "Wǒ bǎ mén guānshàng le",
+        "exm": "Tôi đã đóng cửa lại."
+      },
+      {
+        "h": "零（〇）",
+        "p": "líng",
+        "m": "Số không (0)",
+        "pos": "数",
+        "ex": "这个数字是零。",
+        "exp": "Zhège shùzì shì líng",
+        "exm": "Số này là số không."
+      },
+      {
+        "h": "房间",
+        "p": "fángjiān",
+        "m": "Phòng, căn phòng",
+        "pos": "名",
+        "ex": "这是我的房间。",
+        "exp": "Zhè shì wǒ de fángjiān",
+        "exm": "Đây là phòng của tôi."
+      },
+      {
+        "h": "知道",
+        "p": "zhīdào",
+        "m": "Biết",
+        "pos": "动",
+        "ex": "你知道他的名字吗？",
+        "exp": "Nǐ zhīdào tā de míngzi ma?",
+        "exm": "Bạn có biết tên của anh ấy không?"
+      },
+      {
+        "h": "电话",
+        "p": "diànhuà",
+        "m": "Điện thoại",
+        "pos": "名",
+        "ex": "他正在打电话。",
+        "exp": "Tā zhèngzài dǎ diànhuà",
+        "exm": "Anh ấy đang gọi điện thoại."
+      },
+      {
+        "h": "电",
+        "p": "diàn",
+        "m": "Điện",
+        "pos": "名",
+        "ex": "我的手机没电了。",
+        "exp": "Wǒ de shǒujī méi diàn le",
+        "exm": "Điện thoại tôi hết pin rồi."
+      },
+      {
+        "h": "话",
+        "p": "huà",
+        "m": "Lời nói, câu nói",
+        "pos": "名",
+        "ex": "她的话让我很高兴。",
+        "exp": "Tā de huà ràng wǒ hěn gāoxìng",
+        "exm": "Lời của cô ấy làm tôi rất vui."
+      },
+      {
+        "h": "号码",
+        "p": "hàomǎ",
+        "m": "Số, mã số",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "手机",
+        "p": "shǒujī",
+        "m": "Điện thoại di động",
+        "pos": "名",
+        "ex": "我的手机在那里。",
+        "exp": "Wǒ de shǒujī zài nàlǐ",
+        "exm": "Điện thoại của tôi ở đằng kia."
+      },
+      {
+        "h": "手",
+        "p": "shǒu",
+        "m": "Tay, bàn tay",
+        "pos": "名",
+        "ex": "请把手洗干净。",
+        "exp": "Qǐng bǎ shǒu xǐ gānjìng",
+        "exm": "Hãy rửa tay sạch sẽ."
+      },
+      {
+        "h": "李昌浩",
+        "p": "Lǐ Chānghào",
+        "m": "Lý Xương Hạo (tên người Hàn Quốc)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 11-GT",
+    "words": [
+      {
+        "h": "秘书",
+        "p": "mìshū",
+        "m": "Thư ký",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "先",
+        "p": "xiān",
+        "m": "Trước, trước tiên",
+        "pos": "副",
+        "ex": "你先去，我等一下再去。",
+        "exp": "Nǐ xiān qù, wǒ děng yīxià zài qù",
+        "exm": "Bạn đi trước đi, tôi sẽ đi sau."
+      },
+      {
+        "h": "介绍",
+        "p": "jièshào",
+        "m": "Giới thiệu",
+        "pos": "动",
+        "ex": "我来介绍一下我的朋友。",
+        "exp": "Wǒ lái jièshào yīxià wǒ de péngyou",
+        "exm": "Tôi giới thiệu chút về bạn của tôi."
+      },
+      {
+        "h": "一下儿",
+        "p": "yíxiàr",
+        "m": "Một chút, một cái (sau động từ)",
+        "pos": "数量",
+        "ex": "你等我一下儿。",
+        "exp": "Nǐ děng wǒ yíxiàr",
+        "exm": "Đợi tôi một chút."
+      },
+      {
+        "h": "校长",
+        "p": "xiàozhǎng",
+        "m": "Hiệu trưởng",
+        "pos": "名",
+        "ex": "校长在开会。",
+        "exp": "Xiàozhǎng zài kāihuì",
+        "exm": "Hiệu trưởng đang họp."
+      },
+      {
+        "h": "位",
+        "p": "wèi",
+        "m": "Vị (lượng từ trang trọng cho người)",
+        "pos": "量",
+        "ex": "这位老师很有名。",
+        "exp": "Zhè wèi lǎoshī hěn yǒumíng",
+        "exm": "Vị giáo viên này rất nổi tiếng."
+      },
+      {
+        "h": "教授",
+        "p": "jiàoshòu",
+        "m": "Giáo sư",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "欢迎",
+        "p": "huānyíng",
+        "m": "Hoan nghênh, chào mừng",
+        "pos": "动",
+        "ex": "欢迎你来我家玩。",
+        "exp": "Huānyíng nǐ lái wǒ jiā wán",
+        "exm": "Chào mừng bạn đến nhà tôi chơi."
+      },
+      {
+        "h": "留学生",
+        "p": "liúxuéshēng",
+        "m": "Lưu học sinh, du học sinh",
+        "pos": "名",
+        "ex": "我是留学生。",
+        "exp": "Wǒ shì liúxuéshēng",
+        "exm": "Tôi là du học sinh."
+      },
+      {
+        "h": "留学",
+        "p": "liú xué",
+        "m": "Du học",
+        "pos": "动",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "我们",
+        "p": "wǒmen",
+        "m": "Chúng tôi, chúng ta",
+        "pos": "代",
+        "ex": "我们是好朋友。",
+        "exp": "Wǒmen shì hǎo péngyǒu",
+        "exm": "Chúng tôi là bạn tốt của nhau."
+      },
+      {
+        "h": "你们",
+        "p": "nǐmen",
+        "m": "Các bạn (ngôi 2 số nhiều)",
+        "pos": "代",
+        "ex": "你们要去哪儿？",
+        "exp": "Nǐmen yào qù nǎr",
+        "exm": "Các bạn muốn đi đâu?"
+      },
+      {
+        "h": "他们",
+        "p": "tāmen",
+        "m": "Họ, bọn họ",
+        "pos": "代",
+        "ex": "他们在学校学习。",
+        "exp": "Tāmen zài xuéxiào xuéxí",
+        "exm": "Họ đang học ở trường."
+      },
+      {
+        "h": "都",
+        "p": "dōu",
+        "m": "Đều",
+        "pos": "副",
+        "ex": "我们都很忙。",
+        "exp": "Wǒmen dōu hěn máng",
+        "exm": "Chúng tôi đều rất bận."
+      },
+      {
+        "h": "和",
+        "p": "hé",
+        "m": "Và, với",
+        "pos": "连",
+        "ex": "我买了一本书和一件衣服。",
+        "exp": "Wǒ mǎile yī běn shū hé yī jiàn yīfú",
+        "exm": "Tôi đã mua 1 cuốn sách và 1 bộ quần áo."
+      },
+      {
+        "h": "俩",
+        "p": "liǎ",
+        "m": "Hai (người/cái)",
+        "pos": "数",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "学生",
+        "p": "xuésheng",
+        "m": "Học sinh, sinh viên",
+        "pos": "名",
+        "ex": "她是我的学生。",
+        "exp": "Tā shì wǒ de xuéshēng",
+        "exm": "Cô ấy là học sinh của tôi."
+      },
+      {
+        "h": "没什么",
+        "p": "méi shénme",
+        "m": "Không có gì",
+        "ex": "没什么好担心的。",
+        "exp": "Méi shénme hǎo dānxīn de",
+        "exm": "Không có gì đáng lo lắng cả."
+      },
+      {
+        "h": "马",
+        "p": "Mǎ",
+        "m": "Mã (họ người Trung Quốc)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "田芳",
+        "p": "Tián Fāng",
+        "m": "Điền Phương (tên người Trung Quốc)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "罗兰",
+        "p": "Luólán",
+        "m": "Roland / La Lan (tên người)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "爱德华",
+        "p": "Àidéhuá",
+        "m": "Edward (tên người)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 12-GT",
+    "words": [
+      {
+        "h": "语言",
+        "p": "yǔyán",
+        "m": "Ngôn ngữ",
+        "pos": "名",
+        "ex": "你会几种语言？",
+        "exp": "Nǐ huì jǐ zhǒng yǔyán",
+        "exm": "Bạn biết bao nhiêu ngôn ngữ?"
+      },
+      {
+        "h": "大学",
+        "p": "dàxué",
+        "m": "Đại học",
+        "pos": "名",
+        "ex": "他在北京大学学习。",
+        "exp": "Tā zài Běijīng dàxué xuéxí",
+        "exm": "Anh ấy học ở Đại học Bắc Kinh."
+      },
+      {
+        "h": "怎么样",
+        "p": "zěnmeyàng",
+        "m": "Như thế nào",
+        "pos": "代",
+        "ex": "你今天怎么样？",
+        "exp": "Nǐ jīntiān zěnme yàng",
+        "exm": "Hôm nay bạn thế nào?"
+      },
+      {
+        "h": "觉得",
+        "p": "juéde",
+        "m": "Cảm thấy, thấy rằng",
+        "pos": "动",
+        "ex": "我觉得这本书很好看。",
+        "exp": "Wǒ juéde zhè běn shū hěn hǎokàn",
+        "exm": "Tôi cảm thấy cuốn sách này rất hay."
+      },
+      {
+        "h": "语法",
+        "p": "yǔfǎ",
+        "m": "Ngữ pháp",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "听",
+        "p": "tīng",
+        "m": "Nghe",
+        "pos": "动",
+        "ex": "他在听歌。",
+        "exp": "Tā zài tīng gē",
+        "exm": "Anh ấy đang nghe nhạc."
+      },
+      {
+        "h": "说",
+        "p": "shuō",
+        "m": "Nói",
+        "pos": "动",
+        "ex": "我会说汉语。",
+        "exp": "Wǒ huì shuō Hànyǔ",
+        "exm": "Tôi biết nói tiếng Trung."
+      },
+      {
+        "h": "比较",
+        "p": "bǐjiào",
+        "m": "Tương đối, khá; so sánh",
+        "pos": "副、动",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "容易",
+        "p": "róngyì",
+        "m": "Dễ, dễ dàng",
+        "pos": "形",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "但是",
+        "p": "dànshì",
+        "m": "Nhưng, nhưng mà",
+        "pos": "连",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "读",
+        "p": "dú",
+        "m": "Đọc",
+        "pos": "动",
+        "ex": "我正在读书。",
+        "exp": "Wǒ zhèngzài dú shū",
+        "exm": "Tôi đang đọc sách."
+      },
+      {
+        "h": "写",
+        "p": "xiě",
+        "m": "Viết",
+        "pos": "动",
+        "ex": "请写下你的名字。",
+        "exp": "Qǐng xiě xià nǐ de míngzi",
+        "exm": "Vui lòng viết tên của bạn xuống."
+      },
+      {
+        "h": "给",
+        "p": "gěi",
+        "m": "Cho (giới từ)",
+        "pos": "介",
+        "ex": "妈妈给我买了一本书。",
+        "exp": "Māma gěi wǒ mǎi le yī běn shū",
+        "exm": "Mẹ đã mua cho tôi một quyển sách."
+      },
+      {
+        "h": "新",
+        "p": "xīn",
+        "m": "Mới",
+        "pos": "形",
+        "ex": "我买了一件新衣服。",
+        "exp": "Wǒ mǎi le yí jiàn xīn yīfú",
+        "exm": "Tôi đã mua một bộ quần áo mới."
+      },
+      {
+        "h": "同学",
+        "p": "tóngxué",
+        "m": "Bạn học",
+        "pos": "名",
+        "ex": "这是我的同学。",
+        "exp": "Zhè shì wǒ de tóngxué",
+        "exm": "Đây là bạn học của tôi."
+      },
+      {
+        "h": "同屋",
+        "p": "tóngwū",
+        "m": "Bạn cùng phòng",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "班",
+        "p": "bān",
+        "m": "Lớp học",
+        "pos": "名",
+        "ex": "我们班有四十五个学生。",
+        "exp": "Wǒmen bān yǒu sìshíwǔ gè xuéshēng",
+        "exm": "Lớp của chúng tôi có 45 học sinh."
+      },
+      {
+        "h": "北京语言大学",
+        "p": "Běijīng Yǔyán Dàxué",
+        "m": "Đại học Ngôn ngữ Bắc Kinh",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "林",
+        "p": "Lín",
+        "m": "Lâm (họ người Trung Quốc)",
+        "pos": "专名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      }
+    ]
+  },
+  {
+    "name": "Bài 13-GT",
+    "words": [
+      {
+        "h": "没（有）",
+        "p": "méi (yǒu)",
+        "m": "Không có, chưa",
+        "pos": "动、副",
+        "ex": "我今天没时间。",
+        "exp": "Wǒ jīntiān méi shíjiān",
+        "exm": "Hôm nay tôi không có thời gian (không rảnh)."
+      },
+      {
+        "h": "箱子",
+        "p": "xiāngzi",
+        "m": "Va-li, hòm, rương",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "有",
+        "p": "yǒu",
+        "m": "Có",
+        "pos": "动",
+        "ex": "我有一个好朋友。",
+        "exp": "Wǒ yǒu yī gè hǎo péngyǒu",
+        "exm": "Tôi có một người bạn tốt."
+      },
+      {
+        "h": "这儿",
+        "p": "zhèr",
+        "m": "Ở đây, chỗ này",
+        "pos": "代",
+        "ex": "你来这儿看看吧。",
+        "exp": "Nǐ lái zhèr kànkan ba",
+        "exm": "Bạn đến chỗ này xem thử đi."
+      },
+      {
+        "h": "重",
+        "p": "zhòng",
+        "m": "Nặng",
+        "pos": "形",
+        "ex": "这个箱子很重。",
+        "exp": "Zhège xiāngzi hěn zhòng",
+        "exm": "Chiếc hộp này rất nặng."
+      },
+      {
+        "h": "黑",
+        "p": "hēi",
+        "m": "Đen, màu đen",
+        "pos": "形",
+        "ex": "天黑了，我们回家吧。",
+        "exp": "Tiān hēi le wǒmen huíjiā ba",
+        "exm": "Trời tối rồi, chúng ta về nhà thôi."
+      },
+      {
+        "h": "红",
+        "p": "hóng",
+        "m": "Đỏ, màu đỏ",
+        "pos": "形",
+        "ex": "鲜红的花朵很美丽。",
+        "exp": "Xiānhóng de huāduǒ hěn měilì",
+        "exm": "Những bông hoa đỏ tươi rất đẹp."
+      },
+      {
+        "h": "轻",
+        "p": "qīng",
+        "m": "Nhẹ",
+        "pos": "形",
+        "ex": "这个箱子很轻。",
+        "exp": "Zhège xiāngzi hěn qīng",
+        "exm": "Cái vali này rất nhẹ."
+      },
+      {
+        "h": "旧",
+        "p": "jiù",
+        "m": "Cũ",
+        "pos": "形",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "药",
+        "p": "yào",
+        "m": "Thuốc",
+        "pos": "名",
+        "ex": "你要吃药吗？",
+        "exp": "Nǐ yào chī yào ma",
+        "exm": "Bạn có cần uống thuốc không?"
+      },
+      {
+        "h": "中药",
+        "p": "zhōngyào",
+        "m": "Thuốc Đông y, thuốc Bắc",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "西药",
+        "p": "xīyào",
+        "m": "Thuốc Tây",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "茶叶",
+        "p": "cháyè",
+        "m": "Lá trà, chè khô",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "里",
+        "p": "li",
+        "m": "Bên trong",
+        "pos": "名",
+        "ex": "房间里有很多书。",
+        "exp": "Fángjiān lǐ yǒu hěn duō shū",
+        "exm": "Trong phòng có rất nhiều sách."
+      },
+      {
+        "h": "日用品",
+        "p": "rìyòngpǐn",
+        "m": "Đồ dùng hàng ngày",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "件",
+        "p": "jiàn",
+        "m": "Chiếc, bộ (lượng từ cho quần áo, sự việc)",
+        "pos": "量",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "衣服",
+        "p": "yīfu",
+        "m": "Quần áo",
+        "pos": "名",
+        "ex": "这件衣服很漂亮。",
+        "exp": "Zhè jiàn yīfu hěn piàoliang",
+        "exm": "Bộ quần áo này rất đẹp."
+      },
+      {
+        "h": "把",
+        "p": "bǎ",
+        "m": "Chiếc, cái (lượng từ cho đồ có tay cầm: ô, ghế...)",
+        "pos": "量",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "雨伞",
+        "p": "yǔsǎn",
+        "m": "Cái ô, dù che mưa",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "雨",
+        "p": "yǔ",
+        "m": "Mưa",
+        "pos": "名",
+        "ex": "今天下雨了。",
+        "exp": "Jīntiān xià yǔ le",
+        "exm": "Hôm nay trời mưa rồi."
+      },
+      {
+        "h": "平板电脑",
+        "p": "píngbǎn diànnǎo",
+        "m": "Máy tính bảng",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "本",
+        "p": "běn",
+        "m": "Quyển, cuốn (lượng từ cho sách vở)",
+        "pos": "量",
+        "ex": "你读过这本书了吗？",
+        "exp": "Nǐ dúguò zhè běn shū le ma?",
+        "exm": "Bạn đã đọc cuốn sách này chưa?"
+      },
+      {
+        "h": "词典",
+        "p": "cídiǎn",
+        "m": "Từ điển",
+        "pos": "名",
+        "ex": "这是一本汉越词典。",
+        "exp": "Zhè shì yī běn hàn yuè cídiǎn",
+        "exm": "Đây là quyển từ điển Hán - Việt."
+      },
+      {
+        "h": "优盘",
+        "p": "yōupán",
+        "m": "USB (ổ đĩa flash)",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "支",
+        "p": "zhī",
+        "m": "Cây, chiếc (lượng từ cho bút)",
+        "pos": "量",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "毛笔",
+        "p": "máobǐ",
+        "m": "Bút lông",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "笔",
+        "p": "bǐ",
+        "m": "Bút",
+        "pos": "名",
+        "ex": "我的笔呢？",
+        "exp": "Wǒ de bǐ ne?",
+        "exm": "Cây bút của tôi đâu rồi?"
+      }
+    ]
+  },
+  {
+    "name": "Bài 14-GT",
+    "words": [
+      {
+        "h": "经理",
+        "p": "jīnglǐ",
+        "m": "Giám đốc, quản lý",
+        "pos": "名",
+        "ex": "他是我们的经理。",
+        "exp": "Tā shì wǒmen de jīnglǐ",
+        "exm": "Anh ấy là giám đốc của chúng tôi."
+      },
+      {
+        "h": "好久",
+        "p": "hǎojiǔ",
+        "m": "Rất lâu",
+        "pos": "形",
+        "ex": "我们好久没见了。",
+        "exp": "Wǒmen hǎojiǔ méi jiàn le",
+        "exm": "Chúng ta lâu rồi không gặp."
+      },
+      {
+        "h": "啊",
+        "p": "à",
+        "m": "À, ồ (thán từ biểu thị chợt nhận ra)",
+        "pos": "叹",
+        "ex": "你来了啊！",
+        "exp": "Nǐ lái le ā",
+        "exm": "Bạn đến rồi à!"
+      },
+      {
+        "h": "马马虎虎",
+        "p": "mǎmǎhūhū",
+        "m": "Tạm tạm, bình thường, qua loa",
+        "pos": "形",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "最近",
+        "p": "zuìjìn",
+        "m": "Gần đây",
+        "pos": "名",
+        "ex": "最近天气很冷。",
+        "exp": "Zuìjìn tiānqì hěn lěng",
+        "exm": "Gần đây thời tiết rất lạnh."
+      },
+      {
+        "h": "刚",
+        "p": "gāng",
+        "m": "Vừa mới",
+        "pos": "副",
+        "ex": "我刚到家。",
+        "exp": "Wǒ gāng dào jiā",
+        "exm": "Tôi vừa về đến nhà."
+      },
+      {
+        "h": "开学",
+        "p": "kāi xué",
+        "m": "Khai giảng, bắt đầu năm học",
+        "pos": "动",
+        "ex": "学生们开学了。",
+        "exp": "Xuéshēngmen kāixué le",
+        "exm": "Học sinh đã khai giảng rồi."
+      },
+      {
+        "h": "开",
+        "p": "kāi",
+        "m": "Mở, bắt đầu",
+        "pos": "动",
+        "ex": "刚开学，有点儿忙。",
+        "exp": "Gāng kāi xué, yǒudiǎnr máng.",
+        "exm": "Mới khai giảng, hơi bận một chút."
+      },
+      {
+        "h": "有（一）点儿",
+        "p": "yǒu (yì) diǎnr",
+        "m": "Hơi, có một chút",
+        "pos": "副",
+        "ex": "今天有点儿冷。",
+        "exp": "Jīntiān yǒudiǎnr lěng",
+        "exm": "Hôm nay hơi lạnh."
+      },
+      {
+        "h": "还是",
+        "p": "háishi",
+        "m": "Hay là (câu hỏi lựa chọn)",
+        "pos": "连",
+        "ex": "你想喝茶还是咖啡？",
+        "exp": "Nǐ xiǎng hē chá háishì kāfēi?",
+        "exm": "Bạn muốn uống trà hay cà phê?"
+      },
+      {
+        "h": "咖啡",
+        "p": "kāfēi",
+        "m": "Cà phê",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "杯",
+        "p": "bēi",
+        "m": "Cốc, ly",
+        "pos": "名、量",
+        "ex": "我喝了一杯奶茶。",
+        "exp": "Wǒ hēle yībēi nǎichá",
+        "exm": "Tôi đã uống 1 ly trà sữa."
+      },
+      {
+        "h": "车",
+        "p": "chē",
+        "m": "Xe (xe đạp, ô tô...)",
+        "pos": "名",
+        "ex": "我们开车去旅行。",
+        "exp": "Wǒmen kāichē qù lǚxíng",
+        "exm": "Chúng tôi lái xe đi du lịch."
+      },
+      {
+        "h": "自行车",
+        "p": "zìxíngchē",
+        "m": "Xe đạp",
+        "pos": "名",
+        "ex": "我每天骑自行车上学。",
+        "exp": "Wǒ měitiān qí zìxíngchē shàngxué",
+        "exm": "Tôi đi xe đạp đến trường mỗi ngày."
+      },
+      {
+        "h": "汽车",
+        "p": "qìchē",
+        "m": "Ô tô, xe hơi",
+        "pos": "名",
+        "ex": "这辆汽车是我爸爸的。",
+        "exp": "Zhè liàng qìchē shì wǒ bàba de",
+        "exm": "Hai chiếc ô tô này là của bố tôi."
+      },
+      {
+        "h": "摩托车",
+        "p": "mótuōchē",
+        "m": "Xe máy",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "出租车",
+        "p": "chūzūchē",
+        "m": "Xe taxi",
+        "pos": "名",
+        "ex": "他坐出租车去机场。",
+        "exp": "Tā zuò chūzūchē qù jīchǎng",
+        "exm": "Anh ấy ngồi taxi đến sân bay."
+      },
+      {
+        "h": "颜色",
+        "p": "yánsè",
+        "m": "Màu sắc",
+        "pos": "名",
+        "ex": "你喜欢什么颜色？",
+        "exp": "Nǐ xǐhuān shénme yánsè",
+        "exm": "Bạn thích màu gì?"
+      },
+      {
+        "h": "蓝",
+        "p": "lán",
+        "m": "Màu xanh lam",
+        "pos": "形",
+        "ex": "今天的天空很蓝。",
+        "exp": "Jīntiān de tiānkōng hěn lán",
+        "exm": "Bầu trời hôm nay rất xanh."
+      },
+      {
+        "h": "辆",
+        "p": "liàng",
+        "m": "Chiếc (lượng từ cho xe cộ)",
+        "pos": "量",
+        "ex": "他买了一辆新车。",
+        "exp": "Tā mǎile yí liàng xīn chē",
+        "exm": "Anh ấy đã mua một chiếc xe mới."
+      },
+      {
+        "h": "关",
+        "p": "Guān",
+        "m": "Quan (họ người Trung Quốc)",
+        "pos": "专名",
+        "ex": "这是关经理。",
+        "exp": "Zhè shì Guān jīnglǐ.",
+        "exm": "Đây là giám đốc Quan."
+      }
+    ]
+  },
+  {
+    "name": "Bài 15-GT",
+    "words": [
+      {
+        "h": "全",
+        "p": "quán",
+        "m": "Toàn bộ, cả",
+        "pos": "形、副",
+        "ex": "这是我们全家的照片。",
+        "exp": "Zhè shì wǒmen quánjiā de zhàopiàn.",
+        "exm": "Đây là ảnh cả gia đình chúng tôi."
+      },
+      {
+        "h": "照片",
+        "p": "zhàopiàn",
+        "m": "Bức ảnh, tấm ảnh",
+        "pos": "名",
+        "ex": "这是我的照片。",
+        "exp": "Zhè shì wǒ de zhàopiàn",
+        "exm": "Đây là ảnh của tôi."
+      },
+      {
+        "h": "张",
+        "p": "zhāng",
+        "m": "Tấm, tờ, bức (lượng từ cho giấy, ảnh...)",
+        "pos": "量",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "看",
+        "p": "kàn",
+        "m": "Nhìn, xem, đọc",
+        "pos": "动",
+        "ex": "这本书我看完了。",
+        "exp": "Zhè běn shū wǒ kànwán le",
+        "exm": "Tôi đã đọc xong cuốn sách này."
+      },
+      {
+        "h": "姐姐",
+        "p": "jiějie",
+        "m": "Chị gái",
+        "pos": "名",
+        "ex": "她是我的姐姐。",
+        "exp": "Tā shì wǒ de jiějie",
+        "exm": "Cô ấy là chị gái tôi."
+      },
+      {
+        "h": "只",
+        "p": "zhǐ",
+        "m": "Chỉ",
+        "pos": "副",
+        "ex": "他只喝咖啡，不喝茶。",
+        "exp": "Tā zhǐ hē kāfēi, bù hē chá",
+        "exm": "Anh ấy chỉ uống cà phê, không uống trà."
+      },
+      {
+        "h": "做",
+        "p": "zuò",
+        "m": "Làm",
+        "pos": "动",
+        "ex": "我妈做中国菜非常好吃。",
+        "exp": "Wǒ mā zuò Zhōngguó cài fēicháng hǎochī",
+        "exm": "Mẹ tôi làm đồ ăn Trung Quốc rất ngon."
+      },
+      {
+        "h": "大夫",
+        "p": "dàifu",
+        "m": "Bác sĩ",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "医院",
+        "p": "yīyuàn",
+        "m": "Bệnh viện",
+        "pos": "名",
+        "ex": "他生病了，要去医院。",
+        "exp": "Tā shēngbìng le, yào qù yīyuàn",
+        "exm": "Anh ấy bị ốm, cần đến bệnh viện."
+      },
+      {
+        "h": "公司",
+        "p": "gōngsī",
+        "m": "Công ty",
+        "pos": "名",
+        "ex": "我在一家外资公司工作。",
+        "exp": "Wǒ zài yī jiā wàizī gōngsī gōngzuò",
+        "exm": "Tôi làm việc tại một công ty vốn nước ngoài."
+      },
+      {
+        "h": "商店",
+        "p": "shāngdiàn",
+        "m": "Cửa hàng, tiệm",
+        "pos": "名",
+        "ex": "这个商店很大。",
+        "exp": "Zhège shāngdiàn hěn dà",
+        "exm": "Cửa hàng này rất lớn."
+      },
+      {
+        "h": "律师",
+        "p": "lǜshī",
+        "m": "Luật sư",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "外贸",
+        "p": "wàimào",
+        "m": "Ngoại thương",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "小",
+        "p": "xiǎo",
+        "m": "Nhỏ, bé",
+        "pos": "形",
+        "ex": "这只狗很小，很可爱。",
+        "exp": "Zhè zhī gǒu hěn xiǎo, hěn kě'ài",
+        "exm": "Con chó này rất nhỏ, rất đáng yêu."
+      },
+      {
+        "h": "员工",
+        "p": "yuángōng",
+        "m": "Nhân viên",
+        "pos": "名",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "大概",
+        "p": "dàgài",
+        "m": "Khoảng, đại khái",
+        "pos": "副",
+        "ex": "",
+        "exp": "",
+        "exm": ""
+      },
+      {
+        "h": "多",
+        "p": "duō",
+        "m": "Hơn, lẻ (dùng sau số từ)",
+        "pos": "数",
+        "ex": "大概有一百多个员工。",
+        "exp": "Dàgài yǒu yì bǎi duō ge yuángōng.",
+        "exm": "Khoảng hơn một trăm nhân viên."
+      },
+      {
+        "h": "外国",
+        "p": "wàiguó",
+        "m": "Nước ngoài",
+        "pos": "名",
+        "ex": "他是外国人。",
+        "exp": "Tā shì wàiguó rén",
+        "exm": "Anh ấy là người nước ngoài."
+      }
+    ]
+  }
+]

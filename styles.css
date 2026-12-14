@@ -9120,6 +9120,209 @@ details[open] summary {
   }
 }
 
+/* ==================== FLASHCARD MIX TRỘN (INTERLEAVING & SMART SRS) ==================== */
+.fc-mix-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+
+.fc-mix-btn.is-active-mix {
+  border-color: var(--accent-red-border);
+  color: var(--accent-red);
+  background: var(--accent-red-subtle);
+}
+
+.fc-back-lesson {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+.fc-hanzi.is-reversed-front {
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 88%;
+  text-align: center;
+}
+
+.fc-mean.is-reversed-answer {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fc.is-reversed-card .fc-back-pinyin:not(:empty) {
+  display: block;
+}
+
+.fc-mix-modal-card {
+  max-width: 480px;
+  width: 92%;
+  text-align: left;
+}
+
+.fc-mix-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fc-mix-pool-summary {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-mix-section {
+  margin-bottom: 16px;
+}
+
+.fc-mix-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.fc-mix-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.fc-mix-label-row .fc-mix-label {
+  margin-bottom: 0;
+}
+
+.fc-mix-quick-links {
+  display: flex;
+  gap: 8px;
+}
+
+.fc-mix-link-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-red);
+  cursor: pointer;
+}
+
+.fc-mix-link-btn:hover {
+  text-decoration: underline;
+}
+
+.fc-mix-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 196px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+.fc-mix-lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.15s ease;
+}
+
+.fc-mix-lesson-item:hover {
+  border-color: var(--border-medium);
+}
+
+.fc-mix-lesson-item input[type="checkbox"] {
+  accent-color: var(--accent-red);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.fc-mix-lesson-name {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-mix-lesson-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.fc-mix-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+.fc-mix-mode-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fc-mix-mode-btn.active {
+  background: var(--accent-red);
+  color: #fff;
+  font-weight: 600;
+}
+
+.fc-mix-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fc-mix-select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
 /* ---------- Flashcard Back: 3-line Example Box ---------- */
 .fc-ex {
   display: flex;

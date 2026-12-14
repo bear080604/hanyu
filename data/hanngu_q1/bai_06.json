@@ -1,0 +1,392 @@
+{
+  "name": "Bài 6-GT",
+  "words": [
+    {
+      "h": "请问",
+      "p": "qǐngwèn",
+      "m": "Xin hỏi",
+      "pos": "动",
+      "ex": "请问您有空吗？",
+      "exp": "Qǐngwèn nín yǒu kòng ma",
+      "exm": "Xin hỏi anh có rảnh không ạ?"
+    },
+    {
+      "h": "问",
+      "p": "wèn",
+      "m": "Hỏi",
+      "pos": "动",
+      "ex": "你可以问问老师这个问题。",
+      "exp": "Nǐ kěyǐ wèn wèn lǎoshī zhège wèntí",
+      "exm": "Bạn có thể hỏi giáo viên câu hỏi này."
+    },
+    {
+      "h": "贵姓",
+      "p": "guìxìng",
+      "m": "Quý danh, họ của ngài (kính ngữ)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "姓",
+      "p": "xìng",
+      "m": "Họ, mang họ",
+      "pos": "动、名",
+      "ex": "我姓王，你呢？",
+      "exp": "Wǒ xìng Wáng, nǐ ne",
+      "exm": "Tôi họ Vương, còn bạn?"
+    },
+    {
+      "h": "叫",
+      "p": "jiào",
+      "m": "Gọi, tên là",
+      "pos": "动",
+      "ex": "妈妈叫我回家。",
+      "exp": "Māmā jiào wǒ huí jiā",
+      "exm": "Mẹ gọi tôi về nhà."
+    },
+    {
+      "h": "名字",
+      "p": "míngzi",
+      "m": "Tên",
+      "pos": "名",
+      "ex": "你的名字是什么？",
+      "exp": "Nǐ de míngzi shì shénme",
+      "exm": "Tên của bạn là gì?"
+    },
+    {
+      "h": "哪",
+      "p": "nǎ",
+      "m": "Nào",
+      "pos": "代",
+      "ex": "你喜欢哪本书？",
+      "exp": "Nǐ xǐhuān nǎ běn shū",
+      "exm": "Bạn thích quyển sách nào?"
+    },
+    {
+      "h": "国",
+      "p": "guó",
+      "m": "Nước, quốc gia",
+      "pos": "名",
+      "ex": "中国的美食非常有名。",
+      "exp": "Zhōngguó de měishí fēicháng yǒumíng",
+      "exm": "Ẩm thực của Trung Quốc rất nổi tiếng."
+    },
+    {
+      "h": "人",
+      "p": "rén",
+      "m": "Người",
+      "pos": "名",
+      "ex": "这个世界上有很多好人。",
+      "exp": "Zhège shìjiè shàng yǒu hěn duō hǎorén",
+      "exm": "Trên thế giới này có rất nhiều người tốt."
+    },
+    {
+      "h": "认识",
+      "p": "rènshi",
+      "m": "Quen biết, nhận biết",
+      "pos": "动",
+      "ex": "我认识他。",
+      "exp": "Wǒ rènshi tā",
+      "exm": "Tôi quen biết anh ấy."
+    },
+    {
+      "h": "高兴",
+      "p": "gāoxìng",
+      "m": "Vui vẻ, vui mừng",
+      "pos": "形",
+      "ex": "今天我很高兴。",
+      "exp": "Jīntiān wǒ hěn gāoxìng",
+      "exm": "Hôm nay tôi rất vui."
+    },
+    {
+      "h": "也",
+      "p": "yě",
+      "m": "Cũng",
+      "pos": "副",
+      "ex": "我也喜欢吃苹果。",
+      "exp": "Wǒ yě xǐhuan chī píngguǒ",
+      "exm": "Tôi cũng thích ăn táo."
+    },
+    {
+      "h": "学习",
+      "p": "xuéxí",
+      "m": "Học tập",
+      "pos": "动",
+      "ex": "我们应该认真学习。",
+      "exp": "Wǒmen yīnggāi rènzhēn xuéxí",
+      "exm": "Chúng ta nên học tập chăm chỉ."
+    },
+    {
+      "h": "什么",
+      "p": "shénme",
+      "m": "Cái gì",
+      "pos": "代",
+      "ex": "你想吃什么？",
+      "exp": "Nǐ xiǎng chī shénme",
+      "exm": "Bạn muốn ăn gì?"
+    },
+    {
+      "h": "发音",
+      "p": "fāyīn",
+      "m": "Phát âm",
+      "pos": "名、动",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "汉字",
+      "p": "Hànzì",
+      "m": "Chữ Hán",
+      "pos": "名",
+      "ex": "我会写汉字。",
+      "exp": "Wǒ huì xiě Hànzì",
+      "exm": "Tôi biết viết chữ Hán."
+    },
+    {
+      "h": "书",
+      "p": "shū",
+      "m": "Sách",
+      "pos": "名",
+      "ex": "我喜欢看书。",
+      "exp": "Wǒ xǐhuan kàn shū",
+      "exm": "Tôi thích đọc sách."
+    },
+    {
+      "h": "谁",
+      "p": "shéi/shuí",
+      "m": "Ai",
+      "pos": "代",
+      "ex": "这是谁的书？",
+      "exp": "Zhè shì shéi de shū",
+      "exm": "Đây là sách của ai?"
+    },
+    {
+      "h": "的",
+      "p": "de",
+      "m": "Của (trợ từ kết cấu định ngữ)",
+      "pos": "助",
+      "ex": "这是我的书。",
+      "exp": "Zhè shì wǒ de shū",
+      "exm": "Đây là sách của tôi."
+    },
+    {
+      "h": "那",
+      "p": "nà",
+      "m": "Kia, đó",
+      "pos": "代",
+      "ex": "那是我的书。",
+      "exp": "Nà shì wǒ de shū",
+      "exm": "Đó là sách của tôi."
+    },
+    {
+      "h": "杂志",
+      "p": "zázhì",
+      "m": "Tạp chí",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "……文",
+      "p": "……wén",
+      "m": "Tiếng... (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "中文",
+      "p": "Zhōngwén",
+      "m": "Tiếng Trung (văn viết)",
+      "pos": "名",
+      "ex": "你的中文很好。",
+      "exp": "Nǐ de Zhōngwén hěn hǎo",
+      "exm": "Tiếng Trung của bạn rất tốt"
+    },
+    {
+      "h": "阿拉伯文",
+      "p": "Ālābówén",
+      "m": "Tiếng Ả Rập (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "德文",
+      "p": "Déwén",
+      "m": "Tiếng Đức (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "俄文",
+      "p": "Éwén",
+      "m": "Tiếng Nga (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "法文",
+      "p": "Fǎwén",
+      "m": "Tiếng Pháp (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "韩文",
+      "p": "Hánwén",
+      "m": "Tiếng Hàn (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "日文",
+      "p": "Rìwén",
+      "m": "Tiếng Nhật (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "西班牙文",
+      "p": "Xībānyáwén",
+      "m": "Tiếng Tây Ban Nha (văn viết)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "英文",
+      "p": "Yīngwén",
+      "m": "Tiếng Anh (văn viết)",
+      "pos": "名",
+      "ex": "他的英文很好。",
+      "exp": "Tā de Yīngwén hěn hǎo",
+      "exm": "Tiếng Anh của anh ấy rất tốt."
+    },
+    {
+      "h": "朋友",
+      "p": "péngyou",
+      "m": "Bạn bè",
+      "pos": "名",
+      "ex": "我有很多朋友。",
+      "exp": "Wǒ yǒu hěn duō péngyou",
+      "exm": "Tôi có rất nhiều bạn."
+    },
+    {
+      "h": "麦克",
+      "p": "Màikè",
+      "m": "Mike / Mạch Khắc (tên người)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "张东",
+      "p": "Zhāng Dōng",
+      "m": "Trương Đông (tên người Trung Quốc)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "张",
+      "p": "Zhāng",
+      "m": "Trương (họ người Trung Quốc)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "中国",
+      "p": "Zhōngguó",
+      "m": "Trung Quốc",
+      "pos": "专名",
+      "ex": "中国是一个美丽的国家。",
+      "exp": "Zhōngguó shì yī gè měilì de guójiā",
+      "exm": "Trung Quốc là một đất nước xinh đẹp."
+    },
+    {
+      "h": "德国",
+      "p": "Déguó",
+      "m": "Nước Đức",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "俄国",
+      "p": "Éguó",
+      "m": "Nước Nga",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "法国",
+      "p": "Fǎguó",
+      "m": "Nước Pháp",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "韩国",
+      "p": "Hánguó",
+      "m": "Hàn Quốc",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "美国",
+      "p": "Měiguó",
+      "m": "Nước Mỹ",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "日本（国）",
+      "p": "Rìběn (guó)",
+      "m": "Nhật Bản",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "英国",
+      "p": "Yīngguó",
+      "m": "Nước Anh",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "name": "Bài 15-GT",
+  "words": [
+    {
+      "h": "全",
+      "p": "quán",
+      "m": "Toàn bộ, cả",
+      "pos": "形、副",
+      "ex": "这是我们全家的照片。",
+      "exp": "Zhè shì wǒmen quánjiā de zhàopiàn.",
+      "exm": "Đây là ảnh cả gia đình chúng tôi."
+    },
+    {
+      "h": "照片",
+      "p": "zhàopiàn",
+      "m": "Bức ảnh, tấm ảnh",
+      "pos": "名",
+      "ex": "这是我的照片。",
+      "exp": "Zhè shì wǒ de zhàopiàn",
+      "exm": "Đây là ảnh của tôi."
+    },
+    {
+      "h": "张",
+      "p": "zhāng",
+      "m": "Tấm, tờ, bức (lượng từ cho giấy, ảnh...)",
+      "pos": "量",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "看",
+      "p": "kàn",
+      "m": "Nhìn, xem, đọc",
+      "pos": "动",
+      "ex": "这本书我看完了。",
+      "exp": "Zhè běn shū wǒ kànwán le",
+      "exm": "Tôi đã đọc xong cuốn sách này."
+    },
+    {
+      "h": "姐姐",
+      "p": "jiějie",
+      "m": "Chị gái",
+      "pos": "名",
+      "ex": "她是我的姐姐。",
+      "exp": "Tā shì wǒ de jiějie",
+      "exm": "Cô ấy là chị gái tôi."
+    },
+    {
+      "h": "只",
+      "p": "zhǐ",
+      "m": "Chỉ",
+      "pos": "副",
+      "ex": "他只喝咖啡，不喝茶。",
+      "exp": "Tā zhǐ hē kāfēi, bù hē chá",
+      "exm": "Anh ấy chỉ uống cà phê, không uống trà."
+    },
+    {
+      "h": "做",
+      "p": "zuò",
+      "m": "Làm",
+      "pos": "动",
+      "ex": "我妈做中国菜非常好吃。",
+      "exp": "Wǒ mā zuò Zhōngguó cài fēicháng hǎochī",
+      "exm": "Mẹ tôi làm đồ ăn Trung Quốc rất ngon."
+    },
+    {
+      "h": "大夫",
+      "p": "dàifu",
+      "m": "Bác sĩ",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "医院",
+      "p": "yīyuàn",
+      "m": "Bệnh viện",
+      "pos": "名",
+      "ex": "他生病了，要去医院。",
+      "exp": "Tā shēngbìng le, yào qù yīyuàn",
+      "exm": "Anh ấy bị ốm, cần đến bệnh viện."
+    },
+    {
+      "h": "公司",
+      "p": "gōngsī",
+      "m": "Công ty",
+      "pos": "名",
+      "ex": "我在一家外资公司工作。",
+      "exp": "Wǒ zài yī jiā wàizī gōngsī gōngzuò",
+      "exm": "Tôi làm việc tại một công ty vốn nước ngoài."
+    },
+    {
+      "h": "商店",
+      "p": "shāngdiàn",
+      "m": "Cửa hàng, tiệm",
+      "pos": "名",
+      "ex": "这个商店很大。",
+      "exp": "Zhège shāngdiàn hěn dà",
+      "exm": "Cửa hàng này rất lớn."
+    },
+    {
+      "h": "律师",
+      "p": "lǜshī",
+      "m": "Luật sư",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "外贸",
+      "p": "wàimào",
+      "m": "Ngoại thương",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "小",
+      "p": "xiǎo",
+      "m": "Nhỏ, bé",
+      "pos": "形",
+      "ex": "这只狗很小，很可爱。",
+      "exp": "Zhè zhī gǒu hěn xiǎo, hěn kě'ài",
+      "exm": "Con chó này rất nhỏ, rất đáng yêu."
+    },
+    {
+      "h": "员工",
+      "p": "yuángōng",
+      "m": "Nhân viên",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "大概",
+      "p": "dàgài",
+      "m": "Khoảng, đại khái",
+      "pos": "副",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "多",
+      "p": "duō",
+      "m": "Hơn, lẻ (dùng sau số từ)",
+      "pos": "数",
+      "ex": "大概有一百多个员工。",
+      "exp": "Dàgài yǒu yì bǎi duō ge yuángōng.",
+      "exm": "Khoảng hơn một trăm nhân viên."
+    },
+    {
+      "h": "外国",
+      "p": "wàiguó",
+      "m": "Nước ngoài",
+      "pos": "名",
+      "ex": "他是外国人。",
+      "exp": "Tā shì wàiguó rén",
+      "exm": "Anh ấy là người nước ngoài."
+    }
+  ]
+}

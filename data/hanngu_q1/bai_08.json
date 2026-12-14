@@ -1,0 +1,237 @@
+{
+  "name": "Bài 8-GT",
+  "words": [
+    {
+      "h": "买",
+      "p": "mǎi",
+      "m": "Mua",
+      "pos": "动",
+      "ex": "我想买一件衣服。",
+      "exp": "Wǒ xiǎng mǎi yí jiàn yīfu",
+      "exm": "Tôi muốn mua một cái áo."
+    },
+    {
+      "h": "水果",
+      "p": "shuǐguǒ",
+      "m": "Hoa quả, trái cây",
+      "pos": "名",
+      "ex": "我每天都吃水果。",
+      "exp": "Wǒ měitiān dōu chī shuǐguǒ",
+      "exm": "Tôi ăn trái cây mỗi ngày."
+    },
+    {
+      "h": "苹果",
+      "p": "píngguǒ",
+      "m": "Quả táo",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "斤",
+      "p": "jīn",
+      "m": "Cân Trung Quốc (1 cân = 0.5 kg)",
+      "pos": "量",
+      "ex": "我买了两斤苹果。",
+      "exp": "Wǒ mǎi le liǎng jīn píngguǒ",
+      "exm": "Tôi mua một cân táo."
+    },
+    {
+      "h": "公斤",
+      "p": "gōngjīn",
+      "m": "Ki-lô-gam (kg)",
+      "pos": "量",
+      "ex": "这个西瓜有两公斤。",
+      "exp": "Zhège xīguā yǒu liǎng gōngjīn",
+      "exm": "Quả dưa hấu này nặng hai kg."
+    },
+    {
+      "h": "多少",
+      "p": "duōshao",
+      "m": "Bao nhiêu",
+      "pos": "代",
+      "ex": "这个多少钱？",
+      "exp": "Zhège duōshǎo qián?",
+      "exm": "Cái này bao nhiêu tiền?"
+    },
+    {
+      "h": "多",
+      "p": "duō",
+      "m": "Nhiều",
+      "pos": "形",
+      "ex": "今天的作业不太多。",
+      "exp": "Jīntiān de zuòyè bù tài duō",
+      "exm": "Bài tập hôm nay không nhiều lắm."
+    },
+    {
+      "h": "少",
+      "p": "shǎo",
+      "m": "Ít",
+      "pos": "形",
+      "ex": "这里的人很少。",
+      "exp": "Zhèlǐ de rén hěn shǎo",
+      "exm": "Ở đây rất ít người."
+    },
+    {
+      "h": "块（元）",
+      "p": "kuài (yuán)",
+      "m": "Đồng, tệ (đơn vị tiền tệ Trung Quốc)",
+      "pos": "量",
+      "ex": "苹果一斤五块钱。",
+      "exp": "Píngguǒ yì jīn wǔ kuài qián.",
+      "exm": "Táo 5 tệ một cân."
+    },
+    {
+      "h": "角（毛）",
+      "p": "jiǎo (máo)",
+      "m": "Hào (bằng 1/10 tệ)",
+      "pos": "量",
+      "ex": "一共二十一块三毛。",
+      "exp": "Yígòng èrshíyī kuài sān máo.",
+      "exm": "Tổng cộng 21 tệ 3 hào."
+    },
+    {
+      "h": "分",
+      "p": "fēn",
+      "m": "Xu (đơn vị tiền, bằng 1/100 tệ)",
+      "pos": "量",
+      "ex": "两块五毛五分。",
+      "exp": "Liǎng kuài wǔ máo wǔ fēn.",
+      "exm": "Hai tệ năm hào năm xu."
+    },
+    {
+      "h": "贵",
+      "p": "guì",
+      "m": "Đắt",
+      "pos": "形",
+      "ex": "这件衣服太贵了。",
+      "exp": "Zhè jiàn yīfu tài guì le",
+      "exm": "Bộ quần áo này quá đắt!"
+    },
+    {
+      "h": "太……了",
+      "p": "tài……le",
+      "m": "Quá... rồi",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "便宜",
+      "p": "piányi",
+      "m": "Rẻ",
+      "pos": "形",
+      "ex": "这件衣服很便宜。",
+      "exp": "Zhè jiàn yīfu hěn piányi",
+      "exm": "Bộ quần áo này rất rẻ."
+    },
+    {
+      "h": "（一）点儿",
+      "p": "(yì) diǎnr",
+      "m": "Một chút, một ít",
+      "pos": "量",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "来",
+      "p": "lái",
+      "m": "Lấy, mua, gọi (món/hàng)",
+      "pos": "动",
+      "ex": "我来两斤苹果。",
+      "exp": "Wǒ lái liǎng jīn píngguǒ.",
+      "exm": "Cho tôi lấy hai cân táo."
+    },
+    {
+      "h": "吧",
+      "p": "ba",
+      "m": "Nhé, nhỉ, đi (trợ từ ngữ khí gợi ý/nhờ vả)",
+      "pos": "助",
+      "ex": "我们去公园玩儿吧。",
+      "exp": "Wǒmen qù gōngyuán wán er ba",
+      "exm": "Chúng mình đi công viên chơi nhé."
+    },
+    {
+      "h": "还",
+      "p": "hái",
+      "m": "Còn, vẫn, thêm nữa",
+      "pos": "副",
+      "ex": "他有一个哥哥，还有一个妹妹。",
+      "exp": "Tā yǒu yī gè gēge, hái yǒu yī gè mèimei",
+      "exm": "Cậu ấy có một anh trai, còn có một em gái nữa."
+    },
+    {
+      "h": "别的",
+      "p": "bié de",
+      "m": "Khác, cái khác",
+      "ex": "我不要别的，只要那支钢笔。",
+      "exp": "Wǒ bùyào bié de, zhǐyào nà zhī gāngbǐ",
+      "exm": "Tôi không cần cái nào khác, chỉ cần cây bút đó."
+    },
+    {
+      "h": "橘子",
+      "p": "júzi",
+      "m": "Quả quýt",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "怎么",
+      "p": "zěnme",
+      "m": "Thế nào, sao",
+      "pos": "代",
+      "ex": "你怎么来学校的？",
+      "exp": "Nǐ zěnme lái xuéxiào de",
+      "exm": "Bạn đến trường bằng cách nào?"
+    },
+    {
+      "h": "卖",
+      "p": "mài",
+      "m": "Bán",
+      "pos": "动",
+      "ex": "他在市场卖水果。",
+      "exp": "Tā zài shìchǎng mài shuǐguǒ",
+      "exm": "Anh ấy bán trái cây ở chợ."
+    },
+    {
+      "h": "两",
+      "p": "liǎng",
+      "m": "Hai (dùng trước lượng từ)",
+      "pos": "数",
+      "ex": "我有两个姐姐。",
+      "exp": "Wǒ yǒu liǎng gè jiějie",
+      "exm": "Tôi có hai chị gái."
+    },
+    {
+      "h": "一共",
+      "p": "yígòng",
+      "m": "Tổng cộng",
+      "pos": "副",
+      "ex": "这些书一共多少钱？",
+      "exp": "Zhèxiē shū yígòng duōshǎo qián?",
+      "exm": "Những quyển sách này tổng cộng bao nhiêu tiền?"
+    },
+    {
+      "h": "给",
+      "p": "gěi",
+      "m": "Đưa, cho",
+      "pos": "动",
+      "ex": "给你钱。",
+      "exp": "Gěi nǐ qián.",
+      "exm": "Đưa tiền cho bạn này."
+    },
+    {
+      "h": "找",
+      "p": "zhǎo",
+      "m": "Trả lại (tiền thừa)",
+      "pos": "动",
+      "ex": "这是五十，找您二十九块。",
+      "exp": "Zhè shì wǔshí, zhǎo nín èrshíjiǔ kuài.",
+      "exm": "Đây là 50 tệ, trả lại ngài 29 tệ."
+    }
+  ]
+}

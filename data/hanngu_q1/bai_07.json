@@ -1,0 +1,221 @@
+{
+  "name": "Bài 7-GT",
+  "words": [
+    {
+      "h": "中午",
+      "p": "zhōngwǔ",
+      "m": "Buổi trưa",
+      "pos": "名",
+      "ex": "我们中午去吃饭吧。",
+      "exp": "Wǒmen zhōngwǔ qù chīfàn ba",
+      "exm": "Chúng ta đi ăn trưa nhé."
+    },
+    {
+      "h": "吃",
+      "p": "chī",
+      "m": "Ăn",
+      "pos": "动",
+      "ex": "我喜欢吃苹果。",
+      "exp": "Wǒ xǐhuan chī píngguǒ",
+      "exm": "Tôi thích ăn táo."
+    },
+    {
+      "h": "饭",
+      "p": "fàn",
+      "m": "Cơm, bữa ăn",
+      "pos": "名",
+      "ex": "我还没吃晚饭呢。",
+      "exp": "Wǒ hái méi chī wǎnfàn ne",
+      "exm": "Tôi vẫn chưa ăn cơm tối."
+    },
+    {
+      "h": "食堂",
+      "p": "shítáng",
+      "m": "Nhà ăn, căng-tin",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "馒头",
+      "p": "mántou",
+      "m": "Màn thầu (bánh bao không nhân)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "要",
+      "p": "yào",
+      "m": "Muốn, cần",
+      "pos": "动",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "个",
+      "p": "gè",
+      "m": "Cái, chiếc, người (lượng từ phổ biến)",
+      "pos": "量",
+      "ex": "我买了一个新手机。",
+      "exp": "Wǒ mǎi le yī gè xīn shǒujī",
+      "exm": "Tôi đã mua một chiếc điện thoại mới."
+    },
+    {
+      "h": "米饭",
+      "p": "mǐfàn",
+      "m": "Cơm",
+      "pos": "名",
+      "ex": "我每天都吃米饭。",
+      "exp": "Wǒ měitiān dōu chī mǐfàn",
+      "exm": "Ngày nào tôi cũng ăn cơm."
+    },
+    {
+      "h": "米",
+      "p": "mǐ",
+      "m": "Gạo",
+      "pos": "名",
+      "ex": "我想买一公斤米。",
+      "exp": "Wǒ xiǎng mǎi yì gōngjīn mǐ",
+      "exm": "Tôi muốn mua một ký gạo."
+    },
+    {
+      "h": "碗",
+      "p": "wǎn",
+      "m": "Bát, chén",
+      "pos": "名",
+      "ex": "我买了一个碗。",
+      "exp": "Wǒ mǎi le yí gè wǎn",
+      "exm": "Tôi đã mua một cái bát."
+    },
+    {
+      "h": "鸡蛋",
+      "p": "jīdàn",
+      "m": "Trứng gà",
+      "pos": "名",
+      "ex": "我买了一些鸡蛋。",
+      "exp": "Wǒ mǎi le yīxiē jīdàn",
+      "exm": "Tôi đã mua một vài quả trứng."
+    },
+    {
+      "h": "鸡",
+      "p": "jī",
+      "m": "Gà",
+      "pos": "名",
+      "ex": "我家有两只小鸡。",
+      "exp": "Wǒ jiā yǒu liǎng zhī xiǎo jī",
+      "exm": "Nhà tôi có hai con gà con."
+    },
+    {
+      "h": "蛋",
+      "p": "dàn",
+      "m": "Trứng",
+      "pos": "名",
+      "ex": "我喜欢吃鸡蛋。",
+      "exp": "Wǒ xǐhuan chī jīdàn",
+      "exm": "Tôi thích ăn trứng gà."
+    },
+    {
+      "h": "汤",
+      "p": "tāng",
+      "m": "Canh, súp",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "啤酒",
+      "p": "píjiǔ",
+      "m": "Bia",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "酒",
+      "p": "jiǔ",
+      "m": "Rượu",
+      "pos": "名",
+      "ex": "我不喝酒。",
+      "exp": "Wǒ bù hē jiǔ",
+      "exm": "Tôi không uống rượu."
+    },
+    {
+      "h": "这些",
+      "p": "zhèxiē",
+      "m": "Những cái này",
+      "pos": "代",
+      "ex": "这些水果很好吃。",
+      "exp": "Zhèxiē shuǐguǒ hěn hǎochī",
+      "exm": "Những loại trái cây này rất ngon."
+    },
+    {
+      "h": "些",
+      "p": "xiē",
+      "m": "Một vài, một số",
+      "pos": "量",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "一些",
+      "p": "yìxiē",
+      "m": "Một số, một vài",
+      "pos": "数量",
+      "ex": "这里有一些苹果。",
+      "exp": "Zhèlǐ yǒu yìxiē píngguǒ",
+      "exm": "Ở đây có một vài quả táo."
+    },
+    {
+      "h": "那些",
+      "p": "nàxiē",
+      "m": "Những cái kia",
+      "pos": "代",
+      "ex": "那些书都送给你吧。",
+      "exp": "Nàxiē shū dōu sòng gěi nǐ ba",
+      "exm": "Những cuốn sách này đều cho cậu."
+    },
+    {
+      "h": "饺子",
+      "p": "jiǎozi",
+      "m": "Sủi cảo, bánh chẻo",
+      "pos": "名",
+      "ex": "我很喜欢吃饺子。",
+      "exp": "Wǒ hěn xǐhuān chī jiǎozi",
+      "exm": "Tôi rất thích ăn sủi cảo."
+    },
+    {
+      "h": "包子",
+      "p": "bāozi",
+      "m": "Bánh bao",
+      "pos": "名",
+      "ex": "我今天早上吃了两个包子。",
+      "exp": "Wǒ jīntiān zǎoshang chī le liǎng gè bāozǐ",
+      "exm": "Sáng nay tôi đã ăn 2 cái bánh bao."
+    },
+    {
+      "h": "面条儿",
+      "p": "miàntiáor",
+      "m": "Mì sợi",
+      "pos": "名",
+      "ex": "这碗面条儿很好吃。",
+      "exp": "Zhè wǎn miàntiáor hěn hǎochī",
+      "exm": "Tô mì này rất ngon."
+    },
+    {
+      "h": "玛丽",
+      "p": "Mǎlì",
+      "m": "Mary / Mã Lệ (tên người)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

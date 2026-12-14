@@ -1,0 +1,112 @@
+{
+  "name": "Bài 1-GT",
+  "words": [
+    {
+      "h": "你",
+      "p": "nǐ",
+      "m": "Bạn, anh, chị (ngôi 2 số ít)",
+      "pos": "代",
+      "ex": "你喜欢吃什么？",
+      "exp": "Nǐ xǐhuan chī shénme",
+      "exm": "Bạn thích ăn gì?"
+    },
+    {
+      "h": "好",
+      "p": "hǎo",
+      "m": "Tốt, khỏe, đẹp",
+      "pos": "形",
+      "ex": "你身体好吗？",
+      "exp": "Nǐ shēntǐ hǎo ma",
+      "exm": "Bạn có khỏe không?"
+    },
+    {
+      "h": "你好",
+      "p": "nǐ hǎo",
+      "m": "Xin chào",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "一",
+      "p": "yī",
+      "m": "Số một (1)",
+      "pos": "数",
+      "ex": "我只有一个妹妹。",
+      "exp": "Wǒ zhǐ yǒu yī gè mèimei",
+      "exm": "Tôi chỉ có một em gái."
+    },
+    {
+      "h": "五",
+      "p": "wǔ",
+      "m": "Số năm (5)",
+      "pos": "数",
+      "ex": "她今天买了五个苹果。",
+      "exp": "Tā jīntiān mǎi le wǔ gè píngguǒ",
+      "exm": "Hôm nay cô ấy đã mua năm quả táo."
+    },
+    {
+      "h": "八",
+      "p": "bā",
+      "m": "Số tám (8)",
+      "pos": "数",
+      "ex": "他买了八个苹果。",
+      "exp": "Tā mǎi le bā gè píngguǒ",
+      "exm": "Anh ấy đã mua tám quả táo."
+    },
+    {
+      "h": "大",
+      "p": "dà",
+      "m": "To, lớn",
+      "pos": "形",
+      "ex": "这个房子很大。",
+      "exp": "Zhège fángzi hěn dà",
+      "exm": "Căn nhà này rất lớn."
+    },
+    {
+      "h": "不",
+      "p": "bù",
+      "m": "Không",
+      "pos": "副",
+      "ex": "我不喜欢吃辣。",
+      "exp": "Wǒ bù xǐhuān chī là",
+      "exm": "Tôi không thích ăn cay."
+    },
+    {
+      "h": "口",
+      "p": "kǒu",
+      "m": "Miệng; nhân khẩu (lượng từ cho thành viên gia đình)",
+      "pos": "名、量",
+      "ex": "我用盐水漱口。",
+      "exp": "Wǒ yòng yánshuǐ shù kǒu",
+      "exm": "Tôi dùng nước muối để súc miệng."
+    },
+    {
+      "h": "白",
+      "p": "bái",
+      "m": "Trắng, màu trắng",
+      "pos": "形",
+      "ex": "我姐姐的皮肤很白。",
+      "exp": "Wǒ jiějiě de pífū hěn bái",
+      "exm": "Da của chị tôi rất trắng."
+    },
+    {
+      "h": "女",
+      "p": "nǚ",
+      "m": "Nữ, phụ nữ",
+      "pos": "形",
+      "ex": "我的女儿非常可爱。",
+      "exp": "Wǒ de nǚ ér fēicháng kě ài",
+      "exm": "Con gái tôi rất dễ thương."
+    },
+    {
+      "h": "马",
+      "p": "mǎ",
+      "m": "Con ngựa",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}

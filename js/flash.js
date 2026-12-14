@@ -33,6 +33,13 @@ var _fcUnknownSet = new Set();
 var _fcKnownSet = new Set();
 var _fcHidePinyin = localStorage.getItem(FC_HIDE_PINYIN_KEY) === '1';
 
+// ---------- Mix Trộn (Interleaving & Smart SRS) session state ----------
+var _fcMixSession = null;       // null when normal mode; { lessonIds, lessons, mode, direction, limit } when active
+var _fcMixRequeueCounts = {};   // per-word requeue count cap in current session
+var _fcMixAvailableLessons = [];
+var _fcMixSelectedMode = 'smart';
+var _fcMixCustomDecksSynced = false;
+
 function getFlashDeckKey() {
   var lvl = (window.AppState && window.AppState.level) || (typeof level !== 'undefined' ? level : 'default');
   var rangeSel = document.getElementById('rangeSel');
@@ -88,6 +95,8 @@ function syncFlashSessionDeck() {
     _fcCurrentDeckKey = deckKey;
     _fcFullDeck = curDeck.slice();
     _fcReviewingUnknownOnly = false;
+    _fcMixSession = null;
+    _fcMixRequeueCounts = {};
     _fcUnknownSet = loadUnknownSet(deckKey, _fcFullDeck);
     _fcKnownSet = new Set();
   }
@@ -128,6 +137,9 @@ function renderReviewStatus() {
   var knownBadge = document.getElementById('fcKnownBadge');
   var unknownBadge = document.getElementById('fcUnknownBadge');
   var modeBadge = document.getElementById('fcReviewModeBadge');
+  var modeText = document.getElementById('fcReviewModeText');
+  var backToFullBtn = document.getElementById('fcBackToFullBtn');
+  var mixBtn = document.getElementById('fcMixBtn');
   var unknownBtn = document.getElementById('fcMarkUnknownBtn');
   var knownBtn = document.getElementById('fcMarkKnownBtn');
   var cardStatusTag = document.getElementById('fcCardStatusTag');
@@ -137,8 +149,22 @@ function renderReviewStatus() {
     unknownBadge.textContent = 'Chưa thuộc: ' + _fcUnknownSet.size;
     unknownBadge.classList.toggle('has-items', _fcUnknownSet.size > 0);
   }
+  if (mixBtn) {
+    mixBtn.classList.toggle('is-active-mix', Boolean(_fcMixSession));
+  }
   if (modeBadge) {
-    modeBadge.style.display = _fcReviewingUnknownOnly ? 'inline-flex' : 'none';
+    if (_fcReviewingUnknownOnly) {
+      modeBadge.style.display = 'inline-flex';
+      if (modeText) modeText.textContent = 'Đang ôn từ chưa thuộc';
+      if (backToFullBtn) backToFullBtn.textContent = 'Về toàn bộ';
+    } else if (_fcMixSession) {
+      var modeLabels = { smart: 'Smart SRS', random: 'Ngẫu nhiên', weak: 'Chỉ từ yếu' };
+      modeBadge.style.display = 'inline-flex';
+      if (modeText) modeText.textContent = 'Chế độ Mix · ' + (modeLabels[_fcMixSession.mode] || 'Mix');
+      if (backToFullBtn) backToFullBtn.textContent = 'Thoát Mix';
+    } else {
+      modeBadge.style.display = 'none';
+    }
   }
 
   var curDeck = window.AppState && window.AppState.deck;
@@ -146,6 +172,7 @@ function renderReviewStatus() {
   var curWord = (curDeck && curDeck.length && curDeck[curIdx]) ? curDeck[curIdx] : null;
   var isUnknown = Boolean(curWord && _fcUnknownSet.has(curWord.h));
   var isKnown = Boolean(curWord && _fcKnownSet.has(curWord.h));
+  var isRequeued = Boolean(curWord && curWord._requeued);
 
   if (unknownBtn) {
     unknownBtn.classList.toggle('is-active', isUnknown);
@@ -156,7 +183,11 @@ function renderReviewStatus() {
     knownBtn.disabled = !curWord;
   }
   if (cardStatusTag) {
-    if (isUnknown) {
+    if (isRequeued) {
+      cardStatusTag.textContent = 'Ôn lại trong phiên';
+      cardStatusTag.className = 'fc-status-tag is-unknown';
+      cardStatusTag.style.display = 'inline-flex';
+    } else if (isUnknown) {
       cardStatusTag.textContent = '✗ Chưa thuộc';
       cardStatusTag.className = 'fc-status-tag is-unknown';
       cardStatusTag.style.display = 'inline-flex';
@@ -285,15 +316,36 @@ function markCurrentFlashcard(isKnown) {
   var w = curDeck[curIdx];
   if (!w || !w.h) return;
 
+  // Lưu SRS & tiến độ tức thì vào storage hiện có (wq_srs + wq_progress + wq_fc_unknown_map)
+  if (typeof window.recordWordSRS === 'function') {
+    window.recordWordSRS(w.h, isKnown, isKnown);
+  } else if (isKnown) {
+    recordLearnedWord(w.h);
+  }
+
   if (isKnown) {
     _fcKnownSet.add(w.h);
     _fcUnknownSet.delete(w.h);
-    recordLearnedWord(w.h);
   } else {
     _fcUnknownSet.add(w.h);
     _fcKnownSet.delete(w.h);
+
+    // Chế độ Mix: nhân bản thẻ quên và chèn lại vào hàng đợi phiên tại curIdx + 3 (hoặc cuối mảng)
+    if (_fcMixSession && window.WQMixSRS && typeof window.WQMixSRS.requeueForgottenCard === 'function') {
+      // shortcut: cap 3 requeues per word in one session to prevent infinite loop on final card
+      var seenRequeues = _fcMixRequeueCounts[w.h] || 0;
+      if (seenRequeues < 3) {
+        _fcMixRequeueCounts[w.h] = seenRequeues + 1;
+        window.WQMixSRS.requeueForgottenCard(curDeck, curIdx, w);
+        if (typeof showToast === 'function') {
+          showToast('Đã chèn "' + w.h + '" để gặp lại sau vài thẻ', 'info');
+        }
+      }
+    }
   }
+
   saveUnknownSet(_fcCurrentDeckKey, _fcUnknownSet);
+  if (typeof saveProgress === 'function') saveProgress();
   renderReviewStatus();
 
   var isAtLastCard = curIdx >= curDeck.length - 1;
@@ -305,7 +357,209 @@ function markCurrentFlashcard(isKnown) {
   window.AppState.fcIdx = curIdx + 1;
   if (typeof fcIdx !== 'undefined') fcIdx = window.AppState.fcIdx;
   renderFlash();
-  if (typeof saveProgress === 'function') saveProgress();
+}
+
+// ---------- Mix Trộn modal & launcher ----------
+function readLocalCustomDecksForMix() {
+  try {
+    return JSON.parse(localStorage.getItem('wq_custom_decks') || '[]') || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function updateMixPoolSummary() {
+  var listEl = document.getElementById('fcMixLessonList');
+  var summaryEl = document.getElementById('fcMixPoolSummary');
+  if (!listEl || !summaryEl) return;
+  var checked = Array.from(listEl.querySelectorAll('input[type="checkbox"]:checked'));
+  var totalWords = checked.reduce(function (sum, cb) { return sum + (Number(cb.dataset.count) || 0); }, 0);
+  summaryEl.textContent = checked.length + ' bài · ' + totalWords + ' từ';
+}
+
+function renderMixLessonChecklist(preselectIds) {
+  var listEl = document.getElementById('fcMixLessonList');
+  if (!listEl || !window.WQMixSRS) return;
+  var customDecks = readLocalCustomDecksForMix();
+  var favs = (window.AppState && window.AppState.favorites) || (window.WQStorage && WQStorage.getFavorites()) || [];
+  _fcMixAvailableLessons = window.WQMixSRS.getAvailableLessons(typeof DATA !== 'undefined' ? DATA : {}, customDecks, favs);
+
+  var preSet = new Set(Array.isArray(preselectIds) ? preselectIds : []);
+  if (!preSet.size) {
+    // Mặc định chọn bài hiện tại (hoặc tất cả nếu đang ở Mix/custom)
+    var curLvl = window.AppState && window.AppState.level;
+    var matched = _fcMixAvailableLessons.find(function (l) { return l.label === curLvl || l.id === curLvl; });
+    if (matched) preSet.add(matched.id);
+    else _fcMixAvailableLessons.slice(0, 2).forEach(function (l) { preSet.add(l.id); });
+  }
+
+  var esc = window.escapeHtml || function (s) { return String(s || ''); };
+  listEl.innerHTML = '';
+  if (!_fcMixAvailableLessons.length) {
+    listEl.innerHTML = '<div style="padding: 16px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">Chưa có dữ liệu bài học</div>';
+    updateMixPoolSummary();
+    return;
+  }
+
+  _fcMixAvailableLessons.forEach(function (lesson) {
+    var row = document.createElement('label');
+    row.className = 'fc-mix-lesson-item';
+    var checkedAttr = preSet.has(lesson.id) ? ' checked' : '';
+    var tag = lesson.type === 'custom' ? 'Tự tạo' : (lesson.type === 'favorites' ? 'Yêu thích' : 'HSK');
+    row.innerHTML =
+      '<input type="checkbox" value="' + esc(lesson.id) + '" data-count="' + lesson.count + '"' + checkedAttr + '>' +
+      '<span class="fc-mix-lesson-name">' + esc(lesson.label) + '</span>' +
+      '<span class="fc-mix-lesson-meta">' + tag + ' · ' + lesson.count + ' từ</span>';
+    row.querySelector('input').addEventListener('change', updateMixPoolSummary);
+    listEl.appendChild(row);
+  });
+  updateMixPoolSummary();
+}
+
+function openMixModal() {
+  stopAutoplay();
+  var modal = document.getElementById('fcMixModal');
+  if (!modal) return;
+
+  var prevIds = _fcMixSession ? _fcMixSession.lessonIds : null;
+  renderMixLessonChecklist(prevIds);
+
+  // Sync Cloud custom decks once in background so new decks from other devices appear
+  if (!_fcMixCustomDecksSynced && window.WeiQuanAPI && window.WeiQuanAPI.getDecks) {
+    _fcMixCustomDecksSynced = true;
+    window.WeiQuanAPI.getDecks('default_user').then(function (res) {
+      if (!res || !res.success || !Array.isArray(res.data) || !res.data.length) return;
+      var localDecks = readLocalCustomDecksForMix();
+      var localById = {};
+      localDecks.forEach(function (d) { localById[String(d.cloudId || d.id)] = d; });
+      var merged = res.data.map(function (cd) {
+        var existing = localById[String(cd.id)] || localDecks.find(function (ld) { return ld.name === cd.name; });
+        var words = (existing && Array.isArray(existing.words) && existing.words.length) ? existing.words : [];
+        return {
+          id: cd.id,
+          cloudId: cd.id,
+          name: cd.name,
+          words: words,
+          wordCount: Number(cd.word_count) || words.length || 0,
+          createdAt: (cd.created_at || '').split(' ')[0].split('T')[0] || ''
+        };
+      });
+      var cloudIds = new Set(res.data.map(function (cd) { return String(cd.id); }));
+      var unsynced = localDecks.filter(function (ld) {
+        return !ld.cloudId && !cloudIds.has(String(ld.id)) && !merged.some(function (m) { return m.name === ld.name; });
+      });
+      try { localStorage.setItem('wq_custom_decks', JSON.stringify(unsynced.concat(merged))); } catch (e) { }
+      if (modal.style.display !== 'none') {
+        var currentChecked = Array.from(document.querySelectorAll('#fcMixLessonList input:checked')).map(function (i) { return i.value; });
+        renderMixLessonChecklist(currentChecked);
+      }
+    }).catch(function () { });
+  }
+
+  modal.style.display = 'flex';
+}
+
+function closeMixModal() {
+  var modal = document.getElementById('fcMixModal');
+  if (modal) modal.style.display = 'none';
+}
+
+async function launchMixSession(config) {
+  if (!window.WQMixSRS) return;
+  var lessonIds = config.lessonIds || [];
+  if (!lessonIds.length) {
+    if (typeof showToast === 'function') showToast('Hãy chọn ít nhất 1 bài học để trộn', 'warning');
+    return;
+  }
+
+  // Lazy-fetch any selected Cloud custom decks whose words are not cached locally yet
+  var lessons = (config.lessons || _fcMixAvailableLessons).slice();
+  var selectedCloudToFetch = lessons.filter(function (l) {
+    return lessonIds.indexOf(l.id) !== -1 && l.type === 'custom' && (!l.words || l.words.length === 0) && l.cloudId;
+  });
+
+  if (selectedCloudToFetch.length > 0 && window.WeiQuanAPI && window.WeiQuanAPI.getDeckById) {
+    if (typeof showToast === 'function') showToast('Đang tải dữ liệu bộ từ từ Cloud...', 'info');
+    await Promise.all(selectedCloudToFetch.map(function (lesson) {
+      return window.WeiQuanAPI.getDeckById(lesson.cloudId).then(function (res) {
+        if (res && res.success && res.data && Array.isArray(res.data.words)) {
+          lesson.words = res.data.words;
+          lesson.count = res.data.words.length;
+        }
+      }).catch(function () { });
+    }));
+  }
+
+  var srsMap = (window.WQStorage && WQStorage.getSRS()) || {};
+  var progressObj = (window.WQStorage && WQStorage.getProgress()) || {};
+  var learnedList = Array.isArray(progressObj.learned) ? progressObj.learned : [];
+  var unknownMap = readUnknownMap();
+
+  var result = window.WQMixSRS.buildMixSession({
+    lessonIds: lessonIds,
+    lessons: lessons,
+    mode: config.mode || 'smart',
+    limit: config.limit,
+    direction: config.direction || 'normal',
+    srsMap: srsMap,
+    learnedList: learnedList,
+    unknownMap: unknownMap
+  });
+
+  if (!result.cards || result.cards.length === 0) {
+    if (typeof showToast === 'function') {
+      showToast(
+        config.mode === 'weak'
+          ? 'Chưa có từ yếu nào trong các bài đã chọn'
+          : 'Không tìm thấy từ vựng trong các bài đã chọn',
+        'warning'
+      );
+    }
+    return;
+  }
+
+  stopAutoplay();
+  closeMixModal();
+  closeFlashCompleteModal();
+
+  _fcMixSession = {
+    lessonIds: lessonIds.slice(),
+    lessons: lessons,
+    mode: result.mode,
+    direction: result.direction,
+    limit: result.limit
+  };
+  _fcMixRequeueCounts = {};
+  _fcReviewingUnknownOnly = false;
+  _fcFullDeck = result.cards.slice();
+  _fcCurrentDeckKey = 'mix::' + result.mode;
+  _fcUnknownSet = new Set();
+  _fcKnownSet = new Set();
+
+  _fcInternalDeckUpdate = true;
+  window.AppState.deck = result.cards.slice();
+  if (typeof deck !== 'undefined') deck = window.AppState.deck;
+  window.AppState.fcIdx = 0;
+  if (typeof fcIdx !== 'undefined') fcIdx = 0;
+  window.AppState.level = 'Mix Trộn';
+
+  renderFlash();
+  if (typeof showToast === 'function') {
+    var modeName = result.mode === 'smart' ? 'Smart SRS' : (result.mode === 'weak' ? 'Chỉ từ yếu' : 'Ngẫu nhiên');
+    showToast('Bắt đầu Mix (' + modeName + '): ' + result.cards.length + ' thẻ từ ' + lessonIds.length + ' bài', 'success');
+  }
+}
+
+function exitMixMode() {
+  stopAutoplay();
+  _fcMixSession = null;
+  _fcMixRequeueCounts = {};
+  _fcReviewingUnknownOnly = false;
+  if (typeof applyRange === 'function') {
+    applyRange();
+  } else {
+    restartFullFlashDeck(false);
+  }
 }
 
 /**
@@ -391,6 +645,7 @@ function renderFlash() {
   const fcHanzi = document.getElementById('fcHanzi');
   const fcPinyin = document.getElementById('fcPinyin');
   const fcBackPinyin = document.getElementById('fcBackPinyin');
+  const fcBackLessonTag = document.getElementById('fcBackLessonTag');
   const fcMean = document.getElementById('fcMean');
   const fcCount = document.getElementById('fcCount');
   const fcLevel = document.getElementById('fcLevel');
@@ -402,9 +657,13 @@ function renderFlash() {
 
   if (!deck || !deck.length) {
     fcHanzi.textContent = 'Trống';
+    fcHanzi.classList.remove('is-reversed-front');
     fcPinyin.textContent = '';
     if (fcBackPinyin) fcBackPinyin.textContent = '';
+    if (fcBackLessonTag) fcBackLessonTag.style.display = 'none';
     fcMean.textContent = 'Chưa có từ nào trong danh sách';
+    fcMean.classList.remove('is-reversed-answer');
+    if (fcCard) fcCard.classList.remove('is-reversed-card');
     renderFlashExample(null);
     if (fcCount) fcCount.textContent = '0 / 0';
     if (fcLevel) fcLevel.textContent = level === 'favorites' ? 'Yêu thích' : '';
@@ -413,25 +672,62 @@ function renderFlash() {
     return;
   }
 
-  const baseW = typeof window.enrichWordWithSentence === 'function' ? window.enrichWordWithSentence(deck[fcIdx]) : deck[fcIdx];
+  const rawCard = deck[fcIdx];
+  const baseW = typeof window.enrichWordWithSentence === 'function' ? window.enrichWordWithSentence(rawCard) : rawCard;
   const w = typeof window.pickRandomSentenceVariant === 'function'
     ? window.pickRandomSentenceVariant(baseW, _fcLastSentenceByWord[baseW.h])
     : baseW;
   _fcLastSentenceByWord[baseW.h] = w.ex;
-  recordLearnedWord(w.h);
+  if (!_fcMixSession) {
+    recordLearnedWord(w.h);
+  }
+
+  const isReversed = Boolean(rawCard && rawCard.isReversed);
+  const sourceLesson = (rawCard && rawCard._sourceLesson) || '';
 
   if (fcCard) {
     fcCard.classList.remove('flip');
     fcCard.style.transform = 'rotateY(0deg)';
+    fcCard.classList.toggle('is-reversed-card', isReversed);
   }
 
-  fcHanzi.textContent = w.h;
-  fcPinyin.textContent = w.p || '';
-  if (fcBackPinyin) fcBackPinyin.textContent = w.p || '';
-  fcMean.textContent = w.m;
+  // Đảo chiều thẻ: mặt trước hiện nghĩa, mặt sau hiện Chữ Hán + Pinyin
+  if (isReversed) {
+    fcHanzi.textContent = w.m || '';
+    fcHanzi.classList.add('is-reversed-front');
+    fcPinyin.textContent = '';
+    if (fcBackPinyin) fcBackPinyin.textContent = w.p || '';
+    fcMean.textContent = w.h || '';
+    fcMean.classList.add('is-reversed-answer');
+  } else {
+    fcHanzi.textContent = w.h;
+    fcHanzi.classList.remove('is-reversed-front');
+    fcPinyin.textContent = w.p || '';
+    if (fcBackPinyin) fcBackPinyin.textContent = w.p || '';
+    fcMean.textContent = w.m;
+    fcMean.classList.remove('is-reversed-answer');
+  }
+
+  // Chế độ Mix: ẩn tên bài ở mặt trước, chỉ hiện ở mặt sau khi lật
+  if (fcBackLessonTag) {
+    if (_fcMixSession && sourceLesson) {
+      fcBackLessonTag.textContent = sourceLesson;
+      fcBackLessonTag.style.display = 'inline-flex';
+    } else {
+      fcBackLessonTag.style.display = 'none';
+    }
+  }
+
   renderFlashExample(w);
   if (fcCount) fcCount.textContent = (fcIdx + 1) + ' / ' + deck.length;
-  if (fcLevel) fcLevel.textContent = level === 'favorites' ? 'Yêu thích' : level;
+  if (fcLevel) {
+    if (_fcMixSession) {
+      var mixHeaderMap = { smart: 'Mix · Smart SRS', random: 'Mix · Ngẫu nhiên', weak: 'Mix · Chỉ từ yếu' };
+      fcLevel.textContent = mixHeaderMap[_fcMixSession.mode] || 'Mix Trộn';
+    } else {
+      fcLevel.textContent = level === 'favorites' ? 'Yêu thích' : level;
+    }
+  }
   renderFavIcon();
   renderReviewStatus();
 }
@@ -539,7 +835,10 @@ function runAutoplayCycle() {
     fcCard.style.transform = 'rotateY(0deg)';
   }
 
-  speak(deck[window.AppState.fcIdx].h);
+  var curCardForSpeak = deck[window.AppState.fcIdx];
+  if (curCardForSpeak && !curCardForSpeak.isReversed) {
+    speak(curCardForSpeak.h);
+  }
 
   const autoplaySpeedEl = document.getElementById('autoplaySpeed');
   const speed = parseInt((autoplaySpeedEl && autoplaySpeedEl.value) || '5000') || 5000;
@@ -560,6 +859,9 @@ function runAutoplayCycle() {
       if (fcCard) {
         fcCard.classList.add('flip');
         fcCard.style.transform = 'rotateY(180deg)';
+      }
+      if (curCardForSpeak && curCardForSpeak.isReversed) {
+        speak(curCardForSpeak.h);
       }
     }
     if (timeSpent >= speed) {
@@ -823,7 +1125,76 @@ document.addEventListener('DOMContentLoaded', function () {
   if (fcBackToFullBtn) {
     fcBackToFullBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      restartFullFlashDeck(false);
+      if (_fcReviewingUnknownOnly) {
+        restartFullFlashDeck(false);
+      } else if (_fcMixSession) {
+        exitMixMode();
+      } else {
+        restartFullFlashDeck(false);
+      }
+    });
+  }
+
+  // ---------- Mix Trộn button & modal bindings ----------
+  var fcMixBtn = document.getElementById('fcMixBtn');
+  if (fcMixBtn) {
+    fcMixBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openMixModal();
+    });
+  }
+
+  var fcMixModal = document.getElementById('fcMixModal');
+  if (fcMixModal) {
+    fcMixModal.addEventListener('click', function (e) {
+      if (e.target === fcMixModal) closeMixModal();
+    });
+  }
+
+  var fcCloseMixModalBtn = document.getElementById('fcCloseMixModalBtn');
+  if (fcCloseMixModalBtn) {
+    fcCloseMixModalBtn.addEventListener('click', closeMixModal);
+  }
+
+  var fcMixSelectAllBtn = document.getElementById('fcMixSelectAllBtn');
+  if (fcMixSelectAllBtn) {
+    fcMixSelectAllBtn.addEventListener('click', function () {
+      document.querySelectorAll('#fcMixLessonList input[type="checkbox"]').forEach(function (cb) { cb.checked = true; });
+      updateMixPoolSummary();
+    });
+  }
+
+  var fcMixClearAllBtn = document.getElementById('fcMixClearAllBtn');
+  if (fcMixClearAllBtn) {
+    fcMixClearAllBtn.addEventListener('click', function () {
+      document.querySelectorAll('#fcMixLessonList input[type="checkbox"]').forEach(function (cb) { cb.checked = false; });
+      updateMixPoolSummary();
+    });
+  }
+
+  var mixModeBtns = document.querySelectorAll('#fcMixModeGroup .fc-mix-mode-btn');
+  mixModeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      mixModeBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      _fcMixSelectedMode = btn.dataset.mixMode || 'smart';
+    });
+  });
+
+  var fcStartMixBtn = document.getElementById('fcStartMixBtn');
+  if (fcStartMixBtn) {
+    fcStartMixBtn.addEventListener('click', function () {
+      var selectedIds = Array.from(document.querySelectorAll('#fcMixLessonList input[type="checkbox"]:checked'))
+        .map(function (cb) { return cb.value; });
+      var limitEl = document.getElementById('fcMixLimitSel');
+      var dirEl = document.getElementById('fcMixDirectionSel');
+      launchMixSession({
+        lessonIds: selectedIds,
+        lessons: _fcMixAvailableLessons,
+        mode: _fcMixSelectedMode,
+        limit: limitEl ? limitEl.value : 20,
+        direction: dirEl ? dirEl.value : 'normal'
+      });
     });
   }
 
@@ -855,7 +1226,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var fcStudyFullBtn = document.getElementById('fcStudyFullBtn');
   if (fcStudyFullBtn) {
     fcStudyFullBtn.addEventListener('click', function () {
-      restartFullFlashDeck(true);
+      if (_fcMixSession) {
+        launchMixSession(_fcMixSession);
+      } else {
+        restartFullFlashDeck(true);
+      }
     });
   }
 
@@ -951,10 +1326,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (e.key === 'Escape') {
       closeFlashCompleteModal();
+      closeMixModal();
       return;
     }
     var completeModalEl = document.getElementById('fcCompleteModal');
-    if (completeModalEl && completeModalEl.style.display !== 'none') return;
+    var mixModalEl = document.getElementById('fcMixModal');
+    if ((completeModalEl && completeModalEl.style.display !== 'none') ||
+      (mixModalEl && mixModalEl.style.display !== 'none')) return;
 
     if (e.key === 'ArrowRight') {
       var fcNextEl = document.getElementById('fcNext');

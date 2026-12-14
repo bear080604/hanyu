@@ -1,0 +1,194 @@
+{
+  "name": "Bài 14-GT",
+  "words": [
+    {
+      "h": "经理",
+      "p": "jīnglǐ",
+      "m": "Giám đốc, quản lý",
+      "pos": "名",
+      "ex": "他是我们的经理。",
+      "exp": "Tā shì wǒmen de jīnglǐ",
+      "exm": "Anh ấy là giám đốc của chúng tôi."
+    },
+    {
+      "h": "好久",
+      "p": "hǎojiǔ",
+      "m": "Rất lâu",
+      "pos": "形",
+      "ex": "我们好久没见了。",
+      "exp": "Wǒmen hǎojiǔ méi jiàn le",
+      "exm": "Chúng ta lâu rồi không gặp."
+    },
+    {
+      "h": "啊",
+      "p": "à",
+      "m": "À, ồ (thán từ biểu thị chợt nhận ra)",
+      "pos": "叹",
+      "ex": "你来了啊！",
+      "exp": "Nǐ lái le ā",
+      "exm": "Bạn đến rồi à!"
+    },
+    {
+      "h": "马马虎虎",
+      "p": "mǎmǎhūhū",
+      "m": "Tạm tạm, bình thường, qua loa",
+      "pos": "形",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "最近",
+      "p": "zuìjìn",
+      "m": "Gần đây",
+      "pos": "名",
+      "ex": "最近天气很冷。",
+      "exp": "Zuìjìn tiānqì hěn lěng",
+      "exm": "Gần đây thời tiết rất lạnh."
+    },
+    {
+      "h": "刚",
+      "p": "gāng",
+      "m": "Vừa mới",
+      "pos": "副",
+      "ex": "我刚到家。",
+      "exp": "Wǒ gāng dào jiā",
+      "exm": "Tôi vừa về đến nhà."
+    },
+    {
+      "h": "开学",
+      "p": "kāi xué",
+      "m": "Khai giảng, bắt đầu năm học",
+      "pos": "动",
+      "ex": "学生们开学了。",
+      "exp": "Xuéshēngmen kāixué le",
+      "exm": "Học sinh đã khai giảng rồi."
+    },
+    {
+      "h": "开",
+      "p": "kāi",
+      "m": "Mở, bắt đầu",
+      "pos": "动",
+      "ex": "刚开学，有点儿忙。",
+      "exp": "Gāng kāi xué, yǒudiǎnr máng.",
+      "exm": "Mới khai giảng, hơi bận một chút."
+    },
+    {
+      "h": "有（一）点儿",
+      "p": "yǒu (yì) diǎnr",
+      "m": "Hơi, có một chút",
+      "pos": "副",
+      "ex": "今天有点儿冷。",
+      "exp": "Jīntiān yǒudiǎnr lěng",
+      "exm": "Hôm nay hơi lạnh."
+    },
+    {
+      "h": "还是",
+      "p": "háishi",
+      "m": "Hay là (câu hỏi lựa chọn)",
+      "pos": "连",
+      "ex": "你想喝茶还是咖啡？",
+      "exp": "Nǐ xiǎng hē chá háishì kāfēi?",
+      "exm": "Bạn muốn uống trà hay cà phê?"
+    },
+    {
+      "h": "咖啡",
+      "p": "kāfēi",
+      "m": "Cà phê",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "杯",
+      "p": "bēi",
+      "m": "Cốc, ly",
+      "pos": "名、量",
+      "ex": "我喝了一杯奶茶。",
+      "exp": "Wǒ hēle yībēi nǎichá",
+      "exm": "Tôi đã uống 1 ly trà sữa."
+    },
+    {
+      "h": "车",
+      "p": "chē",
+      "m": "Xe (xe đạp, ô tô...)",
+      "pos": "名",
+      "ex": "我们开车去旅行。",
+      "exp": "Wǒmen kāichē qù lǚxíng",
+      "exm": "Chúng tôi lái xe đi du lịch."
+    },
+    {
+      "h": "自行车",
+      "p": "zìxíngchē",
+      "m": "Xe đạp",
+      "pos": "名",
+      "ex": "我每天骑自行车上学。",
+      "exp": "Wǒ měitiān qí zìxíngchē shàngxué",
+      "exm": "Tôi đi xe đạp đến trường mỗi ngày."
+    },
+    {
+      "h": "汽车",
+      "p": "qìchē",
+      "m": "Ô tô, xe hơi",
+      "pos": "名",
+      "ex": "这辆汽车是我爸爸的。",
+      "exp": "Zhè liàng qìchē shì wǒ bàba de",
+      "exm": "Hai chiếc ô tô này là của bố tôi."
+    },
+    {
+      "h": "摩托车",
+      "p": "mótuōchē",
+      "m": "Xe máy",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "出租车",
+      "p": "chūzūchē",
+      "m": "Xe taxi",
+      "pos": "名",
+      "ex": "他坐出租车去机场。",
+      "exp": "Tā zuò chūzūchē qù jīchǎng",
+      "exm": "Anh ấy ngồi taxi đến sân bay."
+    },
+    {
+      "h": "颜色",
+      "p": "yánsè",
+      "m": "Màu sắc",
+      "pos": "名",
+      "ex": "你喜欢什么颜色？",
+      "exp": "Nǐ xǐhuān shénme yánsè",
+      "exm": "Bạn thích màu gì?"
+    },
+    {
+      "h": "蓝",
+      "p": "lán",
+      "m": "Màu xanh lam",
+      "pos": "形",
+      "ex": "今天的天空很蓝。",
+      "exp": "Jīntiān de tiānkōng hěn lán",
+      "exm": "Bầu trời hôm nay rất xanh."
+    },
+    {
+      "h": "辆",
+      "p": "liàng",
+      "m": "Chiếc (lượng từ cho xe cộ)",
+      "pos": "量",
+      "ex": "他买了一辆新车。",
+      "exp": "Tā mǎile yí liàng xīn chē",
+      "exm": "Anh ấy đã mua một chiếc xe mới."
+    },
+    {
+      "h": "关",
+      "p": "Guān",
+      "m": "Quan (họ người Trung Quốc)",
+      "pos": "专名",
+      "ex": "这是关经理。",
+      "exp": "Zhè shì Guān jīnglǐ.",
+      "exm": "Đây là giám đốc Quan."
+    }
+  ]
+}

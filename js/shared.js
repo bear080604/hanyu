@@ -890,14 +890,17 @@ function recordWordSRS(wordStr, isCorrect, markLearned) {
 
   const srs = (window.WQStorage && WQStorage.getSRS()) ||
     JSON.parse(localStorage.getItem('wq_srs') || '{}') || {};
-  const item = srs[wordStr] || { reviewCount: 0, interval: 1, nextReview: '' };
+  const item = srs[wordStr] || { reviewCount: 0, interval: 1, nextReview: '', failCount: 0 };
   if (isCorrect) {
-    item.reviewCount += 1;
-    item.interval = item.reviewCount === 1 ? 1 : item.interval * 2;
+    item.reviewCount = (item.reviewCount || 0) + 1;
+    item.interval = item.reviewCount === 1 ? 1 : (item.interval || 1) * 2;
   } else {
     item.reviewCount = 0;
     item.interval = 1;
+    item.failCount = (item.failCount || 0) + 1;
   }
+  const todayStr = new Date().toISOString().split('T')[0];
+  item.lastReviewed = todayStr;
   const nextDate = new Date();
   nextDate.setDate(nextDate.getDate() + item.interval);
   item.nextReview = nextDate.toISOString().split('T')[0];

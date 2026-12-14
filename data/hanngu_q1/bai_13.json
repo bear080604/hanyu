@@ -1,0 +1,248 @@
+{
+  "name": "Bài 13-GT",
+  "words": [
+    {
+      "h": "没（有）",
+      "p": "méi (yǒu)",
+      "m": "Không có, chưa",
+      "pos": "动、副",
+      "ex": "我今天没时间。",
+      "exp": "Wǒ jīntiān méi shíjiān",
+      "exm": "Hôm nay tôi không có thời gian (không rảnh)."
+    },
+    {
+      "h": "箱子",
+      "p": "xiāngzi",
+      "m": "Va-li, hòm, rương",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "有",
+      "p": "yǒu",
+      "m": "Có",
+      "pos": "动",
+      "ex": "我有一个好朋友。",
+      "exp": "Wǒ yǒu yī gè hǎo péngyǒu",
+      "exm": "Tôi có một người bạn tốt."
+    },
+    {
+      "h": "这儿",
+      "p": "zhèr",
+      "m": "Ở đây, chỗ này",
+      "pos": "代",
+      "ex": "你来这儿看看吧。",
+      "exp": "Nǐ lái zhèr kànkan ba",
+      "exm": "Bạn đến chỗ này xem thử đi."
+    },
+    {
+      "h": "重",
+      "p": "zhòng",
+      "m": "Nặng",
+      "pos": "形",
+      "ex": "这个箱子很重。",
+      "exp": "Zhège xiāngzi hěn zhòng",
+      "exm": "Chiếc hộp này rất nặng."
+    },
+    {
+      "h": "黑",
+      "p": "hēi",
+      "m": "Đen, màu đen",
+      "pos": "形",
+      "ex": "天黑了，我们回家吧。",
+      "exp": "Tiān hēi le wǒmen huíjiā ba",
+      "exm": "Trời tối rồi, chúng ta về nhà thôi."
+    },
+    {
+      "h": "红",
+      "p": "hóng",
+      "m": "Đỏ, màu đỏ",
+      "pos": "形",
+      "ex": "鲜红的花朵很美丽。",
+      "exp": "Xiānhóng de huāduǒ hěn měilì",
+      "exm": "Những bông hoa đỏ tươi rất đẹp."
+    },
+    {
+      "h": "轻",
+      "p": "qīng",
+      "m": "Nhẹ",
+      "pos": "形",
+      "ex": "这个箱子很轻。",
+      "exp": "Zhège xiāngzi hěn qīng",
+      "exm": "Cái vali này rất nhẹ."
+    },
+    {
+      "h": "旧",
+      "p": "jiù",
+      "m": "Cũ",
+      "pos": "形",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "药",
+      "p": "yào",
+      "m": "Thuốc",
+      "pos": "名",
+      "ex": "你要吃药吗？",
+      "exp": "Nǐ yào chī yào ma",
+      "exm": "Bạn có cần uống thuốc không?"
+    },
+    {
+      "h": "中药",
+      "p": "zhōngyào",
+      "m": "Thuốc Đông y, thuốc Bắc",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "西药",
+      "p": "xīyào",
+      "m": "Thuốc Tây",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "茶叶",
+      "p": "cháyè",
+      "m": "Lá trà, chè khô",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "里",
+      "p": "li",
+      "m": "Bên trong",
+      "pos": "名",
+      "ex": "房间里有很多书。",
+      "exp": "Fángjiān lǐ yǒu hěn duō shū",
+      "exm": "Trong phòng có rất nhiều sách."
+    },
+    {
+      "h": "日用品",
+      "p": "rìyòngpǐn",
+      "m": "Đồ dùng hàng ngày",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "件",
+      "p": "jiàn",
+      "m": "Chiếc, bộ (lượng từ cho quần áo, sự việc)",
+      "pos": "量",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "衣服",
+      "p": "yīfu",
+      "m": "Quần áo",
+      "pos": "名",
+      "ex": "这件衣服很漂亮。",
+      "exp": "Zhè jiàn yīfu hěn piàoliang",
+      "exm": "Bộ quần áo này rất đẹp."
+    },
+    {
+      "h": "把",
+      "p": "bǎ",
+      "m": "Chiếc, cái (lượng từ cho đồ có tay cầm: ô, ghế...)",
+      "pos": "量",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "雨伞",
+      "p": "yǔsǎn",
+      "m": "Cái ô, dù che mưa",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "雨",
+      "p": "yǔ",
+      "m": "Mưa",
+      "pos": "名",
+      "ex": "今天下雨了。",
+      "exp": "Jīntiān xià yǔ le",
+      "exm": "Hôm nay trời mưa rồi."
+    },
+    {
+      "h": "平板电脑",
+      "p": "píngbǎn diànnǎo",
+      "m": "Máy tính bảng",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "本",
+      "p": "běn",
+      "m": "Quyển, cuốn (lượng từ cho sách vở)",
+      "pos": "量",
+      "ex": "你读过这本书了吗？",
+      "exp": "Nǐ dúguò zhè běn shū le ma?",
+      "exm": "Bạn đã đọc cuốn sách này chưa?"
+    },
+    {
+      "h": "词典",
+      "p": "cídiǎn",
+      "m": "Từ điển",
+      "pos": "名",
+      "ex": "这是一本汉越词典。",
+      "exp": "Zhè shì yī běn hàn yuè cídiǎn",
+      "exm": "Đây là quyển từ điển Hán - Việt."
+    },
+    {
+      "h": "优盘",
+      "p": "yōupán",
+      "m": "USB (ổ đĩa flash)",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "支",
+      "p": "zhī",
+      "m": "Cây, chiếc (lượng từ cho bút)",
+      "pos": "量",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "毛笔",
+      "p": "máobǐ",
+      "m": "Bút lông",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "笔",
+      "p": "bǐ",
+      "m": "Bút",
+      "pos": "名",
+      "ex": "我的笔呢？",
+      "exp": "Wǒ de bǐ ne?",
+      "exm": "Cây bút của tôi đâu rồi?"
+    }
+  ]
+}

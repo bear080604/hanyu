@@ -1,0 +1,166 @@
+{
+  "name": "Bài 5-GT",
+  "words": [
+    {
+      "h": "这",
+      "p": "zhè",
+      "m": "Đây, này",
+      "pos": "代",
+      "ex": "这是我的书。",
+      "exp": "Zhè shì wǒ de shū",
+      "exm": "Đây là sách của tôi."
+    },
+    {
+      "h": "是",
+      "p": "shì",
+      "m": "Là",
+      "pos": "动",
+      "ex": "他是我的好朋友。",
+      "exp": "Tā shì wǒ de hǎo péngyǒu",
+      "exm": "Anh ấy là bạn tốt của tôi."
+    },
+    {
+      "h": "老师",
+      "p": "lǎoshī",
+      "m": "Giáo viên, thầy/cô giáo",
+      "pos": "名",
+      "ex": "她是我们的汉语老师。",
+      "exp": "Tā shì wǒmen de Hànyǔ lǎoshī",
+      "exm": "Cô ấy là giáo viên tiếng Trung của chúng tôi."
+    },
+    {
+      "h": "您",
+      "p": "nín",
+      "m": "Ngài, ông, bà (kính ngữ của 你)",
+      "pos": "代",
+      "ex": "您喜欢喝茶还是喝咖啡？",
+      "exp": "Nín xǐhuan hē chá háishì hē kāfēi",
+      "exm": "Ngài thích uống trà hay cà phê?"
+    },
+    {
+      "h": "请",
+      "p": "qǐng",
+      "m": "Mời, xin",
+      "pos": "动",
+      "ex": "请给我一杯水。",
+      "exp": "Qǐng gěi wǒ yì bēi shuǐ",
+      "exm": "Xin hãy cho tôi một cốc nước."
+    },
+    {
+      "h": "进",
+      "p": "jìn",
+      "m": "Vào, bước vào",
+      "pos": "动",
+      "ex": "请进！",
+      "exp": "Qǐng jìn",
+      "exm": "Xin mời vào!"
+    },
+    {
+      "h": "坐",
+      "p": "zuò",
+      "m": "Ngồi",
+      "pos": "动",
+      "ex": "请坐这里，老师马上来。",
+      "exp": "Qǐng zuò zhèlǐ, lǎoshī mǎshàng lái",
+      "exm": "Mời ngồi đây, thầy giáo sẽ đến ngay."
+    },
+    {
+      "h": "喝",
+      "p": "hē",
+      "m": "Uống",
+      "pos": "动",
+      "ex": "我每天早上都喝咖啡。",
+      "exp": "Wǒ měitiān zǎoshang dōu hē kāfēi",
+      "exm": "Mỗi sáng tôi đều uống cà phê."
+    },
+    {
+      "h": "茶",
+      "p": "chá",
+      "m": "Trà",
+      "pos": "名",
+      "ex": "我喜欢喝茶。",
+      "exp": "Wǒ xǐhuān hē chá",
+      "exm": "Tôi thích uống trà."
+    },
+    {
+      "h": "谢谢",
+      "p": "xièxie",
+      "m": "Cảm ơn",
+      "pos": "动",
+      "ex": "谢谢你的帮助。",
+      "exp": "Xièxie nǐ de bāngzhù",
+      "exm": "Cảm ơn sự giúp đỡ của bạn."
+    },
+    {
+      "h": "不客气",
+      "p": "bú kèqi",
+      "m": "Không có gì, đừng khách sáo",
+      "ex": "A: 谢谢你！",
+      "exp": "A: Xièxiè nǐ",
+      "exm": "A: Cảm ơn bạn!"
+    },
+    {
+      "h": "客气",
+      "p": "kèqi",
+      "m": "Khách sáo, lịch sự",
+      "pos": "形",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "工作",
+      "p": "gōngzuò",
+      "m": "Công việc; làm việc",
+      "pos": "名、动",
+      "ex": "他的工作非常忙。",
+      "exp": "Tā de gōngzuò fēicháng máng",
+      "exm": "Công việc của anh ấy rất bận."
+    },
+    {
+      "h": "身体",
+      "p": "shēntǐ",
+      "m": "Sức khỏe, cơ thể",
+      "pos": "名",
+      "ex": "你身体好吗？",
+      "exp": "Nǐ shēntǐ hǎo ma",
+      "exm": "Sức khỏe của bạn có tốt không?"
+    },
+    {
+      "h": "身",
+      "p": "shēn",
+      "m": "Thân thể, cơ thể",
+      "pos": "名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    },
+    {
+      "h": "十",
+      "p": "shí",
+      "m": "Số mười (10)",
+      "pos": "数",
+      "ex": "他十岁就会游泳。",
+      "exp": "Tā shí suì jiù huì yóuyǒng",
+      "exm": "Anh ấy mười tuổi đã biết bơi."
+    },
+    {
+      "h": "日",
+      "p": "rì",
+      "m": "Ngày, mặt trời",
+      "pos": "名",
+      "ex": "他的生日在六月。",
+      "exp": "Tā de shēngrì zài liù yuè",
+      "exm": "Ngày sinh nhật của anh ấy vào tháng sáu."
+    },
+    {
+      "h": "王",
+      "p": "Wáng",
+      "m": "Vương (họ người Trung Quốc)",
+      "pos": "专名",
+      "ex": "",
+      "exp": "",
+      "exm": ""
+    }
+  ]
+}
